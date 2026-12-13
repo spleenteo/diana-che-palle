@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-13T12:12:28.799Z",
+        "reason": "user confirmed: 'ok instrument serif va bene' when choosing fonts earlier in this project"
+      }
+    ]
+  }
+}

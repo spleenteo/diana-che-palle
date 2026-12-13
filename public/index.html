@@ -39,12 +39,16 @@
   .carrello b { color: var(--oro); font-weight: 500; }
   .carrello .bump { animation: bump .45s ease; }
   .azioni { display: flex; gap: 10px; align-items: center; }
-  .pillola#audio {
+  .pillola#audio, .pillola#laboratorio {
     pointer-events: auto; display: flex; align-items: center; gap: 8px; white-space: nowrap; cursor: pointer;
     padding: 10px 16px; border-radius: 999px; border: 1px solid var(--bordo);
     background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px);
     font: 400 14px Jost, sans-serif; color: var(--crema);
   }
+  .pillola#laboratorio { text-decoration: none; }
+  .pillola#laboratorio svg { width: 16px; height: 16px; color: var(--oro); }
+  .pillola#laboratorio:hover { background: rgba(231, 199, 125, 0.12); }
+  .pillola#laboratorio:focus-visible, .pillola#audio:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
   .pillola#audio svg { width: 16px; height: 16px; color: var(--oro); }
   .pillola#audio b { color: rgba(244, 234, 216, 0.5); font-weight: 500; min-width: 1.6em; text-align: left; }
   .pillola#audio[aria-pressed="true"] b { color: var(--oro); }
@@ -214,8 +218,8 @@
     .info h2 { font-size: 36px; }
     .hint { font-size: 12px; white-space: normal; text-align: center; width: max-content; max-width: calc(100vw - 32px); }
     .carrello { padding: 8px 14px; font-size: 13px; }
-    .pillola#audio { padding: 8px 12px; font-size: 13px; }
-    .etichetta-audio { display: none; }
+    .pillola#audio, .pillola#laboratorio { padding: 8px 12px; font-size: 13px; }
+    .etichetta-audio, .etichetta-lab { display: none; }
     .azioni { gap: 6px; }
     .marchio span { display: none; }
     .freccia { width: 46px; height: 46px; margin-top: -23px; }
@@ -227,6 +231,10 @@
   <header>
     <div class="marchio"><strong>Diana, che palle!</strong><span>Palline ricamate a mano · Atelier sartoriale</span></div>
     <div class="azioni">
+      <a class="pillola" id="laboratorio" href="palline.html" title="Ogni pallina, dalla foto alla sfera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></svg>
+        <span class="etichetta-lab">Laboratorio</span>
+      </a>
       <button class="pillola" id="audio" aria-pressed="true" aria-label="Musica di sottofondo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
         <span class="etichetta-audio">Musica</span> <b id="audio-stato">on</b>
@@ -254,7 +262,7 @@
       <div class="vista">
         <canvas id="vista3d"></canvas>
         <div class="foto-prodotto" id="foto-prodotto" hidden>
-          <img id="p-foto" alt="" />
+          <img id="p-foto" alt="Foto della pallina" hidden />
           <div class="foto-vuota" id="foto-vuota" hidden>
             <strong>La foto arriverà presto</strong>
             <span>Intanto puoi guardarla in 3D o nella sua confezione.</span>
@@ -458,62 +466,72 @@ const CATALOGO = [
     texture: 'assets/pallina-salvia.jpg', asola: '#cc8a7a', foto: 'assets/foto/foglie-di-salvia.jpg',
     tessuto: 'Jacquard di cotone ocra e velluto salvia', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
     descrizione: 'Quattro spicchi alternati: jacquard ocra con foglie ricamate in filo argento e rosa, e velluto salvia con rametti dorati applicati. Sulle cuciture corre una passamaneria rosa a pallini; al centro, una spilla gioiello a fiocco di neve e file di perline in vetro.' },
-  { nome: "Bacca d'Inverno", collezione: 'Collezione Atelier', prezzo: 92, diametro: 12, tinta: '#ffffff', finitura: 'oro',
+  { nome: "Bacca d'Inverno", inventata: true, collezione: 'Collezione Atelier', prezzo: 92, diametro: 12, tinta: '#ffffff', finitura: 'oro',
     texture: 'assets/pallina-salvia-bacca.jpg', asola: '#d4b070',
     tessuto: 'Jacquard avorio e velluto bordeaux', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
     descrizione: 'Avorio e bordeaux, con le foglie ricamate in argento e rosa antico e i rametti dorati sul velluto. Stessa costruzione della Foglie di Salvia: quattro spicchi, spilla gioiello e perline in vetro.' },
-  { nome: 'Notte di Velluto', collezione: 'Collezione Atelier', prezzo: 92, diametro: 12, tinta: '#ffffff', finitura: 'oro',
+  { nome: 'Notte di Velluto', inventata: true, collezione: 'Collezione Atelier', prezzo: 92, diametro: 12, tinta: '#ffffff', finitura: 'oro',
     texture: 'assets/pallina-salvia-notte.jpg', asola: '#c4c4cc',
     tessuto: 'Jacquard champagne e velluto blu notte', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
     descrizione: 'Velluto blu notte e jacquard champagne, con passamaneria argento e rametti argentati. La più elegante della serie, bellissima vicino alle lucine bianche.' },
-  { nome: 'Cipria', collezione: 'Collezione Atelier', prezzo: 88, diametro: 10, tinta: '#ffffff', finitura: 'oro',
-    texture: 'assets/pallina-salvia-cipria.jpg', asola: '#96a88c',
-    tessuto: 'Jacquard avorio e velluto rosa cipria', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
-    descrizione: 'Rosa cipria e avorio, con foglie ricamate color salvia e passamaneria verde polvere. Delicata, quasi primaverile.' },
-  { nome: 'Sottobosco', collezione: 'Collezione Atelier', prezzo: 88, diametro: 10, tinta: '#ffffff', finitura: 'oro',
-    texture: 'assets/pallina-salvia-sottobosco.jpg', asola: '#a85c3e',
-    tessuto: 'Jacquard senape e velluto verde bosco', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
-    descrizione: 'Senape e verde bosco, con passamaneria color ruggine e rametti in rame. I colori di una passeggiata nel bosco a dicembre.' },
-  { nome: 'Lavanda', collezione: 'Collezione Atelier', prezzo: 86, diametro: 10, tinta: '#ffffff', finitura: 'oro',
-    texture: 'assets/pallina-salvia-lavanda.jpg', asola: '#cc96a0',
-    tessuto: 'Jacquard grigio perla e velluto lavanda', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
-    descrizione: "Velluto lavanda e jacquard grigio perla, con passamaneria rosa e rametti argentati. Una nota di colore inattesa tra i verdi dell'albero." },
   { nome: 'Damasco Reale', foto: 'assets/foto/damasco-reale.jpg', collezione: 'Collezione Palazzo', prezzo: 68, diametro: 12, tinta: '#ffffff', finitura: 'oro', tessuto: 'Jacquard di seta e cotone', ricamo: 'Passamaneria dorata cucita a mano',
     descrizione: 'Il nostro pezzo simbolo. Il damasco viene tagliato in quattro spicchi e cucito a mano sulla sfera, con la passamaneria dorata a riccioli a coprire ogni giunzione.' },
-  { nome: 'Damasco Notte', collezione: 'Collezione Palazzo', prezzo: 68, diametro: 12, tinta: '#93a6d8', finitura: 'argento', tessuto: 'Jacquard di seta e cotone', ricamo: 'Passamaneria argento',
+  { nome: 'Damasco Notte', inventata: true, collezione: 'Collezione Palazzo', prezzo: 68, diametro: 12, tinta: '#93a6d8', finitura: 'argento', tessuto: 'Jacquard di seta e cotone', ricamo: 'Passamaneria argento',
     descrizione: 'Lo stesso disegno del Damasco Reale, tinto in un blu profondo. Con le luci basse il filo argento riflette come un cielo d\'inverno.' },
-  { nome: 'Bordeaux Antico', collezione: 'Collezione Palazzo', prezzo: 72, diametro: 12, tinta: '#d99088', finitura: 'oro', tessuto: 'Broccato di cotone', ricamo: 'Cordoncino dorato ritorto',
-    descrizione: 'Un rosso vinoso, caldo, pensato per gli alberi più classici. Il cordoncino ritorto è fissato punto per punto, senza colla.' },
-  { nome: 'Salvia', collezione: 'Collezione Giardino', prezzo: 58, diametro: 10, tinta: '#b7d0ae', finitura: 'oro', tessuto: 'Cotone jacquard', ricamo: 'Filo di cotone perlato',
-    descrizione: 'Verde salvia polveroso e motivi floreali in rilievo. Delicata, sta bene anche fuori stagione su una ghirlanda o un pomolo.' },
-  { nome: 'Avorio Sposa', collezione: 'Collezione Giardino', prezzo: 62, diametro: 10, tinta: '#fff3df', finitura: 'oro', tessuto: 'Jacquard di seta', ricamo: 'Passamaneria dorata sottile',
-    descrizione: 'Tono avorio caldo, quasi perlato. Molto richiesta come bomboniera o come primo addobbo per una casa nuova.' },
-  { nome: 'Antracite', collezione: 'Collezione Città', prezzo: 58, diametro: 10, tinta: '#8f8c88', finitura: 'argento', tessuto: 'Cotone jacquard', ricamo: 'Passamaneria argento',
-    descrizione: 'Grigio fumo per gli alberi contemporanei. Il disegno resta leggibile, ma il colore si fa da parte e lascia parlare la trama.' },
-  { nome: 'Rame Bruciato', collezione: 'Collezione Città', prezzo: 64, diametro: 10, tinta: '#e0a578', finitura: 'rame', tessuto: 'Broccato di cotone', ricamo: 'Cordoncino in rame',
-    descrizione: 'Toni ambrati e passamaneria color rame. Accanto alle lucine calde sembra illuminata da dentro.' },
-  { nome: 'Celeste Polvere', collezione: 'Collezione Giardino', prezzo: 56, diametro: 10, tinta: '#c4d6ec', finitura: 'argento', tessuto: 'Cotone jacquard', ricamo: 'Filo perlato azzurro',
-    descrizione: 'Un azzurro chiaro e lattiginoso, il più tenue della collezione. Perfetta in coppia con l\'Avorio Sposa.' },
-  { nome: 'Oro Vecchio', collezione: 'Collezione Palazzo', prezzo: 74, diametro: 12, tinta: '#f2d79c', finitura: 'oro', tessuto: 'Jacquard di seta', ricamo: 'Doppia passamaneria dorata',
+  { nome: 'Oro Vecchio', inventata: true, collezione: 'Collezione Palazzo', prezzo: 74, diametro: 12, tinta: '#f2d79c', finitura: 'oro', tessuto: 'Jacquard di seta', ricamo: 'Doppia passamaneria dorata',
     descrizione: 'Il tessuto è tinto per esaltare i fili dorati della trama. Doppia passamaneria sulle cuciture, per chi vuole un pezzo importante.' },
-  { nome: 'Bosco', collezione: 'Collezione Giardino', prezzo: 54, diametro: 8, tinta: '#9fb89a', finitura: 'rame', tessuto: 'Cotone jacquard', ricamo: 'Cordoncino in rame',
-    descrizione: 'Verde bosco e rame: un omaggio alle passeggiate di dicembre. Formato piccolo, ideale per i rami alti.' },
-  { nome: 'Glicine', collezione: 'Collezione Giardino', prezzo: 54, diametro: 8, tinta: '#c9b6dc', finitura: 'argento', tessuto: 'Cotone jacquard', ricamo: 'Filo perlato lilla',
-    descrizione: 'Una nota lilla inattesa, morbida e luminosa. Si abbina sorprendentemente bene ai verdi dell\'albero.' },
-  { nome: 'Damasco Mini', collezione: 'Collezione Palazzo', prezzo: 48, diametro: 8, tinta: '#ffffff', finitura: 'oro', tessuto: 'Jacquard di seta e cotone', ricamo: 'Passamaneria dorata',
-    descrizione: 'Il Damasco Reale in formato piccolo. Stessa lavorazione, stessi quattro spicchi, solo più minuta.' },
-  { nome: 'Corallo', collezione: 'Collezione Città', prezzo: 52, diametro: 8, tinta: '#efab98', finitura: 'oro', tessuto: 'Broccato di cotone', ricamo: 'Passamaneria dorata',
-    descrizione: 'Rosa corallo, vivace ma mai acido. Porta un po\' di calore anche sull\'albero più severo.' },
-  { nome: 'Grafite', collezione: 'Collezione Città', prezzo: 52, diametro: 8, tinta: '#7f7c7a', finitura: 'argento', tessuto: 'Cotone jacquard', ricamo: 'Filo argento',
-    descrizione: 'La sorella minore dell\'Antracite, più scura e compatta. Elegantissima in gruppo da tre.' },
-  { nome: 'Miele', collezione: 'Collezione Giardino', prezzo: 56, diametro: 10, tinta: '#f5cf8a', finitura: 'oro', tessuto: 'Cotone jacquard', ricamo: 'Passamaneria dorata',
-    descrizione: 'Un giallo ambrato e morbido, dorato dalla luce. È la pallina che i clienti toccano di più in vetrina.' },
-  { nome: 'Blu Savoia', collezione: 'Collezione Palazzo', prezzo: 70, diametro: 12, tinta: '#7f95d0', finitura: 'oro', tessuto: 'Broccato di seta', ricamo: 'Passamaneria dorata',
-    descrizione: 'Blu intenso e oro, una coppia che non sbaglia mai. Cuciture ribattute a mano e cordoncino dorato per appenderla.' },
-  { nome: 'Perla', collezione: 'Collezione Città', prezzo: 50, diametro: 8, tinta: '#f4f0ea', finitura: 'argento', tessuto: 'Jacquard di seta', ricamo: 'Filo argento',
-    descrizione: 'Bianco perla e argento, luminosa e discreta. Il formato piccolo la rende perfetta per riempire i vuoti tra i rami.' },
-  { nome: 'Terracotta', collezione: 'Collezione Città', prezzo: 56, diametro: 10, tinta: '#d9997a', finitura: 'rame', tessuto: 'Broccato di cotone', ricamo: 'Cordoncino in rame',
-    descrizione: 'Il colore della terra cotta al sole, con il rame a fare da cornice. Calda, materica, molto sartoriale.' },
+  { nome: 'Gnomo', collezione: 'Collezione Fiaba', prezzo: 78, diametro: 10, tinta: '#ffffff', finitura: 'oro', materiale: 'cotone',
+    texture: 'assets/palline/gnomo/colore.jpg', rilievo: 'assets/palline/gnomo/rilievo.jpg', foto: 'assets/palline/gnomo/foto.jpg', asola: '#c42a3c',
+    tessuto: 'Cotone stampato e velluto rosso', ricamo: 'Passamaneria traforata oro e perline ambra',
+    descrizione: 'Un medaglione di cotone con lo gnomo che gioca con le campanelle, incorniciato da una passamaneria traforata che lascia vedere il velluto rosso dei fianchi.' },
+  { nome: 'Elfo sul ramo', collezione: 'Collezione Fiaba', prezzo: 88, diametro: 10, tinta: '#ffffff', finitura: 'oro', materiale: 'velluto',
+    texture: 'assets/palline/elfo/colore.jpg', rilievo: 'assets/palline/elfo/rilievo.jpg', foto: 'assets/palline/elfo/foto.jpg', asola: '#b8303a',
+    tessuto: 'Cotone stampato e velluto grigio', ricamo: 'Perline cucite a mano, cordoncino rosso e oro',
+    descrizione: 'L\'elfo arrampicato sul ramo ha il maglione ricamato a perline bianche. Sui fianchi di velluto grigio, piccoli grappoli di perle e cristalli.' },
+  { nome: 'Uccellino d\'autunno', collezione: 'Collezione Fiaba', prezzo: 82, diametro: 10, tinta: '#ffffff', finitura: 'oro', materiale: 'cotone',
+    texture: 'assets/palline/uccellino/colore.jpg', rilievo: 'assets/palline/uccellino/rilievo.jpg', foto: 'assets/palline/uccellino/foto.jpg', asola: '#c9a24c',
+    tessuto: 'Cotone stampato e raso oro', ricamo: 'Strass e perline, gimp dorato',
+    descrizione: 'Un uccellino bianco tra fiori arancio e foglie, illuminato da strass color ambra. Il gimp dorato fa da cornice al medaglione.' },
+  { nome: 'Alberello di paillettes', collezione: 'Collezione Fiaba', prezzo: 86, diametro: 10, tinta: '#ffffff', finitura: 'oro', materiale: 'raso',
+    texture: 'assets/palline/alberello-paillettes/colore.jpg', rilievo: 'assets/palline/alberello-paillettes/rilievo.jpg', foto: 'assets/palline/alberello-paillettes/foto.jpg', asola: '#b4884a',
+    tessuto: 'Lamé oro e cotone verde petrolio', ricamo: 'Paillettes cucite una a una, stelline',
+    descrizione: 'Un alberello fatto di paillettes verdi cucite a mano, con palline rosse e oro e una stella in cima. Sui fianchi verde petrolio, stelline dorate.' },
+  { nome: 'Pettirossi', collezione: 'Collezione Giardino', prezzo: 84, diametro: 10, tinta: '#ffffff', finitura: 'oro', materiale: 'velluto',
+    texture: 'assets/palline/pettirossi/colore.jpg', rilievo: 'assets/palline/pettirossi/rilievo.jpg', foto: 'assets/palline/pettirossi/foto.jpg', asola: '#c89a4a',
+    tessuto: 'Velluto bianco e cotone stampato', ricamo: 'Cordoncino oro e gimp dorato',
+    descrizione: 'Spicchi di velluto bianco alternati a cotone con rami e pettirossi, chiusi in basso da una calotta rossa bordata di gimp dorato.' },
+  { nome: 'Renne nel bosco', collezione: 'Collezione Giardino', prezzo: 94, diametro: 12, tinta: '#ffffff', finitura: 'oro', materiale: 'velluto',
+    texture: 'assets/palline/renne-bosco/colore.jpg', rilievo: 'assets/palline/renne-bosco/rilievo.jpg', foto: 'assets/palline/renne-bosco/foto.jpg', asola: '#c9a26a',
+    tessuto: 'Velluto tortora e feltro', ricamo: 'Applicazioni in feltro, glitter e perline',
+    descrizione: 'Abeti di feltro, renne glitterate e stelline su velluto tortora. Una fascia rossa divide il bosco in due scene.' },
+  { nome: 'Velluto ottanio con fiori', collezione: 'Collezione Palazzo', prezzo: 96, diametro: 12, tinta: '#ffffff', finitura: 'oro', materiale: 'velluto',
+    texture: 'assets/palline/velluto-ottanio/colore.jpg', rilievo: 'assets/palline/velluto-ottanio/rilievo.jpg', foto: 'assets/palline/velluto-ottanio/foto.jpg', asola: '#d4b070',
+    tessuto: 'Velluto ottanio', ricamo: 'Fiori ricamati su organza, gimp dorato, cristalli blu',
+    descrizione: 'Velluto ottanio attraversato da strisce di fiori ricamati su organza, accompagnate da gimp dorato e cristalli blu.' },
+  { nome: 'Avorio e blu', collezione: 'Collezione Palazzo', prezzo: 88, diametro: 12, tinta: '#ffffff', finitura: 'oro', materiale: 'velluto',
+    texture: 'assets/palline/avorio-blu/colore.jpg', rilievo: 'assets/palline/avorio-blu/rilievo.jpg', foto: 'assets/palline/avorio-blu/foto.jpg', asola: '#2a4fb0',
+    tessuto: 'Velluto avorio', ricamo: 'Nastro blu e oro, cordoncino ritorto, cristalli',
+    descrizione: 'Velluto avorio con un nastro blu e oro a specchietti e un cordoncino dorato che porta cristalli rossi e perline azzurre.' },
+  { nome: 'Damasco rosso e oro', collezione: 'Collezione Palazzo', prezzo: 92, diametro: 12, tinta: '#ffffff', finitura: 'oro', materiale: 'damasco',
+    texture: 'assets/palline/damasco-rosso/colore.jpg', rilievo: 'assets/palline/damasco-rosso/rilievo.jpg', foto: 'assets/palline/damasco-rosso/foto.jpg', asola: '#8a1f2a',
+    tessuto: 'Damasco rosso e oro', ricamo: 'Gallone dorato con perle e cristalli verdi',
+    descrizione: 'Damasco rosso su fondo oro, con un gallone dorato arricchito da perle bianche e cristalli verdi.' },
+  { nome: 'Spirale senape', collezione: 'Collezione Palazzo', prezzo: 90, diametro: 12, tinta: '#ffffff', finitura: 'oro', materiale: 'velluto',
+    texture: 'assets/palline/senape-spirale/colore.jpg', rilievo: 'assets/palline/senape-spirale/rilievo.jpg', foto: 'assets/palline/senape-spirale/foto.jpg', asola: '#6b3e22',
+    tessuto: 'Velluto senape', ricamo: 'Gimp marrone, paillettes e coppelle dorate',
+    descrizione: 'Velluto senape avvolto da una fascia di gimp marrone e paillettes, con coppelle dorate e perle verdi sparse.' },
+  { nome: 'Pavone', collezione: 'Collezione Palazzo', prezzo: 94, diametro: 12, tinta: '#ffffff', finitura: 'oro', materiale: 'raso',
+    texture: 'assets/palline/pavone/colore.jpg', rilievo: 'assets/palline/pavone/rilievo.jpg', foto: 'assets/palline/pavone/foto.jpg', asola: '#c9a24c',
+    tessuto: 'Raso stampato a piume di pavone', ricamo: 'Treccia dorata con perle',
+    descrizione: 'Raso ottanio con piume di pavone in viola e oro, chiuso da una treccia dorata punteggiata di perle.' },
+  { nome: 'Astratto arancio', collezione: 'Collezione Città', prezzo: 78, diametro: 10, tinta: '#ffffff', finitura: 'oro', materiale: 'cotone',
+    texture: 'assets/palline/astratto-arancio/colore.jpg', rilievo: 'assets/palline/astratto-arancio/rilievo.jpg', foto: 'assets/palline/astratto-arancio/foto.jpg', asola: '#5a1f2e',
+    tessuto: 'Cotone stampato e cotone pesca', ricamo: 'Gimp bordeaux con paillettes arancio',
+    descrizione: 'Una stampa astratta a campiture di colore, tra due bordi di gimp bordeaux con paillettes arancio.' },
+  { nome: 'Astratto corallo', collezione: 'Collezione Città', prezzo: 78, diametro: 10, tinta: '#ffffff', finitura: 'oro', materiale: 'cotone',
+    texture: 'assets/palline/astratto-corallo/colore.jpg', rilievo: 'assets/palline/astratto-corallo/rilievo.jpg', foto: 'assets/palline/astratto-corallo/foto.jpg', asola: '#5a1f2e',
+    tessuto: 'Cotone stampato e cotone corallo', ricamo: 'Gimp bordeaux con paillettes',
+    descrizione: 'La sorella dell\'Astratto arancio: blu, rosso e ocra in forme geometriche, con il gimp bordeaux sulle cuciture.' },
 ];
 
 const METALLI = { oro: 0xd9b46a, argento: 0xd3d7dd, rame: 0xc98257 };
@@ -651,7 +669,12 @@ const UP = new THREE.Vector3(0, 1, 0);
 
 /* posizioni delle palline: calcolate prima dei rami, così i rametti lasciano loro spazio */
 const BALL_SLOTS = (() => {
-  const order = CATALOGO.map((_, i) => i).sort((a, b) => CATALOGO[b].diametro - CATALOGO[a].diametro);
+  // dal basso verso l'alto: prima le palline del laboratorio, poi le altre vere, in cima le varianti
+  // inventate (le grandi più in basso dentro ogni gruppo). Lo slideshow segue lo stesso ordine
+  // e gira solo sulle palline vere.
+  const gruppo = (p) => (p.inventata ? 2 : p.materiale ? 0 : 1);
+  const order = CATALOGO.map((_, i) => i).sort((a, b) =>
+    (gruppo(CATALOGO[a]) - gruppo(CATALOGO[b])) || (CATALOGO[b].diametro - CATALOGO[a].diametro));
   const y0 = BASE + 0.55, y1 = TOP - 1.5, S = 400, cum = [0];
   for (let i = 1; i <= S; i++) cum.push(cum[i - 1] + envR(y0 + (y1 - y0) * i / S));
   const n = order.length;
@@ -951,6 +974,14 @@ for (const path of new Set([DAMASCO, ...CATALOGO.map((p) => p.texture).filter(Bo
   t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   productTextures[path] = t;
 }
+const productNormals = {};
+for (const path of new Set(CATALOGO.map((p) => p.rilievo).filter(Boolean))) {
+  const t = await new THREE.TextureLoader().loadAsync(path);
+  t.colorSpace = THREE.NoColorSpace;
+  t.wrapS = THREE.RepeatWrapping;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  productNormals[path] = t;
+}
 const texFor = (p) => productTextures[p.texture || DAMASCO];
 
 // aggancio: asola di passamaneria (palline Atelier) o cordoncino metallico (damaschi)
@@ -989,14 +1020,38 @@ function withTrim(mat, tint) {
   return mat;
 }
 
+// palline ricostruite dalle foto (skill pallina-da-foto): la luce si spande come su un tessuto,
+// roughness alta e metalness zero; il sheen dà il bagliore radente del pelo o della trama
+const TESSUTI = {
+  velluto: { roughness: 0.96, sheen: 1.0, sheenRoughness: 0.35, normal: 1.0 },
+  cotone:  { roughness: 0.92, sheen: 0.35, sheenRoughness: 0.8, normal: 1.0 },
+  raso:    { roughness: 0.6,  sheen: 0.7,  sheenRoughness: 0.25, normal: 0.8 },
+  damasco: { roughness: 0.78, sheen: 0.55, sheenRoughness: 0.4, normal: 1.0 },
+};
+function applicaTessuto(mat, p) {
+  mat.map = texFor(p);
+  mat.color.set(p.tinta);
+  const t = p.materiale && TESSUTI[p.materiale];
+  if (t) {
+    mat.normalMap = productNormals[p.rilievo] || null;
+    mat.normalScale.setScalar(t.normal);
+    mat.roughness = t.roughness; mat.sheen = t.sheen; mat.sheenRoughness = t.sheenRoughness;
+    mat.sheenColor.setScalar(1); mat.sheenColorMap = mat.map;
+    mat.clearcoat = 0;
+  } else {
+    mat.normalMap = null; mat.sheenColorMap = null;
+    mat.roughness = 0.62; mat.sheen = 0.6; mat.sheenRoughness = 0.45;
+    mat.sheenColor.set(0xfff0d0).multiply(new THREE.Color(p.tinta));
+    mat.clearcoat = 0.25; mat.clearcoatRoughness = 0.4;
+  }
+  mat.metalness = 0;
+  mat.needsUpdate = true;
+  return mat;
+}
 function fabricMaterial(p) {
-  return withTrim(new THREE.MeshPhysicalMaterial({
-    map: texFor(p), color: new THREE.Color(p.tinta),
-    roughness: 0.62, metalness: 0.0,
-    sheen: 0.6, sheenColor: new THREE.Color(0xfff0d0).multiply(new THREE.Color(p.tinta)), sheenRoughness: 0.45,
-    clearcoat: 0.25, clearcoatRoughness: 0.4,
+  return applicaTessuto(withTrim(new THREE.MeshPhysicalMaterial({
     emissive: new THREE.Color(0xffb35c), emissiveIntensity: 0,
-  }), trimTintFor(p));
+  }), trimTintFor(p)), p);
 }
 
 /* ---------------- decorazioni appese: bastoncini, stelline, fiocchi di neve ----------------
@@ -1840,11 +1895,9 @@ const viewer = (() => {
   function start() { if (!running) { running = true; clock.start(); frame(); } }
   return {
     show(p) {
-      mat.map = texFor(p); mat.needsUpdate = true;
+      applicaTessuto(mat, p);
       mat.userData.trimTint.value.copy(trimTintFor(p));
       aggancio.material = hookMat(p);
-      mat.color.set(p.tinta);
-      mat.sheenColor.set(0xfff0d0).multiply(new THREE.Color(p.tinta));
       this.setMode('pallina');
     },
     setMode(m) {
@@ -1971,6 +2024,8 @@ const HINT_TREE = hintEl.textContent;
 const HINT_SPOT = () => innerWidth < 760 ? 'Frecce per scorrere · Trascina per tornare all\'albero' : '← → per scorrere · Clicca la pallina per i dettagli · Esc per la vista intera';
 const pad = (n) => String(n).padStart(2, '0');
 
+// lo slideshow scorre solo le palline vere (in basso); le varianti in cima si aprono cliccandole
+const GIRO = balls.filter((b) => !b.prod.inventata).length;
 function goTo(i) {
   const n = balls.length;
   spot = ((i % n) + n) % n;
@@ -1981,7 +2036,7 @@ function goTo(i) {
   target += Math.round((treeRot - target) / (Math.PI * 2)) * Math.PI * 2;
   focusRot = target;
   spotEl.classList.remove('visibile');
-  el('spot-num').textContent = `${pad(spot + 1)} / ${pad(n)}`;
+  el('spot-num').textContent = spot < GIRO ? `${pad(spot + 1)} / ${pad(GIRO)}` : 'Variante';
   el('spot-nome').textContent = b.prod.nome;
   el('spot-coll').textContent = `${b.prod.collezione} · ${euro.format(b.prod.prezzo)}`;
   document.body.classList.add('in-spot');
@@ -1996,8 +2051,8 @@ function exitSpot() {
   document.body.classList.remove('in-spot');
   hintEl.textContent = HINT_TREE;
 }
-el('freccia-sx').addEventListener('click', () => goTo(spot < 0 ? balls.length - 1 : spot - 1));
-el('freccia-dx').addEventListener('click', () => goTo(spot < 0 ? 0 : spot + 1));
+el('freccia-sx').addEventListener('click', () => goTo(spot <= 0 || spot >= GIRO ? GIRO - 1 : spot - 1));
+el('freccia-dx').addEventListener('click', () => goTo(spot < 0 || spot >= GIRO - 1 ? 0 : spot + 1));
 el('spot-dettagli').addEventListener('click', () => { if (spot >= 0) openProduct(balls[spot]); });
 addEventListener('keydown', (e) => {
   if (modale.classList.contains('aperta')) { if (e.key === 'Escape') closeProduct(); return; }

@@ -1,0 +1,14 @@
+{
+  "foto": "materiali/foto-palline/elfo.jpg",
+  "cx": 640.2,
+  "cy": 698.4,
+  "r": 335.7,
+  "inclinazione": 0,
+  "rotazione": 0,
+  "imbardata": 15.0,
+  "sfondo": [
+    0.663,
+    0.557,
+    0.576
+  ]
+}

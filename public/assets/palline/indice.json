@@ -1,0 +1,93 @@
+[
+  {
+    "id": "alberello-paillettes",
+    "nome": "Alberello di paillettes",
+    "materiale": "raso",
+    "descrizione": "",
+    "cartella": "assets/palline/alberello-paillettes/"
+  },
+  {
+    "id": "astratto-arancio",
+    "nome": "Astratto arancio",
+    "materiale": "cotone",
+    "descrizione": "",
+    "cartella": "assets/palline/astratto-arancio/"
+  },
+  {
+    "id": "astratto-corallo",
+    "nome": "Astratto corallo",
+    "materiale": "cotone",
+    "descrizione": "",
+    "cartella": "assets/palline/astratto-corallo/"
+  },
+  {
+    "id": "avorio-blu",
+    "nome": "Avorio e blu",
+    "materiale": "velluto",
+    "descrizione": "",
+    "cartella": "assets/palline/avorio-blu/"
+  },
+  {
+    "id": "damasco-rosso",
+    "nome": "Damasco rosso e oro",
+    "materiale": "damasco",
+    "descrizione": "",
+    "cartella": "assets/palline/damasco-rosso/"
+  },
+  {
+    "id": "elfo",
+    "nome": "Elfo sul ramo",
+    "materiale": "velluto",
+    "descrizione": "",
+    "cartella": "assets/palline/elfo/"
+  },
+  {
+    "id": "gnomo",
+    "nome": "Gnomo",
+    "materiale": "cotone",
+    "descrizione": "",
+    "cartella": "assets/palline/gnomo/"
+  },
+  {
+    "id": "pavone",
+    "nome": "Pavone",
+    "materiale": "raso",
+    "descrizione": "",
+    "cartella": "assets/palline/pavone/"
+  },
+  {
+    "id": "pettirossi",
+    "nome": "Pettirossi",
+    "materiale": "velluto",
+    "descrizione": "",
+    "cartella": "assets/palline/pettirossi/"
+  },
+  {
+    "id": "renne-bosco",
+    "nome": "Renne nel bosco",
+    "materiale": "velluto",
+    "descrizione": "",
+    "cartella": "assets/palline/renne-bosco/"
+  },
+  {
+    "id": "senape-spirale",
+    "nome": "Spirale senape",
+    "materiale": "velluto",
+    "descrizione": "",
+    "cartella": "assets/palline/senape-spirale/"
+  },
+  {
+    "id": "uccellino",
+    "nome": "Uccellino d'autunno",
+    "materiale": "cotone",
+    "descrizione": "",
+    "cartella": "assets/palline/uccellino/"
+  },
+  {
+    "id": "velluto-ottanio",
+    "nome": "Velluto ottanio con fiori",
+    "materiale": "velluto",
+    "descrizione": "",
+    "cartella": "assets/palline/velluto-ottanio/"
+  }
+]

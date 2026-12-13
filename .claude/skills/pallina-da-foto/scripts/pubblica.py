@@ -1,0 +1,44 @@
+"""Passo 5: copia una pallina finita nel sito e la registra nella pagina di visualizzazione.
+
+Uso:
+  python3 pubblica.py <cartella-lavoro> <id> [--sito public]
+
+Copia in <sito>/assets/palline/<id>/: foto.jpg (la foto originale), ritaglio.png, colore.jpg,
+rilievo.jpg, confronto.png; poi aggiunge o aggiorna la voce in <sito>/assets/palline/indice.json
+con nome, materiale e descrizione presi da spec.json.
+"""
+import sys, json, os, shutil, argparse
+from PIL import Image
+
+ap = argparse.ArgumentParser()
+ap.add_argument('cartella'); ap.add_argument('id'); ap.add_argument('--sito', default='public')
+a = ap.parse_args()
+spec = json.load(open(os.path.join(a.cartella, 'spec.json')))
+an = json.load(open(os.path.join(a.cartella, 'analisi.json')))
+dest = os.path.join(a.sito, 'assets', 'palline', a.id)
+os.makedirs(dest, exist_ok=True)
+
+foto = Image.open(an['foto']).convert('RGB')
+foto.thumbnail((1200, 1200))
+foto.save(os.path.join(dest, 'foto.jpg'), quality=86)            # senza EXIF
+for f in ('colore.jpg', 'rilievo.jpg', 'ritaglio.png', 'confronto.png'):
+    src = os.path.join(a.cartella, f)
+    if not os.path.exists(src):
+        sys.exit(f'manca {src}: esegui prima costruisci.py (senza --veloce)')
+    if f == 'ritaglio.png':
+        im = Image.open(src); im.thumbnail((360, 360)); im.save(os.path.join(dest, f), optimize=True)
+    else:
+        shutil.copyfile(src, os.path.join(dest, f))
+
+idx_path = os.path.join(a.sito, 'assets', 'palline', 'indice.json')
+indice = json.load(open(idx_path)) if os.path.exists(idx_path) else []
+voce = {
+    'id': a.id,
+    'nome': spec.get('nome', a.id),
+    'materiale': spec.get('materiale', 'cotone'),
+    'descrizione': spec.get('descrizione', ''),
+    'cartella': f'assets/palline/{a.id}/',
+}
+indice = [v for v in indice if v['id'] != a.id] + [voce]
+json.dump(indice, open(idx_path, 'w'), indent=2, ensure_ascii=False)
+print(f'pubblicata {a.id} in {dest} ({len(indice)} palline nell\'indice)')

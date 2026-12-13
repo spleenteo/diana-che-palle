@@ -1,0 +1,14 @@
+{
+  "foto": "materiali/foto-palline/pavone.jpg",
+  "cx": 622.0,
+  "cy": 776.0,
+  "r": 280.0,
+  "inclinazione": 0,
+  "rotazione": 0,
+  "imbardata": 0,
+  "sfondo": [
+    0.816,
+    0.655,
+    0.631
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "foto": "materiali/foto-palline/velluto-ottanio.jpg",
+  "cx": 640.0,
+  "cy": 690.5,
+  "r": 365.5,
+  "inclinazione": 10.0,
+  "rotazione": -31.0,
+  "imbardata": 0,
+  "sfondo": [
+    0.125,
+    0.518,
+    0.722
+  ]
+}

@@ -1,0 +1,436 @@
+{
+ "nome": "Pettirossi",
+ "descrizione": "",
+ "materiale": "velluto",
+ "seme": 2,
+ "luce": 0.9,
+ "escludi": [
+  [
+   [
+    290,
+    470
+   ],
+   [
+    1010,
+    470
+   ],
+   [
+    1010,
+    560
+   ],
+   [
+    760,
+    530
+   ],
+   [
+    650,
+    565
+   ],
+   [
+    570,
+    568
+   ],
+   [
+    520,
+    590
+   ],
+   [
+    470,
+    625
+   ],
+   [
+    432,
+    672
+   ],
+   [
+    402,
+    770
+   ],
+   [
+    368,
+    825
+   ],
+   [
+    290,
+    825
+   ]
+  ],
+  [
+   [
+    760,
+    520
+   ],
+   [
+    1010,
+    520
+   ],
+   [
+    1010,
+    730
+   ],
+   [
+    900,
+    730
+   ],
+   [
+    872,
+    645
+   ],
+   [
+    820,
+    580
+   ]
+  ],
+  [
+   [
+    370,
+    805
+   ],
+   [
+    382,
+    815
+   ],
+   [
+    430,
+    880
+   ],
+   [
+    470,
+    945
+   ],
+   [
+    505,
+    985
+   ],
+   [
+    560,
+    955
+   ],
+   [
+    640,
+    910
+   ],
+   [
+    700,
+    878
+   ],
+   [
+    735,
+    878
+   ],
+   [
+    785,
+    922
+   ],
+   [
+    850,
+    980
+   ],
+   [
+    900,
+    1000
+   ],
+   [
+    900,
+    1110
+   ],
+   [
+    370,
+    1110
+   ]
+  ]
+ ],
+ "regioni": [
+  {
+   "id": "velluto",
+   "forma": {
+    "tipo": "tutto"
+   },
+   "campioni": [
+    [
+     530,
+     640,
+     620,
+     860
+    ],
+    [
+     545,
+     880,
+     625,
+     930
+    ]
+   ],
+   "tassello": 6,
+   "grana": "velluto",
+   "armonizza": 0.8
+  },
+  {
+   "id": "stampa",
+   "forma": {
+    "tipo": "spicchi",
+    "quanti": 8,
+    "quali": [
+     0,
+     6
+    ],
+    "sfasamento": 10
+   },
+   "visibilita_min": 0.3,
+   "tassello": 7,
+   "grana": "cotone",
+   "armonizza": 0.5
+  },
+  {
+   "id": "stampa-retro-1",
+   "forma": {
+    "tipo": "spicchi",
+    "quanti": 8,
+    "quali": [
+     2
+    ],
+    "sfasamento": 10
+   },
+   "ripeti": {
+    "volte": 2,
+    "specchia": true,
+    "sfasamento": 115
+   },
+   "visibilita_min": 0.3,
+   "tassello": 7,
+   "grana": "cotone",
+   "armonizza": 0.5
+  },
+  {
+   "id": "stampa-retro-2",
+   "forma": {
+    "tipo": "spicchi",
+    "quanti": 8,
+    "quali": [
+     4
+    ],
+    "sfasamento": 10
+   },
+   "ripeti": {
+    "volte": 2,
+    "specchia": true,
+    "sfasamento": -65
+   },
+   "visibilita_min": 0.3,
+   "tassello": 7,
+   "grana": "cotone",
+   "armonizza": 0.5
+  },
+  {
+   "id": "gimp",
+   "forma": {
+    "tipo": "ovale",
+    "centro": [
+     10,
+     -40
+    ],
+    "assi": [
+     47,
+     45
+    ],
+    "centri": [
+     [
+      10,
+      -40
+     ],
+     [
+      100,
+      -40
+     ],
+     [
+      190,
+      -40
+     ],
+     [
+      280,
+      -40
+     ]
+    ]
+   },
+   "campioni": [
+    [
+     684,
+     876,
+     734,
+     916
+    ],
+    [
+     598,
+     935,
+     640,
+     965
+    ]
+   ],
+   "tassello": 4,
+   "armonizza": 0.3,
+   "rilievo": 1.2,
+   "ritocco": {
+    "luminosita": 1.05
+   }
+  },
+  {
+   "id": "calotta",
+   "forma": {
+    "tipo": "calotta",
+    "da": -60,
+    "verso": "giu"
+   },
+   "campioni": [
+    [
+     580,
+     985,
+     730,
+     1045
+    ]
+   ],
+   "tassello": 5,
+   "grana": "velluto",
+   "armonizza": 0.8
+  },
+  {
+   "id": "archi",
+   "forma": {
+    "tipo": "ovale",
+    "centro": [
+     10,
+     -40
+    ],
+    "assi": [
+     42,
+     40
+    ],
+    "centri": [
+     [
+      10,
+      -40
+     ],
+     [
+      100,
+      -40
+     ],
+     [
+      190,
+      -40
+     ],
+     [
+      280,
+      -40
+     ]
+    ]
+   },
+   "campioni": [
+    [
+     580,
+     985,
+     730,
+     1045
+    ]
+   ],
+   "tassello": 5,
+   "grana": "velluto",
+   "armonizza": 0.8
+  }
+ ],
+ "passamanerie": [
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": 10
+   },
+   "larghezza": 2.6,
+   "stile": "cordoncino",
+   "colori": [
+    "#e6b06a",
+    "#8a5426"
+   ]
+  },
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": 55
+   },
+   "larghezza": 2.6,
+   "stile": "cordoncino",
+   "colori": [
+    "#e6b06a",
+    "#8a5426"
+   ]
+  },
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": 100
+   },
+   "larghezza": 2.6,
+   "stile": "cordoncino",
+   "colori": [
+    "#e6b06a",
+    "#8a5426"
+   ]
+  },
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": 145
+   },
+   "larghezza": 2.6,
+   "stile": "cordoncino",
+   "colori": [
+    "#e6b06a",
+    "#8a5426"
+   ]
+  },
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": 190
+   },
+   "larghezza": 2.6,
+   "stile": "cordoncino",
+   "colori": [
+    "#e6b06a",
+    "#8a5426"
+   ]
+  },
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": 235
+   },
+   "larghezza": 2.6,
+   "stile": "cordoncino",
+   "colori": [
+    "#e6b06a",
+    "#8a5426"
+   ]
+  },
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": 280
+   },
+   "larghezza": 2.6,
+   "stile": "cordoncino",
+   "colori": [
+    "#e6b06a",
+    "#8a5426"
+   ]
+  },
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": 325
+   },
+   "larghezza": 2.6,
+   "stile": "cordoncino",
+   "colori": [
+    "#e6b06a",
+    "#8a5426"
+   ]
+  }
+ ]
+}

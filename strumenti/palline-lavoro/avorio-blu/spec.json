@@ -1,0 +1,254 @@
+{
+  "nome": "Avorio e blu",
+  "materiale": "velluto",
+  "escludi": [
+    [
+      [
+        690,
+        360
+      ],
+      [
+        800,
+        360
+      ],
+      [
+        830,
+        600
+      ],
+      [
+        810,
+        800
+      ],
+      [
+        730,
+        965
+      ],
+      [
+        630,
+        965
+      ],
+      [
+        690,
+        800
+      ],
+      [
+        700,
+        600
+      ]
+    ],
+    [
+      [
+        570,
+        370
+      ],
+      [
+        650,
+        370
+      ],
+      [
+        560,
+        480
+      ],
+      [
+        510,
+        600
+      ],
+      [
+        480,
+        800
+      ],
+      [
+        490,
+        960
+      ],
+      [
+        410,
+        960
+      ],
+      [
+        415,
+        800
+      ],
+      [
+        430,
+        600
+      ],
+      [
+        500,
+        430
+      ]
+    ],
+    [
+      [
+        535,
+        410
+      ],
+      [
+        640,
+        410
+      ],
+      [
+        640,
+        490
+      ],
+      [
+        535,
+        490
+      ]
+    ]
+  ],
+  "regioni": [
+    {
+      "id": "fondo",
+      "forma": {
+        "tipo": "tutto"
+      },
+      "tassello": 9,
+      "visibilita_min": 0.3,
+      "campioni": [
+        [
+          520,
+          520,
+          680,
+          900
+        ],
+        [
+          560,
+          600,
+          690,
+          760
+        ]
+      ],
+      "grana": "velluto"
+    }
+  ],
+  "passamanerie": [
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 20
+      },
+      "larghezza": 14,
+      "campione": {
+        "punti": [
+          [
+            752,
+            430
+          ],
+          [
+            770,
+            560
+          ],
+          [
+            768,
+            700
+          ],
+          [
+            745,
+            830
+          ]
+        ],
+        "larghezza_px": 74
+      }
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -160
+      },
+      "larghezza": 14,
+      "campione": {
+        "punti": [
+          [
+            752,
+            430
+          ],
+          [
+            770,
+            560
+          ],
+          [
+            768,
+            700
+          ],
+          [
+            745,
+            830
+          ]
+        ],
+        "larghezza_px": 74
+      }
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -42
+      },
+      "larghezza": 3.2,
+      "stile": "cordoncino",
+      "colori": [
+        "#e8c25a",
+        "#9a6f1e"
+      ]
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 138
+      },
+      "larghezza": 3.2,
+      "stile": "cordoncino",
+      "colori": [
+        "#e8c25a",
+        "#9a6f1e"
+      ]
+    }
+  ],
+  "applicazioni": [
+    {
+      "tipo": "fiore",
+      "colore": "#d9a46a",
+      "diametro": 9,
+      "punti": [
+        [
+          -15,
+          45
+        ],
+        [
+          165,
+          -20
+        ]
+      ]
+    },
+    {
+      "tipo": "cristallo",
+      "colore": "#c8203c",
+      "diametro": 5,
+      "punti": [
+        [
+          -42,
+          8
+        ],
+        [
+          138,
+          30
+        ],
+        [
+          -42,
+          -50
+        ]
+      ]
+    },
+    {
+      "tipo": "perlina",
+      "colore": "#3fb5c9",
+      "diametro": 2.2,
+      "lungo": 2,
+      "passo": 22,
+      "scarto": [
+        3,
+        -3
+      ]
+    }
+  ]
+}

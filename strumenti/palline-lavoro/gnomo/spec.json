@@ -1,0 +1,182 @@
+{
+  "nome": "Gnomo",
+  "materiale": "cotone",
+  "regioni": [
+    {
+      "id": "fondo",
+      "forma": {
+        "tipo": "tutto"
+      },
+      "tinta": "#c42a3c",
+      "grana": "velluto"
+    },
+    {
+      "id": "medaglione",
+      "forma": {
+        "tipo": "spicchio",
+        "intervalli": [
+          [
+            -60,
+            60
+          ],
+          [
+            120,
+            240
+          ]
+        ]
+      },
+      "ripeti": {
+        "volte": 2,
+        "specchia": true
+      },
+      "tassello": 10,
+      "visibilita_min": 0.3
+    }
+  ],
+  "passamanerie": [
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -60
+      },
+      "larghezza": 19,
+      "campione": {
+        "punti": [
+          [
+            372,
+            520
+          ],
+          [
+            345,
+            580
+          ],
+          [
+            337,
+            650
+          ],
+          [
+            334,
+            740
+          ],
+          [
+            340,
+            830
+          ]
+        ],
+        "larghezza_px": 62,
+        "trasparenti": [
+          "#d8344a"
+        ],
+        "tolleranza": 0.2
+      }
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 60
+      },
+      "larghezza": 19,
+      "campione": {
+        "punti": [
+          [
+            372,
+            520
+          ],
+          [
+            345,
+            580
+          ],
+          [
+            337,
+            650
+          ],
+          [
+            334,
+            740
+          ],
+          [
+            340,
+            830
+          ]
+        ],
+        "larghezza_px": 62,
+        "trasparenti": [
+          "#d8344a"
+        ],
+        "tolleranza": 0.2
+      }
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 120
+      },
+      "larghezza": 19,
+      "campione": {
+        "punti": [
+          [
+            372,
+            520
+          ],
+          [
+            345,
+            580
+          ],
+          [
+            337,
+            650
+          ],
+          [
+            334,
+            740
+          ],
+          [
+            340,
+            830
+          ]
+        ],
+        "larghezza_px": 62,
+        "trasparenti": [
+          "#d8344a"
+        ],
+        "tolleranza": 0.2
+      }
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -120
+      },
+      "larghezza": 19,
+      "campione": {
+        "punti": [
+          [
+            372,
+            520
+          ],
+          [
+            345,
+            580
+          ],
+          [
+            337,
+            650
+          ],
+          [
+            334,
+            740
+          ],
+          [
+            340,
+            830
+          ]
+        ],
+        "larghezza_px": 62,
+        "trasparenti": [
+          "#d8344a"
+        ],
+        "tolleranza": 0.2
+      }
+    }
+  ]
+}

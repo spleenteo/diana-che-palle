@@ -1,0 +1,14 @@
+{
+  "foto": "materiali/foto-palline/pettirossi.jpg",
+  "cx": 650.5,
+  "cy": 789.5,
+  "r": 276.3,
+  "inclinazione": 24.0,
+  "rotazione": -6.0,
+  "imbardata": 0,
+  "sfondo": [
+    0.875,
+    0.765,
+    0.671
+  ]
+}

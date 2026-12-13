@@ -1,0 +1,14 @@
+{
+  "foto": "materiali/foto-palline/astratto-corallo.jpg",
+  "cx": 652.9,
+  "cy": 772.6,
+  "r": 257.7,
+  "inclinazione": 10.0,
+  "rotazione": -10.0,
+  "imbardata": 0,
+  "sfondo": [
+    0.91,
+    0.388,
+    0.314
+  ]
+}

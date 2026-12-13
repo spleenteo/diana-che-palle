@@ -1,0 +1,230 @@
+{
+ "nome": "Uccellino d'autunno",
+ "descrizione": "",
+ "materiale": "cotone",
+ "escludi": [
+  [
+   [
+    555,
+    410
+   ],
+   [
+    800,
+    410
+   ],
+   [
+    850,
+    500
+   ],
+   [
+    880,
+    570
+   ],
+   [
+    875,
+    600
+   ],
+   [
+    835,
+    600
+   ],
+   [
+    790,
+    530
+   ],
+   [
+    740,
+    495
+   ],
+   [
+    620,
+    495
+   ],
+   [
+    555,
+    470
+   ]
+  ],
+  [
+   [
+    760,
+    955
+   ],
+   [
+    860,
+    945
+   ],
+   [
+    880,
+    990
+   ],
+   [
+    760,
+    1000
+   ]
+  ]
+ ],
+ "regioni": [
+  {
+   "id": "fondo",
+   "forma": {
+    "tipo": "tutto"
+   },
+   "tinta": "#b8995a",
+   "grana": "cotone",
+   "rilievo": 0.2
+  },
+  {
+   "id": "medaglione",
+   "forma": {
+    "tipo": "spicchio",
+    "intervalli": [
+     [
+      -57,
+      59
+     ],
+     [
+      121,
+      237
+     ]
+    ]
+   },
+   "ripeti": {
+    "volte": 2,
+    "specchia": true
+   },
+   "tassello": 10,
+   "visibilita_min": 0.3
+  }
+ ],
+ "passamanerie": [
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": -57
+   },
+   "larghezza": 15,
+   "campione": {
+    "punti": [
+     [
+      428,
+      590
+     ],
+     [
+      420,
+      650
+     ],
+     [
+      418,
+      710
+     ],
+     [
+      424,
+      770
+     ],
+     [
+      438,
+      830
+     ]
+    ],
+    "larghezza_px": 30
+   }
+  },
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": 59
+   },
+   "larghezza": 15,
+   "campione": {
+    "punti": [
+     [
+      428,
+      590
+     ],
+     [
+      420,
+      650
+     ],
+     [
+      418,
+      710
+     ],
+     [
+      424,
+      770
+     ],
+     [
+      438,
+      830
+     ]
+    ],
+    "larghezza_px": 30
+   }
+  },
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": 121
+   },
+   "larghezza": 15,
+   "campione": {
+    "punti": [
+     [
+      428,
+      590
+     ],
+     [
+      420,
+      650
+     ],
+     [
+      418,
+      710
+     ],
+     [
+      424,
+      770
+     ],
+     [
+      438,
+      830
+     ]
+    ],
+    "larghezza_px": 30
+   }
+  },
+  {
+   "curva": {
+    "tipo": "meridiano",
+    "lon": -123
+   },
+   "larghezza": 15,
+   "campione": {
+    "punti": [
+     [
+      428,
+      590
+     ],
+     [
+      420,
+      650
+     ],
+     [
+      418,
+      710
+     ],
+     [
+      424,
+      770
+     ],
+     [
+      438,
+      830
+     ]
+    ],
+    "larghezza_px": 30
+   }
+  }
+ ]
+}

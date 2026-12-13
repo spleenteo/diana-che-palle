@@ -1,0 +1,14 @@
+{
+  "foto": "materiali/foto-palline/gnomo.jpg",
+  "cx": 640.1,
+  "cy": 694.8,
+  "r": 360.1,
+  "inclinazione": 0,
+  "rotazione": 0,
+  "imbardata": 0,
+  "sfondo": [
+    0.737,
+    0.886,
+    0.922
+  ]
+}

@@ -5,3 +5,7 @@ node_modules/
 .env.*
 *.local
 __pycache__/
+# file di lavoro della skill pallina-da-foto: si rigenerano, si tengono solo specifica e analisi
+strumenti/palline-lavoro/*/*
+!strumenti/palline-lavoro/*/spec.json
+!strumenti/palline-lavoro/*/analisi.json

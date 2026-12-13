@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Laboratorio · Diana, che palle!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --oro: #e7c77d;
+    --crema: #f4ead8;
+    --fondo: #0e0a08;
+    --pannello: #17110d;
+    --bordo: rgba(231, 199, 125, 0.22);
+    --tenue: rgba(244, 234, 216, 0.62);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--crema); font: 15px/1.5 Jost, system-ui, sans-serif; }
+  body { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto 1fr; height: 100vh; }
+  header { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 18px; padding: 18px 28px 14px; border-bottom: 1px solid var(--bordo); }
+  header h1 { margin: 0; font: 400 30px/1 'Instrument Serif', serif; }
+  header h1 em { color: var(--oro); }
+  header p { margin: 0; color: var(--tenue); font-size: 14px; }
+  header a { margin-left: auto; color: var(--oro); text-decoration: none; font-size: 14px; }
+  header a:hover { text-decoration: underline; }
+
+  nav { overflow-y: auto; padding: 18px; border-right: 1px solid var(--bordo); display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: start; }
+  nav button { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: 10px; }
+  nav button img { width: 100%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,.5)); transition: transform .2s; }
+  nav button span { font-size: 11.5px; text-align: center; color: var(--tenue); line-height: 1.25; }
+  nav button:hover img { transform: scale(1.06); }
+  nav button[aria-current="true"] { background: rgba(231, 199, 125, 0.1); outline: 1px solid var(--bordo); }
+  nav button[aria-current="true"] span { color: var(--crema); }
+  nav button:focus-visible { outline: 2px solid var(--oro); }
+  .vuoto { grid-column: 1 / -1; color: var(--tenue); font-size: 14px; }
+
+  main { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
+  .testa { display: flex; align-items: center; gap: 16px; padding: 16px 28px 0; flex-wrap: wrap; }
+  .testa h2 { margin: 0; font: 400 34px/1.1 'Instrument Serif', serif; }
+  .testa .materiale { color: var(--oro); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .viste { margin-left: auto; display: flex; gap: 4px; background: var(--pannello); border: 1px solid var(--bordo); border-radius: 999px; padding: 3px; }
+  .viste button { all: unset; cursor: pointer; padding: 6px 14px; border-radius: 999px; font-size: 13.5px; color: var(--tenue); }
+  .viste button[aria-selected="true"] { background: var(--oro); color: #1c140e; }
+  .viste button:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+
+  .palco { position: relative; min-height: 0; margin: 14px 28px; border-radius: 16px; overflow: hidden;
+           background: radial-gradient(circle at 50% 42%, #2a1f18 0%, #120d0a 70%); }
+  .palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  .palco canvas:active { cursor: grabbing; }
+  .palco .piatta { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .palco .piatta img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .palco[data-vista="pallina"] .piatta { display: none; }
+  .palco:not([data-vista="pallina"]) canvas { visibility: hidden; }
+  .palco:not([data-vista="pallina"]) .piatta { display: flex; }
+  .palco .attesa { position: absolute; inset: 0; display: grid; place-items: center; color: var(--tenue); font-size: 14px; pointer-events: none; }
+
+  .comandi { display: flex; gap: 18px; align-items: center; padding: 0 28px 18px; flex-wrap: wrap; color: var(--tenue); font-size: 13.5px; }
+  .comandi label { display: inline-flex; gap: 7px; align-items: center; cursor: pointer; }
+  .comandi input { accent-color: var(--oro); }
+  .comandi .nota { margin-left: auto; }
+  .palco:not([data-vista="pallina"]) ~ .comandi label { opacity: .35; pointer-events: none; }
+
+  @media (max-width: 860px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; height: auto; min-height: 100vh; }
+    nav { grid-template-columns: repeat(5, 1fr); border-right: 0; border-bottom: 1px solid var(--bordo); max-height: 220px; }
+    .palco { height: 70vh; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Il <em>laboratorio</em></h1>
+  <p>Ogni pallina, dalla foto alla sfera: un pezzo alla volta.</p>
+  <a href="./">Torna all'albero →</a>
+</header>
+
+<nav id="elenco" aria-label="Palline"><p class="vuoto">Carico le palline…</p></nav>
+
+<main>
+  <div class="testa">
+    <div>
+      <div class="materiale" id="materiale"></div>
+      <h2 id="nome">—</h2>
+    </div>
+    <div class="viste" role="tablist" aria-label="Vista">
+      <button role="tab" data-vista="pallina" aria-selected="true">Pallina 3D</button>
+      <button role="tab" data-vista="foto" aria-selected="false">Foto</button>
+      <button role="tab" data-vista="confronto" aria-selected="false">Confronto</button>
+      <button role="tab" data-vista="colore" aria-selected="false">Mappa</button>
+      <button role="tab" data-vista="rilievo" aria-selected="false">Rilievo</button>
+    </div>
+  </div>
+  <div class="palco" id="palco" data-vista="pallina">
+    <canvas id="tela" aria-label="La pallina in 3D: trascina per girarla, rotella per avvicinarti"></canvas>
+    <div class="piatta"><img id="piatta" alt="Vista piatta della pallina" hidden /></div>
+    <div class="attesa" id="attesa"></div>
+  </div>
+  <div class="comandi">
+    <label><input type="checkbox" id="gira" checked /> Gira da sola</label>
+    <label><input type="checkbox" id="conRilievo" checked /> Rilievo</label>
+    <label><input type="checkbox" id="radente" /> Luce radente</label>
+    <span class="nota">Trascina per girarla · rotella per avvicinarti · ← → per cambiare pallina</span>
+  </div>
+</main>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = (id) => document.getElementById(id);
+const tela = $('tela'), palco = $('palco');
+
+// ---------- scena: solo la pallina, luce calda da studio, niente riflessi metallici
+const renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scena = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+camera.position.set(0, 0.25, 4.4);
+const controlli = new OrbitControls(camera, tela);
+controlli.enableDamping = true; controlli.enablePan = false;
+controlli.minDistance = 2.3; controlli.maxDistance = 7;
+controlli.autoRotate = true; controlli.autoRotateSpeed = 1.2;
+
+scena.add(new THREE.HemisphereLight(0xfff1e0, 0x2b1d14, 0.9));
+const chiave = new THREE.DirectionalLight(0xfff0dc, 2.4);
+scena.add(chiave);
+const controluce = new THREE.DirectionalLight(0xffd9a8, 1.1);
+controluce.position.set(2, 1.5, -3);
+scena.add(controluce);
+function posizionaLuce() {
+  // luce radente: quasi di lato, fa leggere il rilievo di passamanerie e perline
+  if ($('radente').checked) chiave.position.set(-4, 0.6, 0.9);
+  else chiave.position.set(-2, 2.6, 3);
+  chiave.intensity = $('radente').checked ? 3.2 : 2.4;
+}
+posizionaLuce();
+
+const geo = new THREE.SphereGeometry(1, 160, 112);
+const MATERIALI = {
+  // roughness alta e metalness zero: la luce si spande come su un tessuto; il sheen dà il
+  // bagliore radente del pelo (velluto) o della trama (cotone, raso)
+  velluto: { roughness: 0.96, sheen: 1.0, sheenRoughness: 0.35, normal: 1.0 },
+  cotone:  { roughness: 0.92, sheen: 0.35, sheenRoughness: 0.8, normal: 1.0 },
+  raso:    { roughness: 0.6,  sheen: 0.7,  sheenRoughness: 0.25, normal: 0.8 },
+  damasco: { roughness: 0.78, sheen: 0.55, sheenRoughness: 0.4, normal: 1.0 },
+};
+const mat = new THREE.MeshPhysicalMaterial({ metalness: 0, roughness: 0.9 });
+const sfera = new THREE.Mesh(geo, mat);
+scena.add(sfera);
+
+const caricatore = new THREE.TextureLoader();
+const cache = new Map();
+function texture(url, colore) {
+  if (cache.has(url)) return cache.get(url);
+  const p = new Promise((ok, ko) => caricatore.load(url, (t) => {
+    t.colorSpace = colore ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    ok(t);
+  }, undefined, ko));
+  cache.set(url, p);
+  return p;
+}
+
+// ---------- disegno solo quando serve (batteria)
+let sporco = true;
+const richiedi = () => { sporco = true; };
+controlli.addEventListener('change', richiedi);
+function ridimensiona() {
+  const r = palco.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / Math.max(r.height, 1);
+  camera.updateProjectionMatrix();
+  richiedi();
+}
+new ResizeObserver(ridimensiona).observe(palco);
+function ciclo() {
+  requestAnimationFrame(ciclo);
+  if (document.hidden || palco.dataset.vista !== 'pallina') return;
+  controlli.autoRotate = $('gira').checked;
+  const cambiato = controlli.update();
+  if (cambiato || sporco || controlli.autoRotate) { renderer.render(scena, camera); sporco = false; }
+}
+ciclo();
+
+// ---------- elenco e selezione
+let palline = [], attuale = -1;
+async function mostra(i) {
+  if (i === attuale || !palline[i]) return;
+  attuale = i;
+  const p = palline[i];
+  document.querySelectorAll('nav button').forEach((b, j) => b.setAttribute('aria-current', j === i));
+  $('nome').textContent = p.nome;
+  $('materiale').textContent = p.materiale;
+  $('attesa').textContent = 'Carico la pallina…';
+  const [colore, rilievo] = await Promise.all([texture(p.cartella + 'colore.jpg', true), texture(p.cartella + 'rilievo.jpg', false)]);
+  if (attuale !== i) return;
+  const m = MATERIALI[p.materiale] || MATERIALI.cotone;
+  mat.map = colore;
+  mat.sheenColorMap = colore;
+  mat.sheenColor.setScalar(1);
+  mat.normalMap = $('conRilievo').checked ? rilievo : null;
+  mat.userData.rilievo = rilievo;
+  mat.normalScale.setScalar(m.normal);
+  mat.roughness = m.roughness; mat.sheen = m.sheen; mat.sheenRoughness = m.sheenRoughness;
+  mat.needsUpdate = true;
+  $('attesa').textContent = '';
+  aggiornaPiatta();
+  richiedi();
+  history.replaceState(null, '', '#' + p.id);
+}
+function aggiornaPiatta() {
+  const p = palline[attuale]; if (!p) return;
+  const v = palco.dataset.vista;
+  const file = { foto: 'foto.jpg', confronto: 'confronto.png', colore: 'colore.jpg', rilievo: 'rilievo.jpg' }[v];
+  if (file) { $('piatta').src = p.cartella + file; $('piatta').alt = `${p.nome}: ${v}`; $('piatta').hidden = false; }
+}
+document.querySelectorAll('.viste button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.viste button').forEach((x) => x.setAttribute('aria-selected', x === b));
+  palco.dataset.vista = b.dataset.vista;
+  aggiornaPiatta(); richiedi();
+}));
+$('conRilievo').addEventListener('change', () => { mat.normalMap = $('conRilievo').checked ? mat.userData.rilievo : null; mat.needsUpdate = true; richiedi(); });
+$('radente').addEventListener('change', () => { posizionaLuce(); richiedi(); });
+$('gira').addEventListener('change', richiedi);
+addEventListener('keydown', (e) => {
+  if (e.target.closest('input')) return;
+  if (e.key === 'ArrowRight') mostra((attuale + 1) % palline.length);
+  if (e.key === 'ArrowLeft') mostra((attuale - 1 + palline.length) % palline.length);
+});
+
+fetch('assets/palline/indice.json').then((r) => r.json()).then((dati) => {
+  palline = dati;
+  const nav = $('elenco');
+  nav.innerHTML = '';
+  dati.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.innerHTML = `<img src="${p.cartella}ritaglio.png" alt="" loading="lazy" /><span></span>`;
+    b.querySelector('span').textContent = p.nome;
+    b.addEventListener('click', () => mostra(i));
+    nav.appendChild(b);
+  });
+  const da = dati.findIndex((p) => '#' + p.id === location.hash);
+  mostra(da >= 0 ? da : 0);
+}).catch(() => { $('elenco').innerHTML = '<p class="vuoto">Nessuna pallina pubblicata: esegui la skill pallina-da-foto.</p>'; });
+</script>
+</body>
+</html>
