@@ -10,6 +10,7 @@
    ha un riflesso anisotropo, steso lungo il nastro; l'organza è velata; il gros-grain è opaco
    e a coste. Nessun materiale è metallico. */
 import * as THREE from 'three';
+import { decori } from './decori.js';
 
 const DEG = Math.PI / 180;
 const punto = (lon, lat) => new THREE.Vector3(
@@ -357,5 +358,7 @@ export function fiocchi(lista, opz = {}) {
   const g = new THREE.Group();
   g.name = 'fiocchi';
   (lista || []).forEach((f, i) => g.add(unFiocco(f, i, opz.ambiente)));
+  // bacche, pigne, foglie e rametti che accompagnano il fiocco
+  if (opz.decori) g.add(decori(opz.decori, opz.ambiente));
   return g;
 }

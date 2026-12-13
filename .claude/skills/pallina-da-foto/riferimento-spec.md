@@ -163,6 +163,26 @@ I fiocchi **non** vanno nelle mappe: sono nastri 3D disegnati dalla pagina (`pub
 
 Guardando la foto: stima la larghezza del nastro rispetto al raggio della sfera, conta le anse, guarda dove cadono le code. Non serve copiare la piega esatta: conta che colore, materiale, misura e numero di anse siano giusti. Rametti, bacche e pigne non sono nastri e non si fanno.
 
+## Decori (facoltativi)
+
+Bacche, palline, pigne, foglie e rametti d'abete appoggiati sulla sfera, di solito attorno al fiocco. Come i fiocchi sono oggetti 3D (`public/decori.js`), non vanno nelle mappe. Misure in raggi, angoli in gradi.
+
+```jsonc
+"decori": [
+  { "tipo": "bacca",   "colore": "#cc1220", "posizione": [20, 89], "dimensione": 0.13, "gambo": 0.4, "sopra": 0.12 },
+  { "tipo": "pallina", "colore": "#c49a3e", "posizione": [-60, 84], "dimensione": 0.14, "sopra": 0.28 },
+  { "tipo": "pigna",   "posizione": [90, 82], "direzione": 70, "alza": 55, "dimensione": 0.38, "punte": "#d4ab57", "sopra": 0.16 },
+  { "tipo": "foglia",  "forma": "agrifoglio", "materiale": "glitter", "colore": "#c8962e", "posizione": [-60, 82], "direzione": -70, "alza": 55, "dimensione": 0.5, "sopra": 0.14 },
+  { "tipo": "foglia",  "forma": "ovale", "colore": "#b3121e", "bordo": "#d6ad4c", "larghezza": 0.5, "posizione": [-20, 86], "alza": 70, "dimensione": 0.5 },
+  { "tipo": "rametto", "posizione": [-120, 84], "direzione": -90, "alza": 28, "lunghezza": 0.77, "colore": "#55806f" }
+]
+```
+
+- `posizione`: dove il decoro tocca la sfera. `sopra`: quanto è sollevato (serve per farlo spuntare sopra il nodo del fiocco).
+- `direzione`: verso dove punta l'asse, in gradi attorno alla verticale (0 = verso chi guarda, 90 = a destra). `alza`: quanto si solleva dal piano tangente (90 = dritto in su).
+- foglie: `forma` `agrifoglio` o `ovale`; `materiale` `glitter` (foglia dorata) oppure tessuto, con `bordo` dipinto; `piega` e `curva` per la forma.
+- La pagina inquadra da sola l'altezza dei decori. La scatola della confezione arriva a 1,9: un mazzetto più alto ci sbatte contro.
+
 ## Esempi
 
 Medaglione stampato davanti e dietro, fianchi in velluto rosso, passamaneria traforata presa dalla foto (lo gnomo):

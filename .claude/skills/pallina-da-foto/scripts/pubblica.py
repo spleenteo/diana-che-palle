@@ -58,6 +58,8 @@ voce = {
 }
 if spec.get('fiocchi'):
     voce['fiocchi'] = spec['fiocchi']                 # disegnati in 3D da public/fiocchi.js
+if spec.get('decori'):
+    voce['decori'] = spec['decori']                   # bacche, pigne, foglie: public/decori.js
 indice = [v for v in indice if v['id'] != a.id] + [voce]
 indice.sort(key=lambda v: v['nome'].lower())
 json.dump(indice, open(idx_path, 'w'), indent=2, ensure_ascii=False)

@@ -542,6 +542,7 @@ try {
   for (const p of CATALOGO) {
     const v = p.texture && indice.find((x) => p.texture.startsWith(x.cartella));
     if (v?.fiocchi) p.fiocchi = v.fiocchi;
+    if (v?.decori) p.decori = v.decori;
   }
 } catch { /* senza indice, palline senza fiocco */ }
 
@@ -1591,7 +1592,7 @@ BALL_SLOTS.forEach((slot) => {
   mesh.scale.setScalar(radius);
   mesh.castShadow = true;
   const aggancio = new THREE.Mesh(asolaGeo, hookMat(prod)); aggancio.position.y = 1.1; mesh.add(aggancio);
-  if (prod.fiocchi) mesh.add(fiocchi(prod.fiocchi, { ambiente: scene.environment }));
+  if (prod.fiocchi || prod.decori) mesh.add(fiocchi(prod.fiocchi, { ambiente: scene.environment, decori: prod.decori }));
   mesh.userData.ball = balls.length;
   scene.add(mesh);
   ballMeshes.push(mesh);
@@ -1741,7 +1742,7 @@ const viewer = (() => {
   const pack = new THREE.Group();
   pack.visible = false;
   s2.add(pack);
-  const BW = 2.66, BH = 2.5, BASE_H = 0.16;   // larga abbastanza per i fiocchi più ampi (±1.27)
+  const BW = 2.66, BH = 2.9, BASE_H = 0.16;   // larga e alta abbastanza per fiocchi e decori (±1.27, fino a 1.78)
   const yBase = -1 - BASE_H / 2;               // la pallina (raggio 1) appoggia sulla base
   const yBoxTop = -1 + BH;
 
@@ -1875,11 +1876,12 @@ const viewer = (() => {
     const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     fitDist = mode === 'confezione'
       ? Math.max(1.75 / t, 1.95 / (t * cam.aspect)) + 1.2
-      : Math.max(1.55 / t, 1.45 / (t * cam.aspect));
+      : Math.max(Math.max(1.55, (cima + 1) / 2 + 0.12) / t, 1.45 / (t * cam.aspect));
     controls.minDistance = fitDist * 0.55;
     controls.maxDistance = fitDist * 1.6;
   }
   let fitDist = 5.5;
+  let cima = 1;          // quanto sporge in alto la pallina col suo fiocco e i decori
   function frame() {
     if (!running) return;
     const t = clock.getElapsedTime();
@@ -1897,8 +1899,9 @@ const viewer = (() => {
       cam.position.set(0.55, 0.45, 1).normalize().multiplyScalar(fitDist);
       controls.target.set(0, 0.22, 0);
     } else {
-      cam.position.set(0, 0.12, 1).normalize().multiplyScalar(fitDist);
-      controls.target.set(0, 0.08, 0);
+      const cy = Math.max(0.08, (cima - 1) / 2);
+      cam.position.set(0, 0.12, 1).normalize().multiplyScalar(fitDist).add(new THREE.Vector3(0, cy, 0));
+      controls.target.set(0, cy, 0);
     }
     controls.autoRotate = true;
     controls.autoRotateSpeed = mode === 'confezione' ? 0.8 : 1.4;
@@ -1911,7 +1914,9 @@ const viewer = (() => {
       mat.userData.trimTint.value.copy(trimTintFor(p));
       aggancio.material = hookMat(p);
       ball.getObjectByName('fiocchi')?.removeFromParent();
-      if (p.fiocchi) ball.add(fiocchi(p.fiocchi, { ambiente: s2.environment }));
+      if (p.fiocchi || p.decori) ball.add(fiocchi(p.fiocchi, { ambiente: s2.environment, decori: p.decori }));
+      const fc = ball.getObjectByName('fiocchi');
+      cima = fc ? Math.max(1, new THREE.Box3().setFromObject(fc).max.y) : 1;
       this.setMode('pallina');
     },
     setMode(m) {

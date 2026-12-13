@@ -35,8 +35,8 @@ Poi descrivi a te stesso la pallina, guardando la foto e la griglia:
 - **Struttura**: spicchi (quanti, dove sono le cuciture in longitudine), medaglioni ovali davanti/dietro, fasce, calotte.
 - **Passamanerie**: dove corrono (meridiani, paralleli, bordi di ovali, spirali); larghezza in gradi; aspetto (gimp a riccioli, cordoncino ritorto, nastro con specchietti, treccia traforata).
 - **Applicazioni**: perle, perline, cristalli, paillettes, stelline, fiorellini; dove e quanto grandi.
-- **Da escludere** dalle mappe: fiocchi, nastri, fili per appendere, rametti e bacche. Sono fuori dalla sfera: coprono pezzi di tessuto, che vanno esclusi con poligoni in `escludi` e verranno reinventati.
-- **Fiocchi di nastro**: dopo aver escluso il fiocco dalle mappe, puoi ricostruirlo in 3D con la sezione `fiocchi` della specifica (colore, materiale, larghezza, anse, code). Rametti, bacche e pigne invece no.
+- **Da escludere** dalle mappe: fiocchi, nastri, fili per appendere, rametti, bacche e pigne. Sono fuori dalla sfera: coprono pezzi di tessuto, che vanno esclusi con poligoni in `escludi` e verranno reinventati.
+- **Fiocchi di nastro**: dopo aver escluso il fiocco dalle mappe, puoi ricostruirlo in 3D con la sezione `fiocchi` della specifica (colore, materiale, larghezza, anse, code). Bacche, pigne, palline, foglie e rametti d'abete si ricostruiscono con la sezione `decori`.
 
 Leggi le coordinate dalla griglia: longitudine 0 al centro, positiva a destra; latitudine +90 in alto. Le linee sono ogni 15°.
 

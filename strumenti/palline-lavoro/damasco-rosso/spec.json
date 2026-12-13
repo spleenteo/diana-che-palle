@@ -236,11 +236,151 @@
       "apertura_code": 50,
       "posizione": [
         0,
-        84
+        72
       ],
       "seme": 4,
-      "pendenza": 8,
-      "stacco": 0.07
+      "pendenza": 14,
+      "stacco": 0.03
+    }
+  ],
+  "decori": [
+    {
+      "tipo": "rametto",
+      "posizione": [
+        -120,
+        84
+      ],
+      "direzione": -90,
+      "alza": 28,
+      "lunghezza": 0.77,
+      "seme": 1,
+      "sopra": 0.12
+    },
+    {
+      "tipo": "rametto",
+      "posizione": [
+        -170,
+        82
+      ],
+      "direzione": -140,
+      "alza": 28,
+      "lunghezza": 0.61,
+      "seme": 2,
+      "sopra": 0.12
+    },
+    {
+      "tipo": "rametto",
+      "posizione": [
+        150,
+        84
+      ],
+      "direzione": 110,
+      "alza": 28,
+      "lunghezza": 0.55,
+      "seme": 3,
+      "sopra": 0.12
+    },
+    {
+      "tipo": "foglia",
+      "forma": "agrifoglio",
+      "materiale": "glitter",
+      "colore": "#c8962e",
+      "posizione": [
+        -60,
+        82
+      ],
+      "direzione": -70,
+      "alza": 55,
+      "dimensione": 0.5,
+      "sopra": 0.14
+    },
+    {
+      "tipo": "foglia",
+      "forma": "agrifoglio",
+      "materiale": "glitter",
+      "colore": "#c8962e",
+      "posizione": [
+        60,
+        84
+      ],
+      "direzione": 70,
+      "alza": 55,
+      "dimensione": 0.46,
+      "sopra": 0.14
+    },
+    {
+      "tipo": "foglia",
+      "forma": "ovale",
+      "colore": "#b3121e",
+      "bordo": "#d6ad4c",
+      "posizione": [
+        -20,
+        86
+      ],
+      "direzione": -25,
+      "alza": 70,
+      "dimensione": 0.5,
+      "larghezza": 0.5,
+      "sopra": 0.14
+    },
+    {
+      "tipo": "foglia",
+      "forma": "ovale",
+      "colore": "#b3121e",
+      "bordo": "#d6ad4c",
+      "posizione": [
+        30,
+        86
+      ],
+      "direzione": 30,
+      "alza": 62,
+      "dimensione": 0.42,
+      "larghezza": 0.5,
+      "sopra": 0.14
+    },
+    {
+      "tipo": "pigna",
+      "posizione": [
+        90,
+        82
+      ],
+      "direzione": 70,
+      "alza": 55,
+      "dimensione": 0.38,
+      "seme": 4,
+      "sopra": 0.16
+    },
+    {
+      "tipo": "pallina",
+      "colore": "#c49a3e",
+      "posizione": [
+        -60,
+        84
+      ],
+      "sopra": 0.28,
+      "dimensione": 0.14
+    },
+    {
+      "tipo": "bacca",
+      "colore": "#cc1220",
+      "posizione": [
+        20,
+        89
+      ],
+      "dimensione": 0.13,
+      "gambo": 0.4,
+      "sopra": 0.12
+    },
+    {
+      "tipo": "bacca",
+      "colore": "#c40f1c",
+      "posizione": [
+        -25,
+        88
+      ],
+      "dimensione": 0.1,
+      "gambo": 0.30000000000000004,
+      "sopra": 0.12
     }
   ]
 }

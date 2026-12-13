@@ -233,10 +233,16 @@ async function mostra(i) {
   mat.needsUpdate = true;
   // fiocchi: nastri 3D sopra la sfera, se la pallina li ha
   sfera.getObjectByName('fiocchi')?.removeFromParent();
-  if (p.fiocchi) sfera.add(fiocchi(p.fiocchi, { ambiente }));
+  if (p.fiocchi || p.decori) sfera.add(fiocchi(p.fiocchi, { ambiente, decori: p.decori }));
   const f = sfera.getObjectByName('fiocchi');
   if (f) f.visible = $('conFiocco').checked;
-  $('conFioccoL').hidden = !p.fiocchi;
+  $('conFioccoL').hidden = !(p.fiocchi || p.decori);
+  // inquadra tutto: la pallina (da -1 a 1) più quello che sporge sopra, fiocco e decori
+  const cima = f ? Math.max(1, new THREE.Box3().setFromObject(f).max.y) : 1;
+  const meta = (cima + 1) / 2;
+  controlli.target.set(0, (cima - 1) / 2, 0);
+  camera.position.copy(controlli.target).add(new THREE.Vector3(0, 0.4, 5.4).multiplyScalar(meta / 1.12));
+  controlli.update();
   $('attesa').textContent = '';
   aggiornaPiatta();
   richiedi();
