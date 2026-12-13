@@ -1,229 +1,257 @@
 {
- "nome": "Alberello di paillettes",
- "descrizione": "",
- "materiale": "raso",
- "escludi": [
-  [
-   [
-    300,
-    370
-   ],
-   [
-    940,
-    370
-   ],
-   [
-    940,
-    450
-   ],
-   [
-    860,
-    470
-   ],
-   [
-    760,
-    470
-   ],
-   [
-    700,
-    452
-   ],
-   [
-    560,
-    452
-   ],
-   [
-    460,
-    500
-   ],
-   [
-    360,
-    560
-   ],
-   [
-    300,
-    580
-   ]
-  ],
-  [
-   [
-    845,
-    450
-   ],
-   [
-    940,
-    450
-   ],
-   [
-    940,
-    820
-   ],
-   [
-    895,
-    820
-   ],
-   [
-    880,
-    620
-   ]
-  ],
-  [
-   [
-    290,
-    560
-   ],
-   [
-    345,
-    540
-   ],
-   [
-    340,
-    900
-   ],
-   [
-    290,
-    900
-   ]
-  ]
- ],
- "regioni": [
-  {
-   "id": "fondo",
-   "forma": {
-    "tipo": "tutto"
-   },
-   "tinta": "#2f5450",
-   "grana": "cotone",
-   "rilievo": 0.3
-  },
-  {
-   "id": "fianchi",
-   "forma": {
-    "tipo": "spicchio",
-    "intervalli": [
-     [
-      58,
-      118
-     ],
-     [
-      238,
-      298
-     ]
-    ]
-   },
-   "tinta": "#2f5450",
-   "grana": "cotone",
-   "rilievo": 0.3
-  },
-  {
-   "id": "medaglione",
-   "forma": {
-    "tipo": "spicchio",
-    "intervalli": [
-     [
-      -50,
-      46
-     ],
-     [
-      130,
-      226
-     ]
-    ]
-   },
-   "ripeti": {
-    "volte": 2,
-    "specchia": true
-   },
-   "tassello": 10,
-   "visibilita_min": 0.3,
-   "campioni": [
+  "nome": "Alberello di paillettes",
+  "descrizione": "",
+  "materiale": "raso",
+  "escludi": [
     [
-     680,
-     560,
-     740,
-     620
+      [
+        300,
+        370
+      ],
+      [
+        940,
+        370
+      ],
+      [
+        940,
+        450
+      ],
+      [
+        860,
+        470
+      ],
+      [
+        760,
+        470
+      ],
+      [
+        700,
+        452
+      ],
+      [
+        560,
+        452
+      ],
+      [
+        460,
+        500
+      ],
+      [
+        360,
+        560
+      ],
+      [
+        300,
+        580
+      ]
     ],
     [
-     690,
-     620,
-     740,
-     655
+      [
+        845,
+        450
+      ],
+      [
+        940,
+        450
+      ],
+      [
+        940,
+        820
+      ],
+      [
+        895,
+        820
+      ],
+      [
+        880,
+        620
+      ]
+    ],
+    [
+      [
+        290,
+        560
+      ],
+      [
+        345,
+        540
+      ],
+      [
+        340,
+        900
+      ],
+      [
+        290,
+        900
+      ]
     ]
-   ],
-   "foto": true
-  }
- ],
- "passamanerie": [
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": -50
-   },
-   "larghezza": 15,
-   "stile": "gimp",
-   "colori": [
-    "#d9b47c",
-    "#7a5228"
-   ]
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": 46
-   },
-   "larghezza": 15,
-   "stile": "gimp",
-   "colori": [
-    "#d9b47c",
-    "#7a5228"
-   ]
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": 130
-   },
-   "larghezza": 15,
-   "stile": "gimp",
-   "colori": [
-    "#d9b47c",
-    "#7a5228"
-   ]
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": -134
-   },
-   "larghezza": 15,
-   "stile": "gimp",
-   "colori": [
-    "#d9b47c",
-    "#7a5228"
-   ]
-  }
- ],
- "applicazioni": [
-  {
-   "tipo": "stella",
-   "colore": "#d9b46a",
-   "diametro": 5,
-   "sparse": {
-    "quante": 9,
-    "distanza": 22,
-    "regione": "fianchi"
-   }
-  },
-  {
-   "tipo": "perlina",
-   "colore": "#b8282a",
-   "diametro": 1.8,
-   "sparse": {
-    "quante": 16,
-    "distanza": 12,
-    "regione": "fianchi"
-   }
-  }
- ],
- "luce": 0.6
+  ],
+  "regioni": [
+    {
+      "id": "fondo",
+      "forma": {
+        "tipo": "tutto"
+      },
+      "tinta": "#2f5450",
+      "grana": "cotone",
+      "rilievo": 0.3
+    },
+    {
+      "id": "fianchi",
+      "forma": {
+        "tipo": "spicchio",
+        "intervalli": [
+          [
+            58,
+            118
+          ],
+          [
+            238,
+            298
+          ]
+        ]
+      },
+      "tinta": "#2f5450",
+      "grana": "cotone",
+      "rilievo": 0.3
+    },
+    {
+      "id": "medaglione",
+      "forma": {
+        "tipo": "spicchio",
+        "intervalli": [
+          [
+            -50,
+            46
+          ],
+          [
+            130,
+            226
+          ]
+        ]
+      },
+      "ripeti": {
+        "volte": 2,
+        "specchia": true
+      },
+      "tassello": 10,
+      "visibilita_min": 0.3,
+      "campioni": [
+        [
+          680,
+          560,
+          740,
+          620
+        ],
+        [
+          690,
+          620,
+          740,
+          655
+        ]
+      ],
+      "foto": true
+    }
+  ],
+  "passamanerie": [
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -50
+      },
+      "larghezza": 15,
+      "stile": "gimp",
+      "colori": [
+        "#d9b47c",
+        "#7a5228"
+      ]
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 46
+      },
+      "larghezza": 15,
+      "stile": "gimp",
+      "colori": [
+        "#d9b47c",
+        "#7a5228"
+      ]
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 130
+      },
+      "larghezza": 15,
+      "stile": "gimp",
+      "colori": [
+        "#d9b47c",
+        "#7a5228"
+      ]
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -134
+      },
+      "larghezza": 15,
+      "stile": "gimp",
+      "colori": [
+        "#d9b47c",
+        "#7a5228"
+      ]
+    }
+  ],
+  "applicazioni": [
+    {
+      "tipo": "stella",
+      "colore": "#d9b46a",
+      "diametro": 5,
+      "sparse": {
+        "quante": 9,
+        "distanza": 22,
+        "regione": "fianchi"
+      }
+    },
+    {
+      "tipo": "perlina",
+      "colore": "#b8282a",
+      "diametro": 1.8,
+      "sparse": {
+        "quante": 16,
+        "distanza": 12,
+        "regione": "fianchi"
+      }
+    }
+  ],
+  "luce": 0.6,
+  "fiocchi": [
+    {
+      "colore": "#5b5a2c",
+      "materiale": "grosgrain",
+      "righe": [
+        "#2f4a2b",
+        "#b23a28",
+        "#d1a64e",
+        "#4d5a2a",
+        "#8c2a22",
+        "#d1a64e",
+        "#2f4a2b"
+      ],
+      "larghezza": 0.17,
+      "anse": 4,
+      "lunghezza_anse": 1.2,
+      "altezza_anse": 0.55,
+      "code": 1.9,
+      "apertura_code": 70,
+      "posizione": [
+        0,
+        84
+      ],
+      "seme": 5,
+      "pendenza": 2,
+      "stacco": 0.1
+    }
+  ]
 }

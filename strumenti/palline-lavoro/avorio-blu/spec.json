@@ -250,5 +250,38 @@
         -3
       ]
     }
+  ],
+  "fiocchi": [
+    {
+      "colore": "#1b2552",
+      "materiale": "raso",
+      "larghezza": 0.22,
+      "anse": 4,
+      "lunghezza_anse": 0.72,
+      "altezza_anse": 0.36,
+      "code": 1.25,
+      "posizione": [
+        -8,
+        74
+      ],
+      "rotazione": 8,
+      "apertura_code": 40,
+      "seme": 4
+    },
+    {
+      "colore": "#c9a13a",
+      "materiale": "grosgrain",
+      "larghezza": 0.14,
+      "anse": 2,
+      "lunghezza_anse": 0.42,
+      "altezza_anse": 0.42,
+      "code": 0.45,
+      "posizione": [
+        6,
+        82
+      ],
+      "pendenza": -25,
+      "seme": 6
+    }
   ]
 }

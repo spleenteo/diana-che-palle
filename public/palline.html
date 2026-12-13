@@ -100,6 +100,7 @@
     <label><input type="checkbox" id="gira" checked /> Gira da sola</label>
     <label><input type="checkbox" id="conRilievo" checked /> Rilievo</label>
     <label><input type="checkbox" id="radente" /> Luce radente</label>
+    <label id="conFioccoL"><input type="checkbox" id="conFiocco" checked /> Fiocco</label>
     <span class="nota">Trascina per girarla · rotella per avvicinarti · ← → per cambiare pallina</span>
   </div>
 </main>
@@ -115,6 +116,8 @@
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { fiocchi } from './fiocchi.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const $ = (id) => document.getElementById(id);
 const tela = $('tela'), palco = $('palco');
@@ -125,16 +128,28 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scena = new THREE.Scene();
+// una stanza neutra da riflettere: serve al raso dei fiocchi (i tessuti sono opachi e quasi non la vedono)
+const ambiente = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+// (solo per i fiocchi: le palline restano illuminate dalle luci, come i tessuti in vetrina)
 const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-camera.position.set(0, 0.25, 4.4);
+camera.position.set(0, 0.6, 5.4);
 const controlli = new OrbitControls(camera, tela);
 controlli.enableDamping = true; controlli.enablePan = false;
+controlli.target.set(0, 0.22, 0);   // un po' sopra il centro: c'è anche il fiocco
 controlli.minDistance = 2.3; controlli.maxDistance = 7;
 controlli.autoRotate = true; controlli.autoRotateSpeed = 1.2;
 
 scena.add(new THREE.HemisphereLight(0xfff1e0, 0x2b1d14, 0.9));
 const chiave = new THREE.DirectionalLight(0xfff0dc, 2.4);
+chiave.castShadow = true;
+chiave.shadow.mapSize.set(2048, 2048);
+chiave.shadow.camera.left = chiave.shadow.camera.bottom = -1.8;
+chiave.shadow.camera.right = chiave.shadow.camera.top = 1.8;
+chiave.shadow.bias = -0.0004; chiave.shadow.normalBias = 0.02;
+chiave.shadow.radius = 4;
 scena.add(chiave);
 const controluce = new THREE.DirectionalLight(0xffd9a8, 1.1);
 controluce.position.set(2, 1.5, -3);
@@ -158,6 +173,7 @@ const MATERIALI = {
 };
 const mat = new THREE.MeshPhysicalMaterial({ metalness: 0, roughness: 0.9 });
 const sfera = new THREE.Mesh(geo, mat);
+sfera.receiveShadow = true;
 scena.add(sfera);
 
 const caricatore = new THREE.TextureLoader();
@@ -215,6 +231,12 @@ async function mostra(i) {
   mat.normalScale.setScalar(m.normal);
   mat.roughness = m.roughness; mat.sheen = m.sheen; mat.sheenRoughness = m.sheenRoughness;
   mat.needsUpdate = true;
+  // fiocchi: nastri 3D sopra la sfera, se la pallina li ha
+  sfera.getObjectByName('fiocchi')?.removeFromParent();
+  if (p.fiocchi) sfera.add(fiocchi(p.fiocchi, { ambiente }));
+  const f = sfera.getObjectByName('fiocchi');
+  if (f) f.visible = $('conFiocco').checked;
+  $('conFioccoL').hidden = !p.fiocchi;
   $('attesa').textContent = '';
   aggiornaPiatta();
   richiedi();
@@ -233,6 +255,7 @@ document.querySelectorAll('.viste button').forEach((b) => b.addEventListener('cl
 }));
 $('conRilievo').addEventListener('change', () => { mat.normalMap = $('conRilievo').checked ? mat.userData.rilievo : null; mat.needsUpdate = true; richiedi(); });
 $('radente').addEventListener('change', () => { posizionaLuce(); richiedi(); });
+$('conFiocco').addEventListener('change', () => { const f = sfera.getObjectByName('fiocchi'); if (f) f.visible = $('conFiocco').checked; richiedi(); });
 $('gira').addEventListener('change', richiedi);
 addEventListener('keydown', (e) => {
   if (e.target.closest('input')) return;

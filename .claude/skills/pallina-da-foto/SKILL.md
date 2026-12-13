@@ -35,7 +35,8 @@ Poi descrivi a te stesso la pallina, guardando la foto e la griglia:
 - **Struttura**: spicchi (quanti, dove sono le cuciture in longitudine), medaglioni ovali davanti/dietro, fasce, calotte.
 - **Passamanerie**: dove corrono (meridiani, paralleli, bordi di ovali, spirali); larghezza in gradi; aspetto (gimp a riccioli, cordoncino ritorto, nastro con specchietti, treccia traforata).
 - **Applicazioni**: perle, perline, cristalli, paillettes, stelline, fiorellini; dove e quanto grandi.
-- **Da escludere**: fiocchi, nastri, fili per appendere, rametti e bacche. **Non vanno ricostruiti**: sono fuori dalla sfera. Coprono pezzi di tessuto, che vanno esclusi con poligoni in `escludi`, e verranno reinventati.
+- **Da escludere** dalle mappe: fiocchi, nastri, fili per appendere, rametti e bacche. Sono fuori dalla sfera: coprono pezzi di tessuto, che vanno esclusi con poligoni in `escludi` e verranno reinventati.
+- **Fiocchi di nastro**: dopo aver escluso il fiocco dalle mappe, puoi ricostruirlo in 3D con la sezione `fiocchi` della specifica (colore, materiale, larghezza, anse, code). Rametti, bacche e pigne invece no.
 
 Leggi le coordinate dalla griglia: longitudine 0 al centro, positiva a destra; latitudine +90 in alto. Le linee sono ogni 15°.
 
@@ -78,7 +79,7 @@ python3 costruisci.py strumenti/palline-lavoro/<id>/spec.json
 python3 pubblica.py strumenti/palline-lavoro/<id> <id>
 ```
 
-Si vede in `public/palline.html` (servi `public/` con `python3 -m http.server 8765 --directory public` e apri `http://localhost:8765/palline.html#<id>`). Per controllare la resa reale nel browser, se hai Playwright, fai uno screenshot della vista "Pallina 3D" e della vista "Confronto".
+Si vede in `public/palline.html` (i fiocchi si accendono e spengono con l'interruttore "Fiocco") (servi `public/` con `python3 -m http.server 8765 --directory public` e apri `http://localhost:8765/palline.html#<id>`). Per controllare la resa reale nel browser, se hai Playwright, fai uno screenshot della vista "Pallina 3D" e della vista "Confronto".
 
 Per usarla sull'albero (`public/index.html`), il prodotto nel `CATALOGO` prende `texture: 'assets/palline/<id>/colore.jpg'`; il rilievo `rilievo.jpg` va passato come `normalMap` (oggi l'albero non lo carica: chiedi prima di toccare la pagina dell'albero).
 

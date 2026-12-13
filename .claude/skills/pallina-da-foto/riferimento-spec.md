@@ -133,6 +133,36 @@ Disegnate sopra tutto, con rilievo forte e ombra di contatto. Tipi: `perla`, `pe
 }
 ```
 
+## Fiocchi (facoltativi)
+
+I fiocchi **non** vanno nelle mappe: sono nastri 3D disegnati dalla pagina (`public/fiocchi.js`), sopra la sfera. `pubblica.py` li copia nell'indice e albero, scheda e laboratorio li costruiscono da lì. Misure in **raggi della pallina** (1 = raggio), angoli in gradi. Più fiocchi uno sopra l'altro: il primo è quello sotto.
+
+```jsonc
+"fiocchi": [
+  {
+    "colore": "#c64a1b",
+    "materiale": "raso",          // raso (riflesso stirato lungo il nastro) | organza (velata) | grosgrain (opaco, a coste)
+    "opacita": 0.6,               // solo organza
+    "righe": ["#7a1f22", "#2f5a3a", "#c9a03a"],   // facoltativo: righe nel senso della lunghezza, dall'alto in basso
+    "larghezza": 0.4,             // larghezza del nastro (0.4 = un nastro largo come nell'astratto arancio)
+    "anse": 2,                    // 2 = un fiocco semplice, 4 o 6 = anse doppie e triple, più corte sopra
+    "lunghezza_anse": 0.9,        // quanto escono di lato
+    "altezza_anse": 0.45,         // quanto sono gonfie (profondità dell'ansa)
+    "pendenza": 22,               // quanto cadono verso il basso; negativa = anse all'insù
+    "apertura_anse": 16,          // quanto si apre il buco dell'ansa visto da davanti
+    "code": 1.2,                  // lunghezza delle code, come arco sulla sfera
+    "numero_code": 2,
+    "apertura_code": 30,          // quanto si divaricano
+    "asimmetria": 0.85,           // la seconda coda è un po' più corta
+    "posizione": [0, 70],         // [lon, lat] del nodo
+    "rotazione": 0,               // gira tutto il fiocco attorno alla verticale
+    "seme": 3                     // piccole irregolarità diverse
+  }
+]
+```
+
+Guardando la foto: stima la larghezza del nastro rispetto al raggio della sfera, conta le anse, guarda dove cadono le code. Non serve copiare la piega esatta: conta che colore, materiale, misura e numero di anse siano giusti. Rametti, bacche e pigne non sono nastri e non si fanno.
+
 ## Esempi
 
 Medaglione stampato davanti e dietro, fianchi in velluto rosso, passamaneria traforata presa dalla foto (lo gnomo):

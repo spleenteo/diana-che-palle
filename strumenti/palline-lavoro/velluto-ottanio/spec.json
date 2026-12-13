@@ -1,680 +1,699 @@
 {
- "nome": "Velluto ottanio con fiori",
- "descrizione": "",
- "materiale": "velluto",
- "seme": 1,
- "escludi": [
-  [
-   [
-    270,
-    250
-   ],
-   [
-    860,
-    250
-   ],
-   [
-    860,
-    350
-   ],
-   [
-    760,
-    400
-   ],
-   [
-    690,
-    440
-   ],
-   [
-    650,
-    600
-   ],
-   [
-    590,
-    700
-   ],
-   [
-    330,
-    645
-   ],
-   [
-    270,
-    625
-   ]
-  ],
-  [
-   [
-    518,
-    688
-   ],
-   [
-    582,
-    688
-   ],
-   [
-    588,
-    760
-   ],
-   [
-    588,
-    835
-   ],
-   [
-    578,
-    1018
-   ],
-   [
-    528,
-    1018
-   ],
-   [
-    502,
-    835
-   ],
-   [
-    502,
-    760
-   ]
-  ]
- ],
- "regioni": [
-  {
-   "id": "fondo",
-   "forma": {
-    "tipo": "tutto"
-   },
-   "campioni": [
+  "nome": "Velluto ottanio con fiori",
+  "descrizione": "",
+  "materiale": "velluto",
+  "seme": 1,
+  "escludi": [
     [
-     590,
-     860,
-     700,
-     990
+      [
+        270,
+        250
+      ],
+      [
+        860,
+        250
+      ],
+      [
+        860,
+        350
+      ],
+      [
+        760,
+        400
+      ],
+      [
+        690,
+        440
+      ],
+      [
+        650,
+        600
+      ],
+      [
+        590,
+        700
+      ],
+      [
+        330,
+        645
+      ],
+      [
+        270,
+        625
+      ]
     ],
     [
-     880,
-     450,
-     960,
-     560
-    ],
-    [
-     410,
-     690,
-     500,
-     790
+      [
+        518,
+        688
+      ],
+      [
+        582,
+        688
+      ],
+      [
+        588,
+        760
+      ],
+      [
+        588,
+        835
+      ],
+      [
+        578,
+        1018
+      ],
+      [
+        528,
+        1018
+      ],
+      [
+        502,
+        835
+      ],
+      [
+        502,
+        760
+      ]
     ]
-   ],
-   "tassello": 16,
-   "grana": "velluto",
-   "armonizza": 0,
-   "ritocco": {
-    "luminosita": 0.88,
-    "saturazione": 1.1
-   },
-   "rilievo": 0.8
-  }
- ],
- "passamanerie": [
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": -67
-   },
-   "larghezza": 16,
-   "campione": {
-    "punti": [
-     [
-      705,
-      500
-     ],
-     [
-      735,
-      595
-     ],
-     [
-      790,
-      725
-     ],
-     [
-      860,
-      805
-     ],
-     [
-      922,
-      862
-     ]
-    ],
-    "larghezza_px": 90,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f",
-     "#7a98b0",
-     "#5a86a8"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 1.0
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": 23
-   },
-   "larghezza": 16,
-   "campione": {
-    "punti": [
-     [
-      705,
-      500
-     ],
-     [
-      735,
-      595
-     ],
-     [
-      790,
-      725
-     ],
-     [
-      860,
-      805
-     ],
-     [
-      922,
-      862
-     ]
-    ],
-    "larghezza_px": 90,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f",
-     "#7a98b0",
-     "#5a86a8"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 0.92
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": 113
-   },
-   "larghezza": 16,
-   "campione": {
-    "punti": [
-     [
-      705,
-      500
-     ],
-     [
-      735,
-      595
-     ],
-     [
-      790,
-      725
-     ],
-     [
-      860,
-      805
-     ],
-     [
-      922,
-      862
-     ]
-    ],
-    "larghezza_px": 90,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f",
-     "#7a98b0",
-     "#5a86a8"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 1.08
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": -157
-   },
-   "larghezza": 16,
-   "campione": {
-    "punti": [
-     [
-      705,
-      500
-     ],
-     [
-      735,
-      595
-     ],
-     [
-      790,
-      725
-     ],
-     [
-      860,
-      805
-     ],
-     [
-      922,
-      862
-     ]
-    ],
-    "larghezza_px": 90,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f",
-     "#7a98b0",
-     "#5a86a8"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 0.96
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": 3
-   },
-   "larghezza": 7.5,
-   "campione": {
-    "punti": [
-     [
-      640,
-      630
-     ],
-     [
-      665,
-      700
-     ],
-     [
-      700,
-      780
-     ],
-     [
-      745,
-      860
-     ],
-     [
-      790,
-      930
-     ],
-     [
-      825,
-      985
-     ]
-    ],
-    "larghezza_px": 52,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 1.0
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": 43
-   },
-   "larghezza": 7.5,
-   "campione": {
-    "punti": [
-     [
-      640,
-      630
-     ],
-     [
-      665,
-      700
-     ],
-     [
-      700,
-      780
-     ],
-     [
-      745,
-      860
-     ],
-     [
-      790,
-      930
-     ],
-     [
-      825,
-      985
-     ]
-    ],
-    "larghezza_px": 52,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 1.05
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": 93
-   },
-   "larghezza": 7.5,
-   "campione": {
-    "punti": [
-     [
-      640,
-      630
-     ],
-     [
-      665,
-      700
-     ],
-     [
-      700,
-      780
-     ],
-     [
-      745,
-      860
-     ],
-     [
-      790,
-      930
-     ],
-     [
-      825,
-      985
-     ]
-    ],
-    "larghezza_px": 52,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 0.95
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": 133
-   },
-   "larghezza": 7.5,
-   "campione": {
-    "punti": [
-     [
-      640,
-      630
-     ],
-     [
-      665,
-      700
-     ],
-     [
-      700,
-      780
-     ],
-     [
-      745,
-      860
-     ],
-     [
-      790,
-      930
-     ],
-     [
-      825,
-      985
-     ]
-    ],
-    "larghezza_px": 52,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 1.1
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": -177
-   },
-   "larghezza": 7.5,
-   "campione": {
-    "punti": [
-     [
-      640,
-      630
-     ],
-     [
-      665,
-      700
-     ],
-     [
-      700,
-      780
-     ],
-     [
-      745,
-      860
-     ],
-     [
-      790,
-      930
-     ],
-     [
-      825,
-      985
-     ]
-    ],
-    "larghezza_px": 52,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 0.9
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": -137
-   },
-   "larghezza": 7.5,
-   "campione": {
-    "punti": [
-     [
-      640,
-      630
-     ],
-     [
-      665,
-      700
-     ],
-     [
-      700,
-      780
-     ],
-     [
-      745,
-      860
-     ],
-     [
-      790,
-      930
-     ],
-     [
-      825,
-      985
-     ]
-    ],
-    "larghezza_px": 52,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 1.03
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": -87
-   },
-   "larghezza": 7.5,
-   "campione": {
-    "punti": [
-     [
-      640,
-      630
-     ],
-     [
-      665,
-      700
-     ],
-     [
-      700,
-      780
-     ],
-     [
-      745,
-      860
-     ],
-     [
-      790,
-      930
-     ],
-     [
-      825,
-      985
-     ]
-    ],
-    "larghezza_px": 52,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 0.97
-  },
-  {
-   "curva": {
-    "tipo": "meridiano",
-    "lon": -47
-   },
-   "larghezza": 7.5,
-   "campione": {
-    "punti": [
-     [
-      640,
-      630
-     ],
-     [
-      665,
-      700
-     ],
-     [
-      700,
-      780
-     ],
-     [
-      745,
-      860
-     ],
-     [
-      790,
-      930
-     ],
-     [
-      825,
-      985
-     ]
-    ],
-    "larghezza_px": 52,
-    "trasparenti": [
-     "#0a4a85",
-     "#1b72a2",
-     "#03356f"
-    ],
-    "tolleranza": 0.16
-   },
-   "scala": 1.07
-  }
- ],
- "applicazioni": [
-  {
-   "tipo": "cristallo",
-   "colore": "#1c2f9a",
-   "diametro": 3,
-   "variazione": 0.12,
-   "lungo": 0,
-   "passo": 34,
-   "scarto": [
-    12,
-    -12
-   ],
-   "alterna": 1
-  },
-  {
-   "tipo": "cristallo",
-   "colore": "#1c2f9a",
-   "diametro": 3,
-   "variazione": 0.12,
-   "lungo": 1,
-   "passo": 29,
-   "scarto": [
-    12,
-    -12
-   ],
-   "alterna": 1
-  },
-  {
-   "tipo": "cristallo",
-   "colore": "#1c2f9a",
-   "diametro": 3,
-   "variazione": 0.12,
-   "lungo": 2,
-   "passo": 38,
-   "scarto": [
-    12,
-    -12
-   ],
-   "alterna": 1
-  },
-  {
-   "tipo": "cristallo",
-   "colore": "#1c2f9a",
-   "diametro": 3,
-   "variazione": 0.12,
-   "lungo": 3,
-   "passo": 31,
-   "scarto": [
-    12,
-    -12
-   ],
-   "alterna": 1
-  }
- ]
+  ],
+  "regioni": [
+    {
+      "id": "fondo",
+      "forma": {
+        "tipo": "tutto"
+      },
+      "campioni": [
+        [
+          590,
+          860,
+          700,
+          990
+        ],
+        [
+          880,
+          450,
+          960,
+          560
+        ],
+        [
+          410,
+          690,
+          500,
+          790
+        ]
+      ],
+      "tassello": 16,
+      "grana": "velluto",
+      "armonizza": 0,
+      "ritocco": {
+        "luminosita": 0.88,
+        "saturazione": 1.1
+      },
+      "rilievo": 0.8
+    }
+  ],
+  "passamanerie": [
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -67
+      },
+      "larghezza": 16,
+      "campione": {
+        "punti": [
+          [
+            705,
+            500
+          ],
+          [
+            735,
+            595
+          ],
+          [
+            790,
+            725
+          ],
+          [
+            860,
+            805
+          ],
+          [
+            922,
+            862
+          ]
+        ],
+        "larghezza_px": 90,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f",
+          "#7a98b0",
+          "#5a86a8"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 1.0
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 23
+      },
+      "larghezza": 16,
+      "campione": {
+        "punti": [
+          [
+            705,
+            500
+          ],
+          [
+            735,
+            595
+          ],
+          [
+            790,
+            725
+          ],
+          [
+            860,
+            805
+          ],
+          [
+            922,
+            862
+          ]
+        ],
+        "larghezza_px": 90,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f",
+          "#7a98b0",
+          "#5a86a8"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 0.92
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 113
+      },
+      "larghezza": 16,
+      "campione": {
+        "punti": [
+          [
+            705,
+            500
+          ],
+          [
+            735,
+            595
+          ],
+          [
+            790,
+            725
+          ],
+          [
+            860,
+            805
+          ],
+          [
+            922,
+            862
+          ]
+        ],
+        "larghezza_px": 90,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f",
+          "#7a98b0",
+          "#5a86a8"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 1.08
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -157
+      },
+      "larghezza": 16,
+      "campione": {
+        "punti": [
+          [
+            705,
+            500
+          ],
+          [
+            735,
+            595
+          ],
+          [
+            790,
+            725
+          ],
+          [
+            860,
+            805
+          ],
+          [
+            922,
+            862
+          ]
+        ],
+        "larghezza_px": 90,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f",
+          "#7a98b0",
+          "#5a86a8"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 0.96
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 3
+      },
+      "larghezza": 7.5,
+      "campione": {
+        "punti": [
+          [
+            640,
+            630
+          ],
+          [
+            665,
+            700
+          ],
+          [
+            700,
+            780
+          ],
+          [
+            745,
+            860
+          ],
+          [
+            790,
+            930
+          ],
+          [
+            825,
+            985
+          ]
+        ],
+        "larghezza_px": 52,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 1.0
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 43
+      },
+      "larghezza": 7.5,
+      "campione": {
+        "punti": [
+          [
+            640,
+            630
+          ],
+          [
+            665,
+            700
+          ],
+          [
+            700,
+            780
+          ],
+          [
+            745,
+            860
+          ],
+          [
+            790,
+            930
+          ],
+          [
+            825,
+            985
+          ]
+        ],
+        "larghezza_px": 52,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 1.05
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 93
+      },
+      "larghezza": 7.5,
+      "campione": {
+        "punti": [
+          [
+            640,
+            630
+          ],
+          [
+            665,
+            700
+          ],
+          [
+            700,
+            780
+          ],
+          [
+            745,
+            860
+          ],
+          [
+            790,
+            930
+          ],
+          [
+            825,
+            985
+          ]
+        ],
+        "larghezza_px": 52,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 0.95
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": 133
+      },
+      "larghezza": 7.5,
+      "campione": {
+        "punti": [
+          [
+            640,
+            630
+          ],
+          [
+            665,
+            700
+          ],
+          [
+            700,
+            780
+          ],
+          [
+            745,
+            860
+          ],
+          [
+            790,
+            930
+          ],
+          [
+            825,
+            985
+          ]
+        ],
+        "larghezza_px": 52,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 1.1
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -177
+      },
+      "larghezza": 7.5,
+      "campione": {
+        "punti": [
+          [
+            640,
+            630
+          ],
+          [
+            665,
+            700
+          ],
+          [
+            700,
+            780
+          ],
+          [
+            745,
+            860
+          ],
+          [
+            790,
+            930
+          ],
+          [
+            825,
+            985
+          ]
+        ],
+        "larghezza_px": 52,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 0.9
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -137
+      },
+      "larghezza": 7.5,
+      "campione": {
+        "punti": [
+          [
+            640,
+            630
+          ],
+          [
+            665,
+            700
+          ],
+          [
+            700,
+            780
+          ],
+          [
+            745,
+            860
+          ],
+          [
+            790,
+            930
+          ],
+          [
+            825,
+            985
+          ]
+        ],
+        "larghezza_px": 52,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 1.03
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -87
+      },
+      "larghezza": 7.5,
+      "campione": {
+        "punti": [
+          [
+            640,
+            630
+          ],
+          [
+            665,
+            700
+          ],
+          [
+            700,
+            780
+          ],
+          [
+            745,
+            860
+          ],
+          [
+            790,
+            930
+          ],
+          [
+            825,
+            985
+          ]
+        ],
+        "larghezza_px": 52,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 0.97
+    },
+    {
+      "curva": {
+        "tipo": "meridiano",
+        "lon": -47
+      },
+      "larghezza": 7.5,
+      "campione": {
+        "punti": [
+          [
+            640,
+            630
+          ],
+          [
+            665,
+            700
+          ],
+          [
+            700,
+            780
+          ],
+          [
+            745,
+            860
+          ],
+          [
+            790,
+            930
+          ],
+          [
+            825,
+            985
+          ]
+        ],
+        "larghezza_px": 52,
+        "trasparenti": [
+          "#0a4a85",
+          "#1b72a2",
+          "#03356f"
+        ],
+        "tolleranza": 0.16
+      },
+      "scala": 1.07
+    }
+  ],
+  "applicazioni": [
+    {
+      "tipo": "cristallo",
+      "colore": "#1c2f9a",
+      "diametro": 3,
+      "variazione": 0.12,
+      "lungo": 0,
+      "passo": 34,
+      "scarto": [
+        12,
+        -12
+      ],
+      "alterna": 1
+    },
+    {
+      "tipo": "cristallo",
+      "colore": "#1c2f9a",
+      "diametro": 3,
+      "variazione": 0.12,
+      "lungo": 1,
+      "passo": 29,
+      "scarto": [
+        12,
+        -12
+      ],
+      "alterna": 1
+    },
+    {
+      "tipo": "cristallo",
+      "colore": "#1c2f9a",
+      "diametro": 3,
+      "variazione": 0.12,
+      "lungo": 2,
+      "passo": 38,
+      "scarto": [
+        12,
+        -12
+      ],
+      "alterna": 1
+    },
+    {
+      "tipo": "cristallo",
+      "colore": "#1c2f9a",
+      "diametro": 3,
+      "variazione": 0.12,
+      "lungo": 3,
+      "passo": 31,
+      "scarto": [
+        12,
+        -12
+      ],
+      "alterna": 1
+    }
+  ],
+  "fiocchi": [
+    {
+      "colore": "#d8b466",
+      "materiale": "organza",
+      "opacita": 0.72,
+      "larghezza": 0.42,
+      "anse": 2,
+      "lunghezza_anse": 0.6,
+      "altezza_anse": 0.5,
+      "code": 0.7,
+      "apertura_code": 35,
+      "posizione": [
+        -6,
+        72
+      ],
+      "rotazione": -15,
+      "seme": 2
+    }
+  ]
 }
