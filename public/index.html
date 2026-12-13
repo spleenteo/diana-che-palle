@@ -269,9 +269,9 @@
           </div>
         </div>
         <div class="viste" role="tablist" aria-label="Vista del prodotto">
-          <button role="tab" data-vista="pallina" aria-selected="true">3D</button>
+          <button role="tab" data-vista="foto" aria-selected="true">Foto</button>
+          <button role="tab" data-vista="pallina" aria-selected="false">3D</button>
           <button role="tab" data-vista="confezione" aria-selected="false">Confezione</button>
-          <button role="tab" data-vista="foto" aria-selected="false">Foto</button>
         </div>
         <div class="suggerimento" id="suggerimento">Trascina per ruotare · Rotella per avvicinarti</div>
       </div>
@@ -1741,7 +1741,7 @@ const viewer = (() => {
   const pack = new THREE.Group();
   pack.visible = false;
   s2.add(pack);
-  const BW = 2.44, BH = 2.5, BASE_H = 0.16;
+  const BW = 2.66, BH = 2.5, BASE_H = 0.16;   // larga abbastanza per i fiocchi più ampi (±1.27)
   const yBase = -1 - BASE_H / 2;               // la pallina (raggio 1) appoggia sulla base
   const yBoxTop = -1 + BH;
 
@@ -1920,8 +1920,6 @@ const viewer = (() => {
       const conf = m === 'confezione';
       pack.visible = conf;
       thread.visible = !conf;
-      // nella scatola il fiocco non entra: in confezione la pallina si mostra senza
-      const fc = ball.getObjectByName('fiocchi'); if (fc) fc.visible = !conf;
       group.rotation.set(0, 0, 0);
       group.position.y = 0;
       if (conf) disegnaCartellino();
@@ -1958,10 +1956,12 @@ function openProduct(b) {
   foto.hidden = !p.foto;
   if (p.foto) { foto.src = p.foto; foto.alt = `Foto della pallina ${p.nome}`; } else foto.removeAttribute('src');
   el('foto-vuota').hidden = !!p.foto;
-  segnaVista('pallina');
+  // si apre sulla foto vera, se c'è; poi 3D e confezione
+  const prima = p.foto ? 'foto' : 'pallina';
+  segnaVista(prima);
   modale.classList.add('aperta');
   hideLabel();
-  requestAnimationFrame(() => viewer.show(p));
+  requestAnimationFrame(() => { viewer.show(p); if (prima === 'foto') viewer.setMode('foto'); });
 }
 function closeProduct() {
   modale.classList.remove('aperta');
@@ -1970,7 +1970,7 @@ function closeProduct() {
 }
 el('chiudi').addEventListener('click', closeProduct);
 
-// tre viste nella scheda: la pallina in 3D, la pallina nella sua confezione, la foto reale
+// tre viste nella scheda: la foto reale, la pallina in 3D, la pallina nella sua confezione (col fiocco)
 const tabViste = [...document.querySelectorAll('.viste [role="tab"]')];
 function segnaVista(v) {
   tabViste.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.vista === v)));
