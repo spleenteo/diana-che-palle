@@ -1,0 +1,7 @@
+.DS_Store
+.cloudflare/
+node_modules/
+.env
+.env.*
+*.local
+__pycache__/

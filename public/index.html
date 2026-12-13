@@ -1,0 +1,2204 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Diana, che palle! · Palline ricamate a mano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --oro: #e7c77d;
+    --crema: #f4ead8;
+    --carta: rgba(14, 10, 8, 0.82);
+    --bordo: rgba(231, 199, 125, 0.32);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  body { font-family: Jost, system-ui, sans-serif; color: var(--crema); }
+  #scena { display: block; touch-action: none; cursor: grab; }
+  #scena.dragging { cursor: grabbing; }
+  #scena.hover { cursor: pointer; }
+
+  /* ---------- intestazione negozio ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 32px; pointer-events: none;
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  }
+  .marchio { font-family: "Instrument Serif", Georgia, serif; line-height: 1; }
+  .marchio strong { display: block; font-weight: 400; font-size: 34px; color: var(--oro); letter-spacing: 0; }
+  .marchio span { display: block; margin-top: 6px; font-family: Jost, sans-serif; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(244, 234, 216, 0.6); }
+  .carrello {
+    pointer-events: auto; white-space: nowrap; display: flex; align-items: center; gap: 10px;
+    padding: 10px 18px; border-radius: 999px; border: 1px solid var(--bordo);
+    background: rgba(20, 12, 8, 0.5); backdrop-filter: blur(8px);
+    font-size: 14px; color: var(--crema);
+  }
+  .carrello b { color: var(--oro); font-weight: 500; }
+  .carrello .bump { animation: bump .45s ease; }
+  .azioni { display: flex; gap: 10px; align-items: center; }
+  .pillola#audio {
+    pointer-events: auto; display: flex; align-items: center; gap: 8px; white-space: nowrap; cursor: pointer;
+    padding: 10px 16px; border-radius: 999px; border: 1px solid var(--bordo);
+    background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px);
+    font: 400 14px Jost, sans-serif; color: var(--crema);
+  }
+  .pillola#audio svg { width: 16px; height: 16px; color: var(--oro); }
+  .pillola#audio b { color: rgba(244, 234, 216, 0.5); font-weight: 500; min-width: 1.6em; text-align: left; }
+  .pillola#audio[aria-pressed="true"] b { color: var(--oro); }
+  .pillola#audio:hover { background: rgba(231, 199, 125, 0.12); }
+  @keyframes bump { 40% { transform: scale(1.35); } }
+
+  .hint {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    font-size: 13px; color: rgba(244, 234, 216, 0.65);
+    background: rgba(20, 12, 8, 0.45); padding: 8px 16px; border-radius: 999px;
+    backdrop-filter: blur(6px); pointer-events: none; white-space: nowrap;
+  }
+
+  /* ---------- frecce slideshow ---------- */
+  .freccia {
+    position: fixed; top: 50%; z-index: 4; width: 56px; height: 56px; margin-top: -28px;
+    display: grid; place-items: center; border-radius: 50%;
+    border: 1px solid var(--bordo); background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(6px);
+    color: var(--oro); cursor: pointer;
+    transition: background .2s ease, left .6s ease, right .6s ease, transform .15s ease;
+  }
+  .freccia:hover { background: rgba(231, 199, 125, 0.14); }
+  .freccia:active { transform: scale(0.94); }
+  .freccia:focus { outline: none; }
+  .freccia:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+  .freccia svg { width: 22px; height: 22px; }
+  #freccia-sx { left: max(16px, calc(50% - 27vh - 110px)); }
+  #freccia-dx { right: max(16px, calc(50% - 27vh - 110px)); }
+  body.in-spot #freccia-sx { left: 32px; }
+  body.in-spot #freccia-dx { right: 32px; }
+
+  /* ---------- info della pallina inquadrata ---------- */
+  .spot {
+    position: fixed; z-index: 4; max-width: 300px;
+    padding-left: 20px; border-left: 1px solid var(--bordo);
+    transform: translate(0, -50%); opacity: 0; pointer-events: none;
+    transition: opacity .45s ease;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  }
+  .spot.visibile { opacity: 1; pointer-events: auto; }
+  .spot.sotto { transform: translate(-50%, 0); padding-left: 0; border-left: 0; text-align: center; }
+  .spot .num { font-size: 11px; letter-spacing: 0.2em; color: rgba(244, 234, 216, 0.5); margin-bottom: 6px; }
+  .spot .nome { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 38px; line-height: 1.02; color: #fff6e4; }
+  .spot .coll { font-size: 14px; color: var(--oro); margin-top: 6px; }
+  .spot button {
+    margin-top: 14px; padding: 0 0 2px; background: none; border: 0; border-bottom: 1px solid var(--bordo);
+    color: var(--crema); font: 500 13px Jost, sans-serif; cursor: pointer;
+  }
+  .spot button:hover { border-bottom-color: var(--oro); color: var(--oro); }
+
+  /* ---------- etichetta al passaggio del mouse ---------- */
+  .etichetta {
+    position: fixed; z-index: 6; pointer-events: none;
+    transform: translate(16px, -50%); opacity: 0; transition: opacity .15s ease;
+    padding: 8px 12px; border-radius: 10px; border: 1px solid var(--bordo);
+    background: var(--carta); backdrop-filter: blur(8px); white-space: nowrap;
+  }
+  .etichetta.visibile { opacity: 1; }
+  .etichetta .n { font-family: "Instrument Serif", Georgia, serif; font-size: 22px; font-weight: 400; color: #fff6e4; }
+  .etichetta .p { font-size: 13px; color: var(--oro); }
+
+  /* ---------- scheda prodotto con vista 3D ---------- */
+  .modale {
+    position: fixed; inset: 0; z-index: 10;
+    display: grid; place-items: center; padding: 24px;
+    background: rgba(10, 6, 4, 0.55); backdrop-filter: blur(10px);
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .modale.aperta { opacity: 1; pointer-events: auto; }
+  .prodotto {
+    position: relative; width: min(1000px, 100%); height: min(620px, calc(100vh - 48px));
+    display: grid; grid-template-columns: 1.15fr 1fr;
+    border-radius: 22px; overflow: hidden; border: 1px solid var(--bordo);
+    background: #0d0907; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+    transform: translateY(18px) scale(0.98); transition: transform .4s ease;
+  }
+  .modale.aperta .prodotto { transform: none; }
+  .vista {
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #2e2018 0%, #100a07 55%, #000 100%);
+  }
+  .vista canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+  .vista canvas:active { cursor: grabbing; }
+  .viste {
+    position: absolute; top: 18px; left: 18px; z-index: 2; display: flex; gap: 2px; padding: 4px;
+    border-radius: 999px; border: 1px solid var(--bordo); background: rgba(13, 9, 7, 0.6); backdrop-filter: blur(8px);
+  }
+  .viste button {
+    border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; background: none;
+    font: 500 13px Jost, sans-serif; color: rgba(244, 234, 216, 0.72); transition: background .2s ease, color .2s ease;
+  }
+  .viste button:hover { color: #fff6e4; }
+  .viste button[aria-selected="true"] { background: var(--oro); color: #2a1a0e; }
+  .viste button:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+  .foto-prodotto { position: absolute; inset: 0; background: #0d0907; }
+  .foto-prodotto[hidden] { display: none; }
+  .foto-prodotto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .foto-vuota {
+    position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; padding: 40px; text-align: center;
+    background: radial-gradient(circle at 50% 45%, #2e2018 0%, #100a07 55%, #000 100%);
+  }
+  .foto-vuota[hidden] { display: none; }
+  .foto-vuota strong { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 30px; color: #fff6e4; }
+  .foto-vuota span { font-size: 14px; color: rgba(244, 234, 216, 0.6); }
+  .vista .suggerimento {
+    position: absolute; left: 0; right: 0; bottom: 16px; text-align: center;
+    font-size: 12px; letter-spacing: 0.02em; color: rgba(244, 234, 216, 0.5); pointer-events: none;
+  }
+  .info { padding: 44px 40px 36px; display: flex; flex-direction: column; overflow-y: auto; }
+  .info .collezione { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--oro); }
+  .info h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1; margin: 10px 0 8px; color: #fff6e4; }
+  .info .prezzo { font-family: "Instrument Serif", Georgia, serif; font-size: 32px; color: var(--oro); margin-bottom: 18px; }
+  .info .prezzo small { font-family: Jost, sans-serif; font-size: 12px; color: rgba(244, 234, 216, 0.5); margin-left: 6px; letter-spacing: 0.04em; }
+  .info p { font-size: 15px; line-height: 1.65; margin: 0 0 22px; color: rgba(244, 234, 216, 0.82); }
+  .specs { display: grid; grid-template-columns: auto 1fr; gap: 9px 18px; margin: 0 0 28px; padding: 18px 0; border-top: 1px solid rgba(231, 199, 125, 0.18); border-bottom: 1px solid rgba(231, 199, 125, 0.18); font-size: 14px; }
+  .specs dt { color: rgba(244, 234, 216, 0.5); }
+  .specs dd { margin: 0; color: var(--crema); }
+  .compra {
+    margin-top: auto; padding: 16px 22px; border-radius: 12px; border: 0; cursor: pointer;
+    background: var(--oro); color: #2a1a0e; font: 500 15px Jost, sans-serif; letter-spacing: 0.04em;
+    transition: background .2s ease, transform .1s ease;
+  }
+  .compra:hover { background: #f0d592; }
+  .compra:active { transform: scale(0.98); }
+  .chiudi {
+    position: absolute; top: 16px; right: 16px; z-index: 2; width: 36px; height: 36px;
+    border-radius: 50%; border: 1px solid var(--bordo); background: rgba(20, 12, 8, 0.5);
+    color: var(--oro); font-size: 20px; line-height: 1; cursor: pointer;
+  }
+  .chiudi:hover { background: rgba(231, 199, 125, 0.14); }
+
+  .avviso {
+    position: fixed; left: 50%; bottom: 28px; z-index: 20; transform: translate(-50%, 20px);
+    padding: 12px 20px; border-radius: 12px; background: var(--oro); color: #2a1a0e; font-size: 14px;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .3s ease;
+  }
+  .avviso.visibile { opacity: 1; transform: translate(-50%, 0); }
+
+  .caricamento {
+    position: fixed; inset: 0; z-index: 30; display: grid; place-items: center;
+    background: #000; transition: opacity .8s ease;
+  }
+  .loader { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; }
+  #loader-gl { width: 120px; height: 120px; }
+  .loader-nome { margin-top: 18px; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(38px, 6vw, 60px); letter-spacing: 0; color: var(--oro); }
+  .loader-sotto { margin-top: 8px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(244, 234, 216, 0.5); }
+  .loader-barra { margin-top: 28px; width: 160px; height: 1px; background: rgba(231, 199, 125, 0.2); overflow: hidden; transition: opacity .4s ease; }
+  .loader-barra span { display: block; height: 100%; width: 0; background: var(--oro); transition: width .5s ease; }
+  .entra {
+    margin-top: 22px; padding: 12px 34px; border-radius: 999px; border: 1px solid var(--bordo);
+    background: transparent; color: var(--oro); font: 500 14px Jost, sans-serif; letter-spacing: 0.04em; cursor: pointer;
+    opacity: 0; transform: translateY(6px); pointer-events: none;
+    transition: opacity .5s ease, transform .5s ease, background .2s ease;
+  }
+  .entra.pronto { opacity: 1; transform: none; pointer-events: auto; }
+  .entra:hover { background: rgba(231, 199, 125, 0.12); }
+  .entra:focus { outline: none; }
+  .entra:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+  .caricamento.nascosto { opacity: 0; pointer-events: none; }
+
+  @media (max-width: 760px) {
+    header { padding: 16px 18px; }
+    .marchio strong { font-size: 23px; line-height: 1; max-width: 120px; }
+    .marchio span { font-size: 10px; }
+    .prodotto { grid-template-columns: 1fr; grid-template-rows: 46% 54%; height: calc(100vh - 32px); }
+    .info { padding: 24px 22px; }
+    .info h2 { font-size: 36px; }
+    .hint { font-size: 12px; white-space: normal; text-align: center; width: max-content; max-width: calc(100vw - 32px); }
+    .carrello { padding: 8px 14px; font-size: 13px; }
+    .pillola#audio { padding: 8px 12px; font-size: 13px; }
+    .etichetta-audio { display: none; }
+    .azioni { gap: 6px; }
+    .marchio span { display: none; }
+    .freccia { width: 46px; height: 46px; margin-top: -23px; }
+    .spot .nome { font-size: 31px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="marchio"><strong>Diana, che palle!</strong><span>Palline ricamate a mano · Atelier sartoriale</span></div>
+    <div class="azioni">
+      <button class="pillola" id="audio" aria-pressed="true" aria-label="Musica di sottofondo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+        <span class="etichetta-audio">Musica</span> <b id="audio-stato">on</b>
+      </button>
+      <div class="carrello pillola" id="carrello">Carrello <b id="carrello-n">0</b> · <span id="carrello-tot">0,00 €</span></div>
+    </div>
+  </header>
+
+  <div class="hint" id="hint">Trascina per ruotare · Usa le frecce per scorrere le palline · Clicca una pallina per i dettagli</div>
+
+  <button class="freccia" id="freccia-sx" aria-label="Pallina precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="freccia" id="freccia-dx" aria-label="Pallina successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+
+  <div class="spot" id="spot" aria-live="polite">
+    <div class="num" id="spot-num"></div>
+    <div class="nome" id="spot-nome"></div>
+    <div class="coll" id="spot-coll"></div>
+    <button id="spot-dettagli">Guardala in 3D</button>
+  </div>
+  <div class="etichetta" id="etichetta"><div class="n"></div><div class="p"></div></div>
+
+  <div class="modale" id="modale" role="dialog" aria-modal="true" aria-labelledby="p-nome">
+    <div class="prodotto">
+      <button class="chiudi" id="chiudi" aria-label="Chiudi">×</button>
+      <div class="vista">
+        <canvas id="vista3d"></canvas>
+        <div class="foto-prodotto" id="foto-prodotto" hidden>
+          <img id="p-foto" alt="" />
+          <div class="foto-vuota" id="foto-vuota" hidden>
+            <strong>La foto arriverà presto</strong>
+            <span>Intanto puoi guardarla in 3D o nella sua confezione.</span>
+          </div>
+        </div>
+        <div class="viste" role="tablist" aria-label="Vista del prodotto">
+          <button role="tab" data-vista="pallina" aria-selected="true">3D</button>
+          <button role="tab" data-vista="confezione" aria-selected="false">Confezione</button>
+          <button role="tab" data-vista="foto" aria-selected="false">Foto</button>
+        </div>
+        <div class="suggerimento" id="suggerimento">Trascina per ruotare · Rotella per avvicinarti</div>
+      </div>
+      <div class="info">
+        <div class="collezione" id="p-collezione"></div>
+        <h2 id="p-nome"></h2>
+        <div class="prezzo" id="p-prezzo"></div>
+        <p id="p-descrizione"></p>
+        <dl class="specs" id="p-specs"></dl>
+        <button class="compra" id="compra">Aggiungi al carrello</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="avviso" id="avviso"></div>
+  <div class="caricamento" id="caricamento">
+    <div class="loader">
+      <canvas id="loader-gl" width="240" height="240" aria-hidden="true"></canvas>
+      <div class="loader-nome">Diana, che palle!</div>
+      <div class="loader-sotto">Palline ricamate a mano</div>
+      <div class="loader-barra"><span id="loader-progresso"></span></div>
+      <button class="entra" id="entra">Entra</button>
+    </div>
+  </div>
+
+  <script>
+  /* loader: una pallina ricamata in miniatura disegnata da un piccolo shader, che dondola mentre la pagina carica */
+  (() => {
+    const bar = document.getElementById('loader-progresso');
+    window.__loader = { set(p) { bar.style.width = Math.round(p * 100) + '%'; } };
+    const c = document.getElementById('loader-gl');
+    const gl = c.getContext('webgl', { premultipliedAlpha: true });
+    if (!gl) return;
+    const vs = 'attribute vec2 p; varying vec2 uv; void main(){ uv = p; gl_Position = vec4(p, 0.0, 1.0); }';
+    const fs = `precision mediump float; varying vec2 uv; uniform float t;
+      void main(){
+        vec2 p = uv;
+        // dondolio attorno al punto di aggancio in alto
+        float sw = sin(t * 1.6) * 0.1;
+        vec2 q = p - vec2(0.0, 1.0);
+        p = vec2(q.x * cos(sw) - q.y * sin(sw), q.x * sin(sw) + q.y * cos(sw)) + vec2(0.0, 1.0);
+        p.y += 0.12;
+        float R = 0.58, r = length(p);
+        vec3 col = vec3(0.0); float a = 0.0;
+        vec3 gold = vec3(0.91, 0.76, 0.42);
+        if (r < R) {
+          vec3 n = normalize(vec3(p, sqrt(R * R - r * r)));
+          float lon = atan(n.x, n.z) + t * 0.7, lat = asin(n.y);
+          float m = sin(lon * 4.0 + sin(lat * 6.0) * 1.3) * cos(lat * 5.0 + sin(lon * 2.0) * 0.9);
+          vec3 c = mix(vec3(0.86, 0.75, 0.52), vec3(0.36, 0.43, 0.62), smoothstep(0.15, 0.55, m));
+          c = mix(c, gold, smoothstep(0.06, 0.02, abs(lat)));
+          c = mix(c, gold, smoothstep(0.07, 0.02, abs(sin(lon * 2.0))) * smoothstep(1.4, 1.0, abs(lat)));
+          vec3 L = normalize(vec3(-0.4, 0.6, 0.7));
+          float diff = max(dot(n, L), 0.0);
+          float spec = pow(max(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0), 24.0);
+          col = c * (0.22 + 0.9 * diff) + spec * 0.35;
+          a = smoothstep(R, R - 0.012, r);
+        }
+        // cappuccio e filo
+        if (abs(p.x) < 0.1 && p.y > R - 0.04 && p.y < R + 0.07) { col = gold * (0.6 + 0.4 * (1.0 - abs(p.x) * 6.0)); a = 1.0; }
+        if (abs(p.x) < 0.007 && p.y > R + 0.07) { col = gold * 0.8; a = 1.0; }
+        float glow = exp(-pow(max(r - R, 0.0) * 5.0, 2.0)) * 0.3 * (1.0 - a);
+        col += vec3(1.0, 0.75, 0.4) * glow;
+        gl_FragColor = vec4(col, max(a, glow));
+      }`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog); gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const ut = gl.getUniformLocation(prog, 't');
+    const box = document.getElementById('caricamento');
+    const t0 = performance.now();
+    (function frame() {
+      if (box.classList.contains('nascosto') && getComputedStyle(box).opacity === '0') return;
+      gl.uniform1f(ut, (performance.now() - t0) / 1000);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      requestAnimationFrame(frame);
+    })();
+  })();
+  </script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ---------------- audio: loop musicale e campanellino (file generati con ElevenLabs) ----------------
+   Il contesto audio nasce subito (sospeso, come vogliono i browser) e i due file vengono
+   scaricati e decodificati durante il caricamento: al primo gesto la musica parte senza attese. */
+const audio = (() => {
+  const ctx = new AudioContext();
+  const master = ctx.createGain(); master.connect(ctx.destination);
+  const musicGain = ctx.createGain(); musicGain.gain.value = 0; musicGain.connect(master);
+  const sfxGain = ctx.createGain(); sfxGain.gain.value = 0.85; sfxGain.connect(master);
+  let musicBuf = null, chimeBuf = null;
+  let playing = false, wanted = true, loopTimer = null, current = null; // musica accesa di default
+  const XF = 3; // secondi di dissolvenza incrociata tra un giro e il successivo
+
+  async function load(url) {
+    const res = await fetch(url);
+    return ctx.decodeAudioData(await res.arrayBuffer());
+  }
+  const ready = Promise.all([
+    load('assets/musica.mp3').then(b => { musicBuf = b; }),
+    load('assets/campanellino.mp3').then(b => { chimeBuf = b; }),
+  ]).catch(() => {});
+
+  function ensure() { if (ctx.state !== 'running') ctx.resume(); }
+  // ogni giro parte prima che finisca il precedente e si sovrappone con una dissolvenza;
+  // il primo entra subito pieno (la salita di volume la fa musicGain)
+  function scheduleLoop(when, first = false) {
+    if (!playing || !musicBuf) return;
+    const src = ctx.createBufferSource();
+    const g = ctx.createGain();
+    src.buffer = musicBuf; src.connect(g).connect(musicGain);
+    const dur = musicBuf.duration;
+    g.gain.setValueAtTime(first ? 1 : 0, when);
+    if (!first) g.gain.linearRampToValueAtTime(1, when + XF);
+    g.gain.setValueAtTime(1, when + dur - XF);
+    g.gain.linearRampToValueAtTime(0, when + dur);
+    src.start(when); src.stop(when + dur + 0.05);
+    current = src;
+    const next = when + dur - XF;
+    loopTimer = setTimeout(() => scheduleLoop(next), Math.max(0, (next - ctx.currentTime - 1) * 1000));
+  }
+  function start() {
+    playing = true;
+    if (!musicBuf) { ready.then(() => { if (playing && !current) start(); }); return; }
+    ensure();
+    const now = ctx.currentTime;
+    musicGain.gain.cancelScheduledValues(now);
+    musicGain.gain.setValueAtTime(musicGain.gain.value, now);
+    musicGain.gain.linearRampToValueAtTime(0.13, now + 1.2);
+    if (!current) scheduleLoop(now + 0.02, true);
+  }
+  function stop() {
+    playing = false;
+    clearTimeout(loopTimer);
+    const now = ctx.currentTime;
+    musicGain.gain.cancelScheduledValues(now);
+    musicGain.gain.setValueAtTime(musicGain.gain.value, now);
+    musicGain.gain.linearRampToValueAtTime(0, now + 1.2);
+    const old = current; current = null;
+    if (old) setTimeout(() => { try { old.stop(); } catch {} }, 1300);
+  }
+  function chime() {
+    if (!chimeBuf) return;
+    ensure();
+    const src = ctx.createBufferSource();
+    src.buffer = chimeBuf;
+    src.playbackRate.value = 0.94 + Math.random() * 0.12; // ogni pallina suona appena diversa
+    src.connect(sfxGain);
+    src.start();
+  }
+  return {
+    ready,
+    // i browser fanno partire l'audio solo dopo un gesto: al primo tocco o tasto parte la musica, se è accesa
+    unlock() { ensure(); if (wanted && !playing) start(); },
+    chime,
+    // l'interruttore governa solo la musica: il campanellino suona comunque
+    toggle() { wanted = !wanted; wanted ? start() : stop(); return wanted; },
+  };
+})();
+window.__loader?.set(0.25);
+
+/* ------------------------------------------------------------------
+   CATALOGO: una voce = una pallina appesa all'albero.
+   tinta: colore che si moltiplica sul tessuto (#ffffff = originale)
+   finitura: 'oro' | 'argento' | 'rame' (cappuccio e gancio)
+   diametro: in cm, determina la dimensione sull'albero
+------------------------------------------------------------------- */
+const CATALOGO = [
+  { nome: 'Foglie di Salvia', collezione: 'Collezione Atelier', prezzo: 96, diametro: 12, tinta: '#ffffff', finitura: 'oro',
+    texture: 'assets/pallina-salvia.jpg', asola: '#cc8a7a', foto: 'assets/foto/foglie-di-salvia.jpg',
+    tessuto: 'Jacquard di cotone ocra e velluto salvia', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
+    descrizione: 'Quattro spicchi alternati: jacquard ocra con foglie ricamate in filo argento e rosa, e velluto salvia con rametti dorati applicati. Sulle cuciture corre una passamaneria rosa a pallini; al centro, una spilla gioiello a fiocco di neve e file di perline in vetro.' },
+  { nome: "Bacca d'Inverno", collezione: 'Collezione Atelier', prezzo: 92, diametro: 12, tinta: '#ffffff', finitura: 'oro',
+    texture: 'assets/pallina-salvia-bacca.jpg', asola: '#d4b070',
+    tessuto: 'Jacquard avorio e velluto bordeaux', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
+    descrizione: 'Avorio e bordeaux, con le foglie ricamate in argento e rosa antico e i rametti dorati sul velluto. Stessa costruzione della Foglie di Salvia: quattro spicchi, spilla gioiello e perline in vetro.' },
+  { nome: 'Notte di Velluto', collezione: 'Collezione Atelier', prezzo: 92, diametro: 12, tinta: '#ffffff', finitura: 'oro',
+    texture: 'assets/pallina-salvia-notte.jpg', asola: '#c4c4cc',
+    tessuto: 'Jacquard champagne e velluto blu notte', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
+    descrizione: 'Velluto blu notte e jacquard champagne, con passamaneria argento e rametti argentati. La più elegante della serie, bellissima vicino alle lucine bianche.' },
+  { nome: 'Cipria', collezione: 'Collezione Atelier', prezzo: 88, diametro: 10, tinta: '#ffffff', finitura: 'oro',
+    texture: 'assets/pallina-salvia-cipria.jpg', asola: '#96a88c',
+    tessuto: 'Jacquard avorio e velluto rosa cipria', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
+    descrizione: 'Rosa cipria e avorio, con foglie ricamate color salvia e passamaneria verde polvere. Delicata, quasi primaverile.' },
+  { nome: 'Sottobosco', collezione: 'Collezione Atelier', prezzo: 88, diametro: 10, tinta: '#ffffff', finitura: 'oro',
+    texture: 'assets/pallina-salvia-sottobosco.jpg', asola: '#a85c3e',
+    tessuto: 'Jacquard senape e velluto verde bosco', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
+    descrizione: 'Senape e verde bosco, con passamaneria color ruggine e rametti in rame. I colori di una passeggiata nel bosco a dicembre.' },
+  { nome: 'Lavanda', collezione: 'Collezione Atelier', prezzo: 86, diametro: 10, tinta: '#ffffff', finitura: 'oro',
+    texture: 'assets/pallina-salvia-lavanda.jpg', asola: '#cc96a0',
+    tessuto: 'Jacquard grigio perla e velluto lavanda', ricamo: 'Foglie ricamate a mano, spille gioiello e perline in vetro',
+    descrizione: "Velluto lavanda e jacquard grigio perla, con passamaneria rosa e rametti argentati. Una nota di colore inattesa tra i verdi dell'albero." },
+  { nome: 'Damasco Reale', foto: 'assets/foto/damasco-reale.jpg', collezione: 'Collezione Palazzo', prezzo: 68, diametro: 12, tinta: '#ffffff', finitura: 'oro', tessuto: 'Jacquard di seta e cotone', ricamo: 'Passamaneria dorata cucita a mano',
+    descrizione: 'Il nostro pezzo simbolo. Il damasco viene tagliato in quattro spicchi e cucito a mano sulla sfera, con la passamaneria dorata a riccioli a coprire ogni giunzione.' },
+  { nome: 'Damasco Notte', collezione: 'Collezione Palazzo', prezzo: 68, diametro: 12, tinta: '#93a6d8', finitura: 'argento', tessuto: 'Jacquard di seta e cotone', ricamo: 'Passamaneria argento',
+    descrizione: 'Lo stesso disegno del Damasco Reale, tinto in un blu profondo. Con le luci basse il filo argento riflette come un cielo d\'inverno.' },
+  { nome: 'Bordeaux Antico', collezione: 'Collezione Palazzo', prezzo: 72, diametro: 12, tinta: '#d99088', finitura: 'oro', tessuto: 'Broccato di cotone', ricamo: 'Cordoncino dorato ritorto',
+    descrizione: 'Un rosso vinoso, caldo, pensato per gli alberi più classici. Il cordoncino ritorto è fissato punto per punto, senza colla.' },
+  { nome: 'Salvia', collezione: 'Collezione Giardino', prezzo: 58, diametro: 10, tinta: '#b7d0ae', finitura: 'oro', tessuto: 'Cotone jacquard', ricamo: 'Filo di cotone perlato',
+    descrizione: 'Verde salvia polveroso e motivi floreali in rilievo. Delicata, sta bene anche fuori stagione su una ghirlanda o un pomolo.' },
+  { nome: 'Avorio Sposa', collezione: 'Collezione Giardino', prezzo: 62, diametro: 10, tinta: '#fff3df', finitura: 'oro', tessuto: 'Jacquard di seta', ricamo: 'Passamaneria dorata sottile',
+    descrizione: 'Tono avorio caldo, quasi perlato. Molto richiesta come bomboniera o come primo addobbo per una casa nuova.' },
+  { nome: 'Antracite', collezione: 'Collezione Città', prezzo: 58, diametro: 10, tinta: '#8f8c88', finitura: 'argento', tessuto: 'Cotone jacquard', ricamo: 'Passamaneria argento',
+    descrizione: 'Grigio fumo per gli alberi contemporanei. Il disegno resta leggibile, ma il colore si fa da parte e lascia parlare la trama.' },
+  { nome: 'Rame Bruciato', collezione: 'Collezione Città', prezzo: 64, diametro: 10, tinta: '#e0a578', finitura: 'rame', tessuto: 'Broccato di cotone', ricamo: 'Cordoncino in rame',
+    descrizione: 'Toni ambrati e passamaneria color rame. Accanto alle lucine calde sembra illuminata da dentro.' },
+  { nome: 'Celeste Polvere', collezione: 'Collezione Giardino', prezzo: 56, diametro: 10, tinta: '#c4d6ec', finitura: 'argento', tessuto: 'Cotone jacquard', ricamo: 'Filo perlato azzurro',
+    descrizione: 'Un azzurro chiaro e lattiginoso, il più tenue della collezione. Perfetta in coppia con l\'Avorio Sposa.' },
+  { nome: 'Oro Vecchio', collezione: 'Collezione Palazzo', prezzo: 74, diametro: 12, tinta: '#f2d79c', finitura: 'oro', tessuto: 'Jacquard di seta', ricamo: 'Doppia passamaneria dorata',
+    descrizione: 'Il tessuto è tinto per esaltare i fili dorati della trama. Doppia passamaneria sulle cuciture, per chi vuole un pezzo importante.' },
+  { nome: 'Bosco', collezione: 'Collezione Giardino', prezzo: 54, diametro: 8, tinta: '#9fb89a', finitura: 'rame', tessuto: 'Cotone jacquard', ricamo: 'Cordoncino in rame',
+    descrizione: 'Verde bosco e rame: un omaggio alle passeggiate di dicembre. Formato piccolo, ideale per i rami alti.' },
+  { nome: 'Glicine', collezione: 'Collezione Giardino', prezzo: 54, diametro: 8, tinta: '#c9b6dc', finitura: 'argento', tessuto: 'Cotone jacquard', ricamo: 'Filo perlato lilla',
+    descrizione: 'Una nota lilla inattesa, morbida e luminosa. Si abbina sorprendentemente bene ai verdi dell\'albero.' },
+  { nome: 'Damasco Mini', collezione: 'Collezione Palazzo', prezzo: 48, diametro: 8, tinta: '#ffffff', finitura: 'oro', tessuto: 'Jacquard di seta e cotone', ricamo: 'Passamaneria dorata',
+    descrizione: 'Il Damasco Reale in formato piccolo. Stessa lavorazione, stessi quattro spicchi, solo più minuta.' },
+  { nome: 'Corallo', collezione: 'Collezione Città', prezzo: 52, diametro: 8, tinta: '#efab98', finitura: 'oro', tessuto: 'Broccato di cotone', ricamo: 'Passamaneria dorata',
+    descrizione: 'Rosa corallo, vivace ma mai acido. Porta un po\' di calore anche sull\'albero più severo.' },
+  { nome: 'Grafite', collezione: 'Collezione Città', prezzo: 52, diametro: 8, tinta: '#7f7c7a', finitura: 'argento', tessuto: 'Cotone jacquard', ricamo: 'Filo argento',
+    descrizione: 'La sorella minore dell\'Antracite, più scura e compatta. Elegantissima in gruppo da tre.' },
+  { nome: 'Miele', collezione: 'Collezione Giardino', prezzo: 56, diametro: 10, tinta: '#f5cf8a', finitura: 'oro', tessuto: 'Cotone jacquard', ricamo: 'Passamaneria dorata',
+    descrizione: 'Un giallo ambrato e morbido, dorato dalla luce. È la pallina che i clienti toccano di più in vetrina.' },
+  { nome: 'Blu Savoia', collezione: 'Collezione Palazzo', prezzo: 70, diametro: 12, tinta: '#7f95d0', finitura: 'oro', tessuto: 'Broccato di seta', ricamo: 'Passamaneria dorata',
+    descrizione: 'Blu intenso e oro, una coppia che non sbaglia mai. Cuciture ribattute a mano e cordoncino dorato per appenderla.' },
+  { nome: 'Perla', collezione: 'Collezione Città', prezzo: 50, diametro: 8, tinta: '#f4f0ea', finitura: 'argento', tessuto: 'Jacquard di seta', ricamo: 'Filo argento',
+    descrizione: 'Bianco perla e argento, luminosa e discreta. Il formato piccolo la rende perfetta per riempire i vuoti tra i rami.' },
+  { nome: 'Terracotta', collezione: 'Collezione Città', prezzo: 56, diametro: 10, tinta: '#d9997a', finitura: 'rame', tessuto: 'Broccato di cotone', ricamo: 'Cordoncino in rame',
+    descrizione: 'Il colore della terra cotta al sole, con il rame a fare da cornice. Calda, materica, molto sartoriale.' },
+];
+
+const METALLI = { oro: 0xd9b46a, argento: 0xd3d7dd, rame: 0xc98257 };
+const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+
+/* ---------------- renderer, scena, camera ---------------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.domElement.id = 'scena';
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x000000, 16, 32);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.35;
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 200);
+const camTarget = new THREE.Vector3(0, 4.75, 0);
+let baseDist = 13, zoom = 1, camPitch = 0.08;
+
+/* ---------------- luci ---------------- */
+scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a160c, 0.2));
+const sun = new THREE.DirectionalLight(0xffe2b8, 1.6);
+sun.position.set(-6, 12, 8);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -9; sun.shadow.camera.right = 9;
+sun.shadow.camera.top = 13; sun.shadow.camera.bottom = -4;
+sun.shadow.camera.near = 1; sun.shadow.camera.far = 40;
+sun.shadow.bias = -0.0004;
+sun.shadow.radius = 4;
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0x9fb6ff, 0.35);
+fill.position.set(6, 5, -5);
+scene.add(fill);
+const glowA = new THREE.PointLight(0xffa850, 12, 12, 2); glowA.position.set(0, 3.2, 3.6); scene.add(glowA);
+const glowB = new THREE.PointLight(0xffc070, 8, 10, 2); glowB.position.set(2.0, 6.6, 1.9); scene.add(glowB);
+
+/* ---------------- shader helpers ---------------- */
+const NOISE_GLSL = /* glsl */`
+  float hash13(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+  float hash12(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+  float noise3(vec3 p) {
+    vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(hash13(i), hash13(i + vec3(1,0,0)), f.x), mix(hash13(i + vec3(0,1,0)), hash13(i + vec3(1,1,0)), f.x), f.y),
+               mix(mix(hash13(i + vec3(0,0,1)), hash13(i + vec3(1,0,1)), f.x), mix(hash13(i + vec3(0,1,1)), hash13(i + vec3(1,1,1)), f.x), f.y), f.z);
+  }
+  float noise2(vec2 p) {
+    vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash12(i), hash12(i + vec2(1,0)), f.x), mix(hash12(i + vec2(0,1)), hash12(i + vec2(1,1)), f.x), f.y);
+  }
+  float fbm2(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a * noise2(p); p *= 2.03; a *= 0.5; } return v; }
+`;
+
+/* ---------------- sfondo nero ---------------- */
+scene.background = new THREE.Color(0x000000);
+
+/* ---------------- pavimento in parquet (shader procedurale) ---------------- */
+const floorMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, metalness: 0.0 });
+floorMat.onBeforeCompile = (shader) => {
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
+    .replace('#include <fog_vertex>', '#include <fog_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\n' + NOISE_GLSL + /* glsl */`
+      vec4 parquet(vec2 p) {
+        float W = 0.19, Lg = 1.35;
+        float row = floor(p.y / W);
+        float off = hash12(vec2(row, 3.1)) * Lg;
+        float colI = floor((p.x + off) / Lg);
+        vec2 lp = vec2(fract((p.x + off) / Lg), fract(p.y / W));
+        vec2 id = vec2(row, colI);
+        float h = hash12(id);
+        vec2 g = vec2(lp.x * 6.0, lp.y * 0.8) + h * 40.0;
+        float grain = fbm2(vec2(g.x * 0.6, g.y * 9.0));
+        float rings = sin((lp.y * 3.0 + grain * 3.5 + h * 10.0) * 6.2831) * 0.5 + 0.5;
+        vec3 c1 = vec3(0.13, 0.055, 0.022);
+        vec3 c2 = vec3(0.26, 0.12, 0.05);
+        vec3 c3 = vec3(0.07, 0.03, 0.012);
+        vec3 col = mix(c1, c2, h * 0.8 + 0.1);
+        col = mix(col, c3, smoothstep(0.55, 1.0, rings) * 0.55);
+        col *= 0.85 + 0.3 * fbm2(vec2(lp.x * 40.0, lp.y * 3.0) + h * 7.0);
+        float ex = min(lp.x, 1.0 - lp.x) * Lg;
+        float ey = min(lp.y, 1.0 - lp.y) * W;
+        float gap = smoothstep(0.0, 0.006, min(ex, ey));
+        col *= mix(0.25, 1.0, gap);
+        return vec4(col, rings);
+      }
+    `)
+    .replace('#include <map_fragment>', /* glsl */`
+      vec4 pq = parquet(vWPos.xz);
+      diffuseColor.rgb *= pq.rgb;
+      float pool = exp(-dot(vWPos.xz, vWPos.xz) * 0.035);
+      diffuseColor.rgb *= 0.25 + pool * 1.1;
+    `)
+    .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(0.28, 0.6, pq.a);');
+};
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+/* ---------------- albero realistico: palchi di rami coperti di rametti ---------------- */
+const tree = new THREE.Group();
+scene.add(tree);
+
+// generatore pseudo-casuale con seme fisso: l'albero è sempre lo stesso
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rng = mulberry32(20261213);
+
+const BASE = 1.2, TOP = 9.8, MAX_R = 3.3;
+const TREE_TOP = TOP;
+// sagoma esterna (punte dei rami) e "nucleo" fitto in cui le palline non entrano
+function envR(y) {
+  const t = (y - BASE) / (TOP - BASE);
+  if (t < 0 || t > 1) return 0;
+  return MAX_R * Math.pow(1 - t, 1.05);
+}
+const coreR = (y) => envR(y) * 0.6;
+const UP = new THREE.Vector3(0, 1, 0);
+
+/* posizioni delle palline: calcolate prima dei rami, così i rametti lasciano loro spazio */
+const BALL_SLOTS = (() => {
+  const order = CATALOGO.map((_, i) => i).sort((a, b) => CATALOGO[b].diametro - CATALOGO[a].diametro);
+  const y0 = BASE + 0.55, y1 = TOP - 1.5, S = 400, cum = [0];
+  for (let i = 1; i <= S; i++) cum.push(cum[i - 1] + envR(y0 + (y1 - y0) * i / S));
+  const n = order.length;
+  return order.map((idx, k) => {
+    const u = ((k + 0.5) / n) * cum[S];
+    const j = cum.findIndex(c => c >= u);
+    const y = y0 + (y1 - y0) * j / S;
+    const prod = CATALOGO[idx];
+    const radius = prod.diametro * 0.03;
+    const len = 0.1 + radius * 1.2;
+    const yB = y - len;
+    const RA = envR(y);
+    const rA = THREE.MathUtils.clamp(coreR(yB) + radius + 0.05, RA * 0.6, RA * 0.98);
+    const a = k * 2.39996 + (rng() - 0.5) * 0.3;
+    return {
+      prod, radius, len,
+      anchor: new THREE.Vector3(Math.cos(a) * rA, y, Math.sin(a) * rA),
+      center: new THREE.Vector3(Math.cos(a) * rA, yB, Math.sin(a) * rA),
+    };
+  });
+})();
+
+/* texture del rametto: aghi disegnati su canvas */
+function makeTwigTexture() {
+  const W = 128, H = 256;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const r = mulberry32(99);
+  ctx.lineCap = 'round';
+  // stelo
+  ctx.strokeStyle = '#4b3a22'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(W / 2, H); ctx.lineTo(W / 2, 8); ctx.stroke();
+  const greens = ['#1c3a20', '#22462a', '#2b5530', '#335f34', '#3e6c3a', '#4a7a3e'];
+  for (let i = 0; i < 80; i++) {
+    const v = i / 80;
+    const y = H - 6 - v * (H - 18);
+    for (const side of [-1, 1]) {
+      const a = (48 + r() * 22) * Math.PI / 180;
+      const nl = (44 - 14 * v) * (0.8 + r() * 0.35);
+      const x2 = W / 2 + side * Math.sin(a) * nl;
+      const y2 = y - Math.cos(a) * nl;
+      const g = ctx.createLinearGradient(W / 2, y, x2, y2);
+      g.addColorStop(0, greens[Math.floor(r() * 3)]);
+      g.addColorStop(1, greens[3 + Math.floor(r() * 3)]);
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 3.6 - v * 1.2;
+      ctx.beginPath(); ctx.moveTo(W / 2 + side * 1.5, y); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+  }
+  // aghi corti in punta
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 8 - 0.5) * 1.2;
+    ctx.strokeStyle = greens[4]; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(W / 2, 14); ctx.lineTo(W / 2 + Math.sin(a) * 16, 14 - Math.cos(a) * 12); ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return tex;
+}
+const twigTex = makeTwigTexture();
+
+/* generazione dei rametti */
+const quadData = []; // [px,py,pz, dx,dy,dz, len, width, roll, shade, tip]
+function tooCloseToBall(px, py, pz, dx, dy, dz, len) {
+  const cx = px + dx * len * 0.5, cy = py + dy * len * 0.5, cz = pz + dz * len * 0.5;
+  for (const s of BALL_SLOTS) {
+    const ddx = cx - s.center.x, ddy = cy - s.center.y, ddz = cz - s.center.z;
+    const rr = s.radius * 1.25 + len * 0.3;
+    if (ddx * ddx + ddy * ddy + ddz * ddz < rr * rr) return true;
+    // varco verso l'esterno: la pallina si vede bene anche da vicino
+    const nl = Math.hypot(s.center.x, s.center.z) || 1;
+    const nx = s.center.x / nl, nz = s.center.z / nl;
+    const t = ddx * nx + ddz * nz;
+    if (t > 0 && t < 2.2) {
+      const qx = ddx - nx * t, qz = ddz - nz * t;
+      const rt = s.radius * 1.35 + len * 0.2;
+      if (qx * qx + ddy * ddy + qz * qz < rt * rt) return true;
+    }
+  }
+  return false;
+}
+function addSprig(p, dir, len, shade, tip) {
+  if (tooCloseToBall(p.x, p.y, p.z, dir.x, dir.y, dir.z, len)) return;
+  const roll = (rng() - 0.5) * 0.6;
+  // due piani incrociati per dare volume al rametto
+  quadData.push([p.x, p.y, p.z, dir.x, dir.y, dir.z, len, len * 0.62, roll, shade, tip]);
+  quadData.push([p.x, p.y, p.z, dir.x, dir.y, dir.z, len * 0.92, len * 0.5, roll + Math.PI / 2, shade * 0.9, tip]);
+}
+
+{
+  const P = new THREE.Vector3(), Q = new THREE.Vector3(), T = new THREE.Vector3(), SIDE = new THREE.Vector3(), D = new THREE.Vector3();
+  for (let y = BASE; y < TOP - 0.2; y += 0.22 + rng() * 0.07) {
+    const t = (y - BASE) / (TOP - BASE);
+    const R = envR(y);
+    const nb = Math.round(6 + 5 * (1 - t));
+    const off = rng() * Math.PI * 2;
+    for (let b = 0; b < nb; b++) {
+      const th = off + (b / nb) * Math.PI * 2 + (rng() - 0.5) * 0.35;
+      const len = Math.max(0.25, R * (0.84 + rng() * 0.18));
+      const pitch = THREE.MathUtils.lerp(-0.04, 0.45, t) + (rng() - 0.5) * 0.12;
+      const droop = 0.13 * (1 - t);
+      const ch = Math.cos(th), sh = Math.sin(th);
+      const curve = (s, out) => {
+        const h = Math.cos(pitch) * s * len;
+        const v = Math.sin(pitch) * s * len - droop * len * s * s + 0.06 * len * Math.pow(s, 6);
+        return out.set(ch * h, y + v, sh * h);
+      };
+      const sc = THREE.MathUtils.clamp(len / 2.4, 0.45, 1);
+      const steps = Math.max(4, Math.ceil(len / 0.085));
+      for (let i = 1; i <= steps; i++) {
+        const s = i / steps;
+        curve(s, P); curve(s - 1 / steps, Q);
+        T.subVectors(P, Q).normalize();
+        SIDE.crossVectors(T, UP).normalize();
+        const twig = (0.26 + 0.3 * (1 - s)) * sc + 0.1;
+        const shade = (0.42 + 0.58 * s) * (0.82 + rng() * 0.3) * (0.85 + 0.15 * t);
+        for (const sd of [-1, 1]) {
+          D.copy(T).multiplyScalar(0.55 + rng() * 0.2).addScaledVector(SIDE, sd * (0.8 + rng() * 0.2));
+          D.y += (rng() - 0.35) * 0.3;
+          addSprig(P, D.normalize(), twig * (0.85 + rng() * 0.3), shade, s);
+        }
+        if (i % 2 === 0) {
+          D.copy(T); D.y += 0.35; D.addScaledVector(SIDE, (rng() - 0.5) * 0.6);
+          addSprig(P, D.normalize(), twig * 0.75, shade * 1.05, s);
+        }
+      }
+      curve(1, P); curve(0.97, Q);
+      addSprig(P, T.subVectors(P, Q).normalize(), 0.3 * sc + 0.12, 1.1, 1);
+    }
+  }
+  // cima: rametti che salgono attorno alla punta
+  for (let i = 0; i < 70; i++) {
+    const y = TOP - 1.3 + (i / 70) * 1.35;
+    const th = i * 2.39996;
+    P.set(Math.cos(th) * 0.03, y, Math.sin(th) * 0.03);
+    D.set(Math.cos(th) * 0.45, 1, Math.sin(th) * 0.45).normalize();
+    addSprig(P, D, 0.32 + rng() * 0.1, 0.9 + rng() * 0.2, 1);
+  }
+}
+
+const quadGeo = new THREE.PlaneGeometry(1, 1);
+quadGeo.translate(0, 0.5, 0);
+const twigMat = new THREE.MeshStandardMaterial({
+  map: twigTex, alphaTest: 0.4, side: THREE.DoubleSide,
+  roughness: 0.78, metalness: 0,
+});
+twigMat.onBeforeCompile = (sh) => {
+  // un po' di luce che filtra tra gli aghi: le ombre non diventano mai nere
+  sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', /* glsl */`
+    #include <emissivemap_fragment>
+    totalEmissiveRadiance += diffuseColor.rgb * vec3(0.10, 0.12, 0.07);
+  `);
+};
+const twigs = new THREE.InstancedMesh(quadGeo, twigMat, quadData.length);
+twigs.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: twigTex, alphaTest: 0.4 });
+twigs.castShadow = true;
+twigs.receiveShadow = true;
+{
+  const m = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(),
+    Xr = new THREE.Vector3(), Zr = new THREE.Vector3(), col = new THREE.Color();
+  quadData.forEach((q, i) => {
+    const [px, py, pz, dx, dy, dz, len, width, roll, shade, tip] = q;
+    Y.set(dx, dy, dz).normalize();
+    X.crossVectors(Y, UP); if (X.lengthSq() < 1e-5) X.set(1, 0, 0); X.normalize();
+    Z.crossVectors(X, Y).normalize();
+    const c = Math.cos(roll), s = Math.sin(roll);
+    Xr.copy(X).multiplyScalar(c).addScaledVector(Z, s).multiplyScalar(width);
+    Zr.copy(Z).multiplyScalar(c).addScaledVector(X, -s);
+    m.makeBasis(Xr, Y.multiplyScalar(len), Zr);
+    m.setPosition(px, py, pz);
+    twigs.setMatrixAt(i, m);
+    // germogli nuovi più chiari sulle punte, interno più scuro
+    const fresh = tip > 0.9 && rng() < 0.18 ? 1 : 0;
+    col.setRGB(shade * (0.88 + fresh * 0.15), shade * (0.95 + fresh * 0.12), shade * (0.82 - fresh * 0.08));
+    twigs.setColorAt(i, col);
+  });
+  twigs.instanceMatrix.needsUpdate = true;
+  twigs.instanceColor.needsUpdate = true;
+}
+tree.add(twigs);
+
+// nucleo scuro: impedisce di vedere attraverso l'albero
+const core = new THREE.Mesh(
+  new THREE.ConeGeometry(envR(BASE) * 0.5, TOP - BASE, 48, 1, true),
+  new THREE.MeshStandardMaterial({ color: 0x030a05, roughness: 1, side: THREE.DoubleSide })
+);
+core.position.y = BASE + (TOP - BASE) / 2;
+tree.add(core);
+
+const trunk = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.04, 0.3, TOP + 0.1, 20),
+  new THREE.MeshStandardMaterial({ color: 0x2e1d12, roughness: 0.95 })
+);
+trunk.position.y = (TOP + 0.1) / 2; trunk.castShadow = true; tree.add(trunk);
+
+const pot = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.72, 0.56, 0.66, 56),
+  new THREE.MeshStandardMaterial({ color: 0x1c130c, roughness: 0.35, metalness: 0.25 })
+);
+pot.position.y = 0.33; pot.castShadow = true; pot.receiveShadow = true; tree.add(pot);
+const potRim = new THREE.Mesh(
+  new THREE.TorusGeometry(0.73, 0.04, 12, 64),
+  new THREE.MeshStandardMaterial({ color: 0xd8b26a, roughness: 0.25, metalness: 1 })
+);
+potRim.rotation.x = Math.PI / 2; potRim.position.y = 0.66; tree.add(potRim);
+
+/* puntale */
+let star;
+{
+  const shape = new THREE.Shape();
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2 + Math.PI / 2;
+    const r = i % 2 === 0 ? 0.46 : 0.19;
+    i === 0 ? shape.moveTo(Math.cos(a) * r, Math.sin(a) * r) : shape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  shape.closePath();
+  const g = new THREE.ExtrudeGeometry(shape, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 3 });
+  g.center();
+  star = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xffd27a, emissive: 0xffb84a, emissiveIntensity: 1.1, metalness: 0.8, roughness: 0.25 }));
+  star.position.y = TOP + 0.45;
+  tree.add(star);
+
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const ctx = c.getContext('2d');
+  const grd = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(255,220,150,1)'); grd.addColorStop(0.25, 'rgba(255,180,90,0.28)'); grd.addColorStop(1, 'rgba(255,150,60,0)');
+  ctx.fillStyle = grd; ctx.fillRect(0, 0, 128, 128);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  halo.scale.setScalar(2.0);
+  halo.position.copy(star.position);
+  tree.add(halo);
+}
+
+/* lucine sparse tra i rami (points + shader) */
+let lightsMat;
+{
+  const N = 480, pos = [], col = [], ph = [];
+  const palette = [new THREE.Color(1.0, 0.72, 0.35), new THREE.Color(1.0, 0.85, 0.55), new THREE.Color(1.0, 0.55, 0.25), new THREE.Color(1.0, 0.95, 0.8)];
+  let placed = 0;
+  while (placed < N) {
+    const y = BASE + rng() * (TOP - BASE - 0.3);
+    if (rng() * MAX_R > envR(y)) continue; // densità proporzionale alla superficie
+    const a = rng() * Math.PI * 2;
+    const r = envR(y) * (0.72 + rng() * 0.24);
+    pos.push(Math.cos(a) * r, y + 0.05, Math.sin(a) * r);
+    const c = palette[placed % palette.length]; col.push(c.r, c.g, c.b);
+    ph.push(rng());
+    placed++;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('aColor', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('aPhase', new THREE.Float32BufferAttribute(ph, 1));
+  lightsMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 }, uPR: { value: renderer.getPixelRatio() } },
+    vertexShader: /* glsl */`
+      attribute vec3 aColor; attribute float aPhase;
+      uniform float uTime; uniform float uPR;
+      varying vec3 vColor; varying float vTw;
+      void main(){
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float tw = 0.55 + 0.45 * sin(uTime * (0.8 + aPhase * 2.2) + aPhase * 50.0);
+        vTw = tw; vColor = aColor;
+        gl_PointSize = 130.0 * uPR * (0.75 + 0.25 * tw) / -mv.z;
+      }`,
+    fragmentShader: /* glsl */`
+      varying vec3 vColor; varying float vTw;
+      void main(){
+        float d = length(gl_PointCoord - 0.5);
+        float core = smoothstep(0.1, 0.0, d);
+        float glow = exp(-d * d * 28.0);
+        gl_FragColor = vec4(vColor * (core * 3.0 + glow * 0.7) * vTw, 1.0);
+      }`,
+  });
+  tree.add(new THREE.Points(g, lightsMat));
+}
+
+/* ---------------- texture del tessuto ---------------- */
+const texture = await new THREE.TextureLoader().loadAsync('assets/texture.jpeg');
+texture.colorSpace = THREE.SRGBColorSpace;
+texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+texture.repeat.set(1, 0.5);
+texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+window.__loader?.set(0.6);
+
+// texture sferiche dei prodotti (mappe equirettangolari complete, senza ripetizione).
+// Il damasco è una webp con alfa: l'alfa marca la passamaneria, che non prende la tinta del prodotto.
+const DAMASCO = 'assets/pallina-damasco.webp';
+const productTextures = {};
+for (const path of new Set([DAMASCO, ...CATALOGO.map((p) => p.texture).filter(Boolean)])) {
+  const t = await new THREE.TextureLoader().loadAsync(path);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = THREE.RepeatWrapping;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  productTextures[path] = t;
+}
+const texFor = (p) => productTextures[p.texture || DAMASCO];
+
+// aggancio: asola di passamaneria (palline Atelier) o cordoncino metallico (damaschi)
+const asolaGeo = new THREE.TorusGeometry(0.15, 0.05, 12, 32);
+const hookMats = {};
+function hookMat(p) {
+  const key = p.asola || p.finitura;
+  return hookMats[key] ??= p.asola
+    ? new THREE.MeshStandardMaterial({ color: p.asola, roughness: 0.9 })
+    : new THREE.MeshStandardMaterial({ color: METALLI[p.finitura], metalness: 0.9, roughness: 0.45 });
+}
+const aggancioLabel = (p) => (p.asola ? 'Asola in passamaneria' : `Cordoncino ${p.finitura === 'oro' ? 'dorato' : p.finitura === 'argento' ? 'argentato' : 'color rame'}`);
+
+// la passamaneria (alfa < 1 nella mappa) resta metallica e prende il colore della finitura
+const ORO = new THREE.Color(METALLI.oro);
+function trimTintFor(p) {
+  const c = new THREE.Color(METALLI[p.finitura]);
+  return new THREE.Vector3(c.r / ORO.r, c.g / ORO.g, c.b / ORO.b);
+}
+function withTrim(mat, tint) {
+  mat.userData.trimTint = { value: tint };
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.trimTint = mat.userData.trimTint;
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec3 trimTint;')
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        float trimMask = 0.0;
+        #ifdef USE_MAP
+          trimMask = 1.0 - sampledDiffuseColor.a;
+          diffuseColor.rgb = mix(diffuseColor.rgb, sampledDiffuseColor.rgb * trimTint, trimMask);
+          diffuseColor.a = opacity;
+        #endif`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.35, trimMask);')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n metalnessFactor = mix(metalnessFactor, 0.85, trimMask);');
+  };
+  return mat;
+}
+
+function fabricMaterial(p) {
+  return withTrim(new THREE.MeshPhysicalMaterial({
+    map: texFor(p), color: new THREE.Color(p.tinta),
+    roughness: 0.62, metalness: 0.0,
+    sheen: 0.6, sheenColor: new THREE.Color(0xfff0d0).multiply(new THREE.Color(p.tinta)), sheenRoughness: 0.45,
+    clearcoat: 0.25, clearcoatRoughness: 0.4,
+    emissive: new THREE.Color(0xffb35c), emissiveIntensity: 0,
+  }), trimTintFor(p));
+}
+
+/* ---------------- decorazioni appese: bastoncini, stelline, fiocchi di neve ----------------
+   Ognuna ha il suo filo e la sua massa: si muovono con la stessa fisica delle palline,
+   ma essendo più leggere ondeggiano di più e vengono spinte via quando le urta una pallina. */
+const decos = [];
+{
+  const drng = mulberry32(4242);
+  const placed = [];
+
+  // libero se lontano dalle palline (anche dal varco davanti) e dalle altre decorazioni
+  function isFree(x, y, z) {
+    for (const s of BALL_SLOTS) {
+      if (y < s.center.y - s.radius - 0.3 || y > s.anchor.y + 0.25) continue;
+      const nl = Math.hypot(s.center.x, s.center.z) || 1;
+      const nx = s.center.x / nl, nz = s.center.z / nl;
+      const dx = x - s.center.x, dz = z - s.center.z;
+      const t = dx * nx + dz * nz;
+      const px = dx - nx * t, pz = dz - nz * t;
+      if (t > -(s.radius + 0.3) && Math.hypot(px, pz) < s.radius + 0.3) return false;
+    }
+    for (const p of placed) if ((p.x - x) ** 2 + (p.y - y) ** 2 + (p.z - z) ** 2 < 0.42 * 0.42) return false;
+    return true;
+  }
+  function spot(yMin, yMax) {
+    for (let tries = 0; tries < 300; tries++) {
+      const y = yMin + drng() * (yMax - yMin);
+      if (drng() * MAX_R > envR(y)) continue;
+      const a = drng() * Math.PI * 2;
+      const r = envR(y) * (0.8 + drng() * 0.12);
+      const p = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+      if (isFree(p.x, p.y, p.z)) { placed.push(p); return p; }
+    }
+    return null;
+  }
+  // appende un oggetto: thread = lunghezza del filo, top = distanza dal centro al punto di aggancio
+  function hang(mesh, anchor, thread, top, r, mass, faceOut) {
+    const len = thread + top;
+    const p = anchor.clone(); p.y -= len;
+    mesh.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    scene.add(mesh);
+    const theta = Math.atan2(anchor.z, anchor.x);
+    decos.push({
+      mesh, anchorLocal: anchor.clone(), anchorW: anchor.clone(),
+      r, len, top, mass, p, v: new THREE.Vector3(),
+      yaw: faceOut ? Math.PI / 2 - theta : drng() * Math.PI * 2,
+      phase: drng() * 100,
+    });
+  }
+
+  // bastoncini di zucchero a strisce bianche e rosse
+  const stripes = document.createElement('canvas'); stripes.width = stripes.height = 64;
+  {
+    const ctx = stripes.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 64, 64);
+    ctx.fillStyle = '#c8102e';
+    for (const ox of [-64, 0, 64]) {
+      ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox + 28, 0); ctx.lineTo(ox + 28 + 64, 64); ctx.lineTo(ox + 64, 64); ctx.fill();
+    }
+  }
+  const caneTex = new THREE.CanvasTexture(stripes);
+  caneTex.colorSpace = THREE.SRGBColorSpace;
+  caneTex.wrapS = caneTex.wrapT = THREE.RepeatWrapping;
+  caneTex.repeat.set(13, 1);  // una spirale ogni ~5 cm di lunghezza
+  caneTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const CL = 0.36, CR = 0.07;
+  class CaneCurve extends THREE.Curve {
+    getPoint(t, target = new THREE.Vector3()) {
+      const k = CL / (CL + Math.PI * CR);
+      if (t < k) return target.set(0, -CL + (t / k) * CL, 0);
+      const a = ((t - k) / (1 - k)) * Math.PI;
+      return target.set(CR - CR * Math.cos(a), CR * Math.sin(a), 0);
+    }
+  }
+  const caneGeo = new THREE.TubeGeometry(new CaneCurve(), 80, 0.024, 12, false);
+  caneGeo.translate(-CR, -(CR - CL) / 2, 0); // il punto più alto dell'uncino va sull'asse del filo
+  const caneTop = (CR + CL) / 2;
+  const caneMat = new THREE.MeshPhysicalMaterial({ map: caneTex, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12 });
+  for (let i = 0; i < 12; i++) {
+    const a = spot(BASE + 0.7, TOP - 1.8); if (!a) continue;
+    hang(new THREE.Mesh(caneGeo, caneMat), a, 0.04 + drng() * 0.06, caneTop, 0.12, 0.3, false);
+  }
+
+  // stelline metalliche
+  const starShape = new THREE.Shape();
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2 + Math.PI / 2, r = i % 2 === 0 ? 0.075 : 0.032;
+    i === 0 ? starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r) : starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  starShape.closePath();
+  const smallStarGeo = new THREE.ExtrudeGeometry(starShape, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006, bevelSegments: 2 });
+  smallStarGeo.center();
+  const starMats = [
+    new THREE.MeshStandardMaterial({ color: METALLI.oro, metalness: 1, roughness: 0.28 }),
+    new THREE.MeshStandardMaterial({ color: METALLI.argento, metalness: 1, roughness: 0.3 }),
+  ];
+  for (let i = 0; i < 22; i++) {
+    const a = spot(BASE + 0.5, TOP - 0.7); if (!a) continue;
+    const s = 0.9 + drng() * 0.5;
+    const m = new THREE.Mesh(smallStarGeo, starMats[i % 3 === 0 ? 1 : 0]);
+    m.scale.setScalar(s);
+    hang(m, a, 0.05 + drng() * 0.08, 0.085 * s, 0.075 * s, 0.12, true);
+  }
+
+  // animaletti in ceramica smaltata, tondi e lucidi: orsetti e renne
+  const glaze = (c) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.1 });
+  const sph = new THREE.SphereGeometry(1, 32, 20);
+  const darkGlaze = glaze(0x24160f);
+  const goldM = new THREE.MeshStandardMaterial({ color: METALLI.oro, metalness: 1, roughness: 0.25 });
+  const hookGeo = new THREE.TorusGeometry(0.012, 0.004, 6, 16);
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  function blob(mat, r, x, y, z, sx = 1, sy = 1, sz = 1) {
+    const m = new THREE.Mesh(sph, mat);
+    m.scale.set(r * sx, r * sy, r * sz); m.position.set(x, y, z);
+    return m;
+  }
+  function scarf(g, y, r, color) {
+    const sc = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.24, 10, 32), glaze(color));
+    sc.rotation.x = Math.PI / 2; sc.position.y = y; g.add(sc);
+  }
+  function hook(g, y) { const h = new THREE.Mesh(hookGeo, goldM); h.position.y = y; g.add(h); }
+
+  function bear(fur, light, scarfColor) {
+    const g = new THREE.Group(), F = glaze(fur), Lt = glaze(light);
+    g.add(blob(F, 0.075, 0, -0.065, 0, 1, 1.05, 0.9));          // corpo
+    g.add(blob(Lt, 0.045, 0, -0.07, 0.035, 1, 1.1, 0.55));      // pancia
+    g.add(blob(F, 0.06, 0, 0.035, 0.005));                      // testa
+    g.add(blob(Lt, 0.026, 0, 0.022, 0.05, 1.1, 0.8, 0.8));      // muso
+    g.add(blob(darkGlaze, 0.0105, 0, 0.033, 0.073, 1.2, 0.85, 0.9)); // naso
+    for (const k of [-1, 1]) {
+      g.add(blob(F, 0.022, k * 0.043, 0.082, 0));               // orecchie
+      g.add(blob(Lt, 0.012, k * 0.043, 0.082, 0.012, 1, 1, 0.5));
+      g.add(blob(darkGlaze, 0.0075, k * 0.021, 0.05, 0.054));   // occhi
+      g.add(blob(F, 0.024, k * 0.068, -0.045, 0.028));          // braccia
+      g.add(blob(F, 0.03, k * 0.042, -0.125, 0.03, 1, 0.85, 1.1)); // zampe
+    }
+    scarf(g, -0.008, 0.05, scarfColor);
+    hook(g, 0.104);
+    return g;
+  }
+  function reindeer(fur, light, scarfColor) {
+    const g = new THREE.Group(), F = glaze(fur), Lt = glaze(light);
+    g.add(blob(F, 0.07, 0, -0.07, 0, 1, 1.05, 0.9));            // corpo
+    g.add(blob(Lt, 0.04, 0, -0.075, 0.035, 1, 1.15, 0.55));     // pancia
+    g.add(blob(F, 0.052, 0, 0.03, 0.005, 1, 1.05, 1));          // testa
+    g.add(blob(Lt, 0.03, 0, 0.008, 0.045, 0.95, 0.8, 1.15));    // muso allungato
+    g.add(blob(darkGlaze, 0.011, 0, 0.018, 0.08));              // naso
+    for (const k of [-1, 1]) {
+      const ear = blob(F, 0.02, k * 0.052, 0.052, -0.005, 1.6, 0.65, 0.6); ear.rotation.z = k * 0.5; g.add(ear);
+      g.add(blob(darkGlaze, 0.007, k * 0.02, 0.046, 0.047));    // occhi
+      g.add(blob(F, 0.022, k * 0.062, -0.05, 0.026));           // zampe anteriori
+      g.add(blob(F, 0.027, k * 0.04, -0.128, 0.03, 1, 0.85, 1.1));
+      // corna dorate: un ramo principale e una punta
+      const beam = new THREE.CatmullRomCurve3([V(k * 0.022, 0.068, -0.005), V(k * 0.04, 0.104, -0.01), V(k * 0.068, 0.134, -0.01), V(k * 0.084, 0.165, -0.005)]);
+      const tine = new THREE.CatmullRomCurve3([V(k * 0.05, 0.116, -0.01), V(k * 0.046, 0.139, -0.006), V(k * 0.04, 0.157, 0)]);
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(beam, 16, 0.0068, 8, false), goldM));
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(tine, 10, 0.0055, 8, false), goldM));
+      g.add(blob(goldM, 0.0068, k * 0.084, 0.165, -0.005));
+      g.add(blob(goldM, 0.0055, k * 0.04, 0.157, 0));
+    }
+    scarf(g, -0.012, 0.047, scarfColor);
+    hook(g, 0.09);
+    return g;
+  }
+  const ANIMALI = [
+    () => [bear(0xa36b43, 0xf0e0c4, 0x9e1f2a), 0.115],          // orsetto miele, sciarpa rossa
+    () => [reindeer(0xb07b4f, 0xf1e2c6, 0x9e1f2a), 0.1],        // renna, sciarpa rossa
+    () => [bear(0xf2ece2, 0xffffff, 0x1f3a2c), 0.115],          // orsetto polare, sciarpa verde
+    () => [reindeer(0x8c5a3a, 0xe8d6b8, 0xc9a35c), 0.1],        // renna scura, sciarpa oro
+  ];
+  for (let i = 0; i < 8; i++) {
+    const a = spot(BASE + 0.8, TOP - 2.2); if (!a) continue;
+    const [g, top] = ANIMALI[i % ANIMALI.length]();
+    const s = 1.15 + drng() * 0.25;
+    g.scale.setScalar(s);
+    hang(g, a, 0.05 + drng() * 0.07, top * s, 0.1 * s, 0.25, true);
+  }
+
+  // fiocchi di neve in feltro bianco
+  const flake = document.createElement('canvas'); flake.width = flake.height = 128;
+  {
+    const ctx = flake.getContext('2d');
+    ctx.translate(64, 64); ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round';
+    for (let k = 0; k < 6; k++) {
+      ctx.save(); ctx.rotate((k / 6) * Math.PI * 2);
+      ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -56); ctx.stroke();
+      ctx.lineWidth = 5;
+      for (const [y, l] of [[-24, 14], [-40, 10]]) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(-l, y - l); ctx.moveTo(0, y); ctx.lineTo(l, y - l); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+  const flakeTex = new THREE.CanvasTexture(flake);
+  flakeTex.colorSpace = THREE.SRGBColorSpace;
+  const flakeMat = new THREE.MeshStandardMaterial({ map: flakeTex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9, color: 0xf6f1e8 });
+  const flakeGeo = new THREE.PlaneGeometry(0.2, 0.2);
+  for (let i = 0; i < 12; i++) {
+    const a = spot(BASE + 0.6, TOP - 1.0); if (!a) continue;
+    const s = 0.85 + drng() * 0.45;
+    const m = new THREE.Mesh(flakeGeo, flakeMat);
+    m.scale.setScalar(s);
+    m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: flakeTex, alphaTest: 0.5 });
+    hang(m, a, 0.05 + drng() * 0.08, 0.1 * s, 0.08 * s, 0.08, true);
+  }
+}
+
+/* ---------------- tappeto e pacchetti regalo ---------------- */
+{
+  // tappeto persiano rettangolare con medaglione centrale (un'unica immagine, nessuna ripetizione)
+  const rugTex = new THREE.TextureLoader().load('assets/tappeto.jpg');
+  rugTex.colorSpace = THREE.SRGBColorSpace;
+  rugTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const RUG_W = 13.6, RUG_D = RUG_W * 1071 / 1453;   // proporzioni della foto
+  const rug = new THREE.Mesh(
+    new THREE.PlaneGeometry(RUG_W, RUG_D),
+    new THREE.MeshStandardMaterial({ map: rugTex, bumpMap: rugTex, bumpScale: 1.2, color: 0xd8cfc8, roughness: 0.95 })
+  );
+  rug.rotation.x = -Math.PI / 2; rug.position.y = 0.008; rug.receiveShadow = true;
+  scene.add(rug);   // tappeto e regali restano fermi: gira solo l'albero
+
+  /* ---- pacchetti regalo: carte disegnate a scala reale, nastri in raso, spago e fiocchi veri ---- */
+  const grng = mulberry32(777);
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+  // disegna una piastrella 512×512 che si ripete senza giunture (ogni forma è ridisegnata sui bordi)
+  function tile(draw, size = 512) {
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const g = c.getContext('2d');
+    const wrapDraw = (fn) => { for (const ox of [-size, 0, size]) for (const oy of [-size, 0, size]) { g.save(); g.translate(ox, oy); fn(g); g.restore(); } };
+    draw(g, size, wrapDraw);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = maxAniso;
+    return t;
+  }
+  // fibre della carta: rilievo sottile comune a tutte le carte
+  const fibre = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d'); const r = mulberry32(5);
+    g.fillStyle = '#808080'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 1400; i++) {
+      const l = 100 + r() * 60; g.strokeStyle = `rgba(${l},${l},${l},0.5)`; g.lineWidth = 0.6 + r();
+      const x = r() * 256, y = r() * 256, a = r() * Math.PI, L = 3 + r() * 10;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+  })();
+
+  const stella = (g, x, y, r, rot) => {
+    g.beginPath();
+    for (let i = 0; i < 10; i++) { const a = rot + i * Math.PI / 5, rr = i % 2 ? r * 0.42 : r; g.lineTo(x + Math.sin(a) * rr, y - Math.cos(a) * rr); }
+    g.closePath(); g.fill();
+  };
+  const PATTERNS = {
+    righe: (bg, a, b) => tile((g, S) => {
+      g.fillStyle = bg; g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 8; i++) { g.fillStyle = a; g.fillRect(i * 64, 0, 26, S); g.fillStyle = b; g.fillRect(i * 64 + 34, 0, 3, S); }
+    }),
+    pois: (bg, a) => tile((g, S, wd) => {
+      g.fillStyle = bg; g.fillRect(0, 0, S, S); g.fillStyle = a;
+      wd((g) => { for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(i * 64 + (j % 2) * 32, j * 64, 9, 0, Math.PI * 2); g.fill(); } });
+    }),
+    scozzese: (bg, a, b) => tile((g, S) => {
+      g.fillStyle = bg; g.fillRect(0, 0, S, S);
+      g.globalAlpha = 0.55; g.fillStyle = a;
+      for (const o of [0, 256]) { g.fillRect(o + 40, 0, 90, S); g.fillRect(0, o + 40, S, 90); }
+      g.globalAlpha = 0.8; g.fillStyle = b;
+      for (const o of [0, 256]) { g.fillRect(o + 180, 0, 6, S); g.fillRect(0, o + 180, S, 6); g.fillRect(o + 80, 0, 3, S); g.fillRect(0, o + 80, S, 3); }
+      g.globalAlpha = 1;
+    }),
+    stelle: (bg, a) => tile((g, S, wd) => {
+      g.fillStyle = bg; g.fillRect(0, 0, S, S); g.fillStyle = a;
+      const r = mulberry32(31); const pts = Array.from({ length: 26 }, () => [r() * S, r() * S, 6 + r() * 9, r()]);
+      wd((g) => pts.forEach(([x, y, s, k]) => stella(g, x, y, s, k)));
+    }),
+    rametti: (bg, a) => tile((g, S, wd) => {
+      g.fillStyle = bg; g.fillRect(0, 0, S, S); g.strokeStyle = a; g.lineWidth = 3; g.lineCap = 'round';
+      const r = mulberry32(13); const pts = Array.from({ length: 14 }, () => [r() * S, r() * S, r() * Math.PI * 2]);
+      wd((g) => pts.forEach(([x, y, ang]) => {
+        g.save(); g.translate(x, y); g.rotate(ang);
+        g.beginPath(); g.moveTo(0, -34); g.lineTo(0, 34); g.stroke();
+        for (let k = -3; k <= 3; k++) { g.beginPath(); g.moveTo(0, k * 9); g.lineTo(-13, k * 9 - 10); g.moveTo(0, k * 9); g.lineTo(13, k * 9 - 10); g.stroke(); }
+        g.restore();
+      }));
+    }),
+    spina: (bg, a) => tile((g, S) => {
+      g.fillStyle = bg; g.fillRect(0, 0, S, S); g.strokeStyle = a; g.lineWidth = 5;
+      for (let i = -1; i < 9; i++) { g.beginPath(); for (let y = -32; y <= S + 32; y += 32) g.lineTo(i * 64 + ((y / 32) % 2 ? 24 : 0), y); g.stroke(); }
+    }),
+    tinta: (bg) => tile((g, S) => { g.fillStyle = bg; g.fillRect(0, 0, S, S); }, 8),
+    kraft: () => tile((g, S) => {
+      g.fillStyle = '#b08a5e'; g.fillRect(0, 0, S, S);
+      const r = mulberry32(3);
+      for (let i = 0; i < 2500; i++) { g.fillStyle = r() < 0.5 ? 'rgba(90,60,30,0.10)' : 'rgba(230,200,150,0.10)'; g.fillRect(r() * S, r() * S, 1 + r() * 14, 1 + r() * 2); }
+    }),
+  };
+  const damascoCarta = texture.clone(); damascoCarta.repeat.set(1, 1); damascoCarta.needsUpdate = true;
+
+  // carte: motivo, dimensione della piastrella in metri-scena, nastro adatto
+  const RASO = (color, sheen = 0xffffff) => ({ kind: 'raso', color, sheen });
+  const VELLUTO = (color) => ({ kind: 'velluto', color });
+  const SPAGO = { kind: 'spago', color: 0xd9c49a };
+  const CARTE = [
+    { tex: PATTERNS.righe('#f1e7d4', '#8c1f26', '#c9a35c'), tile: 0.55, nastro: VELLUTO(0x1f3a2c) },
+    { tex: PATTERNS.pois('#1e3a2b', '#d9b46a'), tile: 0.42, nastro: RASO(0xe9dcc3) },
+    { tex: PATTERNS.scozzese('#7a1a20', '#123524', '#e2c27a'), tile: 0.7, nastro: RASO(0xc9a35c, 0xfff0c0) },
+    { tex: PATTERNS.stelle('#1d2338', '#d9b46a'), tile: 0.6, nastro: RASO(0xd3d7dd) },
+    { tex: PATTERNS.kraft(), tile: 0.8, nastro: SPAGO, kraft: true },
+    { tex: PATTERNS.rametti('#efe6d6', '#3d5a40'), tile: 0.6, nastro: RASO(0x8c1f26) },
+    { tex: PATTERNS.spina('#e9e4dc', '#b9b4ac'), tile: 0.35, nastro: VELLUTO(0x6b1f24) },
+    { tex: PATTERNS.tinta('#6b1f24'), tile: 1, nastro: RASO(0xd9b46a, 0xfff0c0) },
+    { tex: PATTERNS.tinta('#e9dcc3'), tile: 1, nastro: VELLUTO(0x1f3a2c) },
+    { tex: PATTERNS.tinta('#22304a'), tile: 1, nastro: RASO(0xe9dcc3) },
+    { tex: damascoCarta, tile: 0.7, nastro: RASO(0xc9a35c, 0xfff0c0) },
+    { tex: PATTERNS.kraft(), tile: 0.8, nastro: RASO(0x8c1f26), kraft: true },
+    { tex: PATTERNS.pois('#efe6d6', '#8c1f26'), tile: 0.38, nastro: RASO(0x8c1f26) },
+    { tex: PATTERNS.stelle('#6b1f24', '#e2c27a'), tile: 0.55, nastro: VELLUTO(0x1d2338) },
+  ];
+  const cartaMats = CARTE.map((c) => new THREE.MeshStandardMaterial({
+    map: c.tex, bumpMap: fibre, bumpScale: c.kraft ? 1.4 : 0.5, roughness: c.kraft ? 0.95 : 0.72,
+  }));
+  const nastroMats = new Map();
+  function nastroMat(n) {
+    const key = n.kind + n.color;
+    if (!nastroMats.has(key)) {
+      nastroMats.set(key, n.kind === 'velluto'
+        ? new THREE.MeshPhysicalMaterial({ color: n.color, roughness: 1, sheen: 1, sheenColor: new THREE.Color(n.color).lerp(new THREE.Color(0xffffff), 0.35), sheenRoughness: 0.5, side: THREE.DoubleSide })
+        : n.kind === 'spago'
+          ? new THREE.MeshStandardMaterial({ color: n.color, roughness: 1, bumpMap: fibre, bumpScale: 2 })
+          : new THREE.MeshPhysicalMaterial({ color: n.color, roughness: 0.42, sheen: 0.9, sheenColor: new THREE.Color(n.sheen), sheenRoughness: 0.25, side: THREE.DoubleSide }));
+    }
+    return nastroMats.get(key);
+  }
+
+  // UV in metri: la piastrella ha la stessa scala su ogni faccia e su ogni pacchetto
+  function uvPiani(geo, tileM, off) {
+    const pos = geo.attributes.position, nor = geo.attributes.normal, uv = geo.attributes.uv;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const ax = Math.abs(nor.getX(i)), ay = Math.abs(nor.getY(i)), az = Math.abs(nor.getZ(i));
+      const [u, v] = ay >= ax && ay >= az ? [x, z] : ax >= az ? [z, y] : [x, y];
+      uv.setXY(i, u / tileM + off[0], v / tileM + off[1]);
+    }
+    uv.needsUpdate = true;
+  }
+  function uvCilindro(geo, r, h, tileM, off) {
+    const pos = geo.attributes.position, nor = geo.attributes.normal, uv = geo.attributes.uv;
+    for (let i = 0; i < pos.count; i++) {
+      if (Math.abs(nor.getY(i)) > 0.9) uv.setXY(i, pos.getX(i) / tileM + off[0], pos.getZ(i) / tileM + off[1]);
+      else uv.setXY(i, uv.getX(i) * 2 * Math.PI * r / tileM + off[0], (pos.getY(i) + h / 2) / tileM + off[1]);
+    }
+    uv.needsUpdate = true;
+  }
+
+  // nastro piatto che segue una linea (anse del fiocco, code): una striscia con larghezza costante
+  function striscia(points, side, width, cutEnd = false) {
+    const n = points.length, pos = [], uv = [], idx = [];
+    points.forEach((p, i) => {
+      const s = side(i, p).multiplyScalar(width / 2);
+      let a = p.clone().add(s), b = p.clone().sub(s);
+      if (cutEnd && i === n - 1) { const t = p.clone().sub(points[i - 1]).normalize().multiplyScalar(width * 0.45); a.sub(t); b.add(t); } // taglio a coda di rondine
+      pos.push(a.x, a.y, a.z, b.x, b.y, b.z); uv.push(i / (n - 1), 0, i / (n - 1), 1);
+      if (i < n - 1) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }
+
+  // fiocco: due anse a goccia, un nodo e due code con il taglio a V
+  function fiocco(mat, L, rw, rnd) {
+    const grp = new THREE.Group();
+    for (const k of [-1, 1]) {
+      const pts = [];
+      const H = L * (0.42 + rnd() * 0.12);
+      for (let i = 0; i <= 40; i++) {
+        const t = (i / 40) * Math.PI * 2;
+        pts.push(new THREE.Vector3(L * (1 - Math.cos(t)) / 2, H * Math.sin(t) * Math.sin(t / 2) * 1.3, 0));
+      }
+      const m = new THREE.Mesh(striscia(pts, () => new THREE.Vector3(0, 0, 1), rw), mat);
+      m.rotation.z = k > 0 ? 0.55 + rnd() * 0.2 : Math.PI - 0.55 - rnd() * 0.2;
+      m.rotation.y = (rnd() - 0.5) * 0.5;
+      m.position.y = rw * 0.25;
+      m.castShadow = true;
+      grp.add(m);
+    }
+    for (const k of [-1, 1]) {
+      const ang = (k > 0 ? -0.5 : Math.PI + 0.5) + (rnd() - 0.5) * 0.6, len = L * (0.9 + rnd() * 0.5);
+      const dir = new THREE.Vector3(Math.cos(ang), 0, Math.sin(ang));
+      const pts = Array.from({ length: 8 }, (_, i) => dir.clone().multiplyScalar((i / 7) * len).setY(0.004 + Math.sin((i / 7) * Math.PI) * rw * 0.25));
+      const side = new THREE.Vector3(-dir.z, 0, dir.x);
+      const m = new THREE.Mesh(striscia(pts, () => side.clone(), rw, true), mat);
+      m.castShadow = true;
+      grp.add(m);
+    }
+    const nodo = new THREE.Mesh(new RoundedBoxGeometry(rw * 1.1, rw * 0.7, rw * 1.25, 2, rw * 0.3), mat);
+    nodo.position.y = rw * 0.35; nodo.castShadow = true;
+    grp.add(nodo);
+    return grp;
+  }
+  // fiocchetto di spago: due anse sottili, due capi e un cartellino
+  function fioccoSpago(mat, s, rnd) {
+    const grp = new THREE.Group();
+    const tubo = (pts) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.0045, 5), mat);
+    for (const k of [-1, 1]) {
+      const pts = [];
+      for (let i = 0; i <= 24; i++) {
+        const t = (i / 24) * Math.PI * 2;
+        pts.push(new THREE.Vector3(k * s * (1 - Math.cos(t)) / 2, 0.01 + s * 0.35 * Math.sin(t) * Math.sin(t / 2), s * 0.15 * Math.sin(t)));
+      }
+      grp.add(tubo(pts));
+      const a = k > 0 ? 0.3 : Math.PI - 0.3;
+      grp.add(tubo([new THREE.Vector3(0, 0.008, 0), new THREE.Vector3(Math.cos(a) * s * 0.6, 0.006, Math.sin(a) * s * 0.6 + s * 0.3), new THREE.Vector3(Math.cos(a) * s * 1.1, 0.004, Math.sin(a) * s * 1.1 + s * 0.7)]));
+    }
+    if (rnd() < 0.7) {
+      const cart = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.002, 0.11), new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: 0.9 }));
+      cart.position.set(s * 0.8, 0.004, s * 1.1); cart.rotation.y = 0.4 + rnd() * 0.5;
+      grp.add(cart);
+    }
+    return grp;
+  }
+
+  // il pacchetto: carta su una scatola dagli spigoli smussati (o una cappelliera tonda), nastro incrociato
+  function pacchetto(w, h, d, ci, conFiocco, tonda) {
+    const carta = CARTE[ci], rnd = grng;
+    const grp = new THREE.Group();
+    const off = [rnd(), rnd()];
+    const e = 0.003;
+    const nm = nastroMat(carta.nastro);
+    const spago = carta.nastro.kind === 'spago';
+    const rw = spago ? 0.009 : THREE.MathUtils.clamp(Math.min(w, d) * (0.1 + rnd() * 0.06), 0.03, 0.085);
+    // il nastro non sempre passa al centro: un po' spostato, come quando si incarta a mano
+    const ox = (rnd() - 0.5) * w * 0.3, oz = (rnd() - 0.5) * d * 0.3;
+    if (tonda) {
+      const r = w / 2, hb = h * 0.82, hl = h * 0.24;
+      const body = new THREE.CylinderGeometry(r, r, hb, 48); uvCilindro(body, r, hb, carta.tile, off);
+      const corpo = new THREE.Mesh(body, cartaMats[ci]); corpo.position.y = hb / 2;
+      const lidG = new THREE.CylinderGeometry(r * 1.035, r * 1.035, hl, 48); uvCilindro(lidG, r * 1.035, hl, carta.tile, off);
+      const coperchio = new THREE.Mesh(lidG, cartaMats[ci]); coperchio.position.y = h - hl / 2;
+      corpo.castShadow = corpo.receiveShadow = coperchio.castShadow = coperchio.receiveShadow = true;
+      grp.add(corpo, coperchio);
+      // nastro sul bordo del coperchio e incrociato sopra
+      const fascia = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.035 + e, r * 1.035 + e, Math.min(rw, hl * 0.8), 48, 1, true), nm);
+      fascia.position.y = h - hl / 2; grp.add(fascia);
+      for (const rot of [0, Math.PI / 2]) {
+        const top = new THREE.Mesh(new THREE.BoxGeometry(r * 2.07, e, rw), nm); top.position.y = h + e / 2; top.rotation.y = rot; grp.add(top);
+      }
+      if (conFiocco) { const f = spago ? fioccoSpago(nm, 0.06, rnd) : fiocco(nm, THREE.MathUtils.clamp(r * 0.55, 0.07, 0.2), rw, rnd); f.position.y = h + e; f.rotation.y = rnd() * Math.PI; grp.add(f); }
+      return grp;
+    }
+    const rr = Math.min(0.018, Math.min(w, h, d) * 0.08);
+    const boxG = new RoundedBoxGeometry(w, h, d, 3, rr); uvPiani(boxG, carta.tile, off);
+    const box = new THREE.Mesh(boxG, cartaMats[ci]);
+    box.position.y = h / 2; box.castShadow = box.receiveShadow = true; grp.add(box);
+    if (spago) {
+      // due giri di spago attorno al pacco, incrociati sopra
+      const giro = (alongX) => {
+        const hw = (alongX ? w : d) / 2 + 0.004, c = alongX ? oz : ox, pts = [];
+        for (const [u, v] of [[-hw, 0.004], [-hw, h + 0.004], [hw, h + 0.004], [hw, 0.004]]) pts.push(alongX ? new THREE.Vector3(u, v, c) : new THREE.Vector3(c, v, u));
+        return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.02), 64, 0.0045, 5, true), nm);
+      };
+      grp.add(giro(true), giro(false));
+    } else {
+      const r1 = new THREE.Mesh(new RoundedBoxGeometry(w + 2 * e, h + 2 * e, rw, 2, Math.min(rr + e, rw * 0.45)), nm);
+      r1.position.set(0, h / 2, oz);
+      const r2 = new THREE.Mesh(new RoundedBoxGeometry(rw, h + 2 * e, d + 2 * e, 2, Math.min(rr + e, rw * 0.45)), nm);
+      r2.position.set(ox, h / 2, 0);
+      grp.add(r1, r2);
+    }
+    if (conFiocco) {
+      const f = spago ? fioccoSpago(nm, 0.06, rnd) : fiocco(nm, THREE.MathUtils.clamp(Math.min(w, d) * 0.3, 0.07, 0.22), rw, rnd);
+      f.position.set(ox, h + e, oz); f.rotation.y = rnd() * Math.PI;
+      grp.add(f);
+    }
+    return grp;
+  }
+
+  const placedG = [];
+  let made = 0;
+  for (let tries = 0; tries < 900 && made < 20; tries++) {
+    const a = grng() * Math.PI * 2;
+    const r = 1.2 + Math.pow(grng(), 0.9) * 2.9;          // sotto e attorno ai rami bassi, dentro l'inquadratura
+    const size = grng();                                 // da pacchettino a scatolone
+    const tonda = grng() < 0.2;
+    const w = 0.22 + size * 0.62;
+    const d = tonda ? w : w * (0.65 + grng() * 0.7);
+    const h = (0.16 + grng() * 0.42) * (0.6 + size * 0.7) * (tonda ? 1.2 : 1);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    const foot = Math.hypot(w, d) / 2;
+    if (placedG.some(g => Math.hypot(g.x - x, g.z - z) < g.foot + foot + 0.06)) continue;
+    // sotto i rami bassi le scatole non devono essere troppo alte
+    if (r < envR(BASE) && h > 0.85) continue;
+    placedG.push({ x, z, foot });
+    const ci = (made * 5 + 2) % CARTE.length;             // passo 5: carte vicine diverse tra loro
+    const stack = !tonda && size > 0.45 && grng() < 0.45;
+    const g = pacchetto(w, h, d, ci, !stack, tonda);
+    g.position.set(x, 0.01, z);
+    g.rotation.y = grng() * Math.PI;
+    if (stack) {
+      // un pacchetto più piccolo appoggiato sopra, un po' storto
+      const w2 = w * (0.45 + grng() * 0.2), d2 = d * (0.45 + grng() * 0.2), h2 = 0.12 + grng() * 0.18;
+      const top = pacchetto(w2, h2, d2, (ci + 7) % CARTE.length, true, false);
+      top.position.set((grng() - 0.5) * (w - w2) * 0.6, h, (grng() - 0.5) * (d - d2) * 0.6);
+      top.rotation.y = (grng() - 0.5) * 0.8;
+      g.add(top);
+    }
+    scene.add(g);
+    made++;
+  }
+}
+
+/* ---------------- palline appese con fisica ---------------- */
+const ballGeo = new THREE.SphereGeometry(1, 64, 40);
+
+const balls = [], ballMeshes = [];
+
+BALL_SLOTS.forEach((slot) => {
+  const { prod, radius, len } = slot;
+  const anchorLocal = slot.anchor.clone();
+
+  const mesh = new THREE.Mesh(ballGeo, fabricMaterial(prod));
+  mesh.scale.setScalar(radius);
+  mesh.castShadow = true;
+  const aggancio = new THREE.Mesh(asolaGeo, hookMat(prod)); aggancio.position.y = 1.1; mesh.add(aggancio);
+  mesh.userData.ball = balls.length;
+  scene.add(mesh);
+  ballMeshes.push(mesh);
+
+  const p = anchorLocal.clone(); p.y -= len;
+  balls.push({
+    mesh, anchorLocal, anchorW: anchorLocal.clone(),
+    r: radius, len, top: radius * 1.2, mass: 1, p, v: new THREE.Vector3(),
+    yaw: Math.random() * Math.PI * 2, phase: Math.random() * 100,
+    prod,
+  });
+});
+
+// tutto ciò che pende da un filo: palline (massa 1) e decorazioni (più leggere)
+const hangers = [...balls, ...decos];
+
+// fili
+const stringGeo = new THREE.BufferGeometry();
+stringGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(hangers.length * 6), 3));
+const strings = new THREE.LineSegments(stringGeo, new THREE.LineBasicMaterial({ color: 0xc9a65c, transparent: true, opacity: 0.85 }));
+strings.frustumCulled = false;
+scene.add(strings);
+
+const GRAV = new THREE.Vector3(0, -9.8, 0);
+const _d = new THREE.Vector3(), _n = new THREE.Vector3(), _rel = new THREE.Vector3();
+let simTime = 0;
+
+function physicsStep(dt) {
+  simTime += dt;
+  for (const b of hangers) {
+    // gli oggetti leggeri sentono di più l'aria: più frenati dall'aria
+    const air = Math.exp(-(0.7 + 0.12 / b.mass) * dt);
+    b.v.addScaledVector(GRAV, dt);
+    b.v.multiplyScalar(air);
+    b.p.addScaledVector(b.v, dt);
+
+    _d.subVectors(b.p, b.anchorW);
+    const len = _d.length();
+    if (len > b.len) {
+      _n.copy(_d).divideScalar(len);
+      b.p.copy(b.anchorW).addScaledVector(_n, b.len);
+      const vr = b.v.dot(_n);
+      if (vr > 0) b.v.addScaledVector(_n, -vr);
+    }
+
+    const rr = Math.hypot(b.p.x, b.p.z);
+    const lim = coreR(b.p.y) + b.r;
+    if (rr < lim && rr > 1e-4) {
+      const nx = b.p.x / rr, nz = b.p.z / rr;
+      b.p.x = nx * lim; b.p.z = nz * lim;
+      const vn = b.v.x * nx + b.v.z * nz;
+      if (vn < 0) { b.v.x -= nx * vn * 1.25; b.v.z -= nz * vn * 1.25; }
+      b.v.multiplyScalar(0.985);
+    }
+    if (b.p.y < b.r) { b.p.y = b.r; if (b.v.y < 0) b.v.y *= -0.3; }
+  }
+
+  // urti: la spinta si divide in base alla massa (una pallina sposta una stellina, non il contrario)
+  for (let i = 0; i < hangers.length; i++) {
+    const a = hangers[i];
+    for (let j = i + 1; j < hangers.length; j++) {
+      const c = hangers[j];
+      _d.subVectors(c.p, a.p);
+      const min = a.r + c.r;
+      const d2 = _d.lengthSq();
+      if (d2 >= min * min || d2 < 1e-10) continue;
+      const dist = Math.sqrt(d2);
+      _n.copy(_d).divideScalar(dist);
+      const ia = 1 / a.mass, ic = 1 / c.mass, wa = ia / (ia + ic), wc = ic / (ia + ic);
+      const pen = min - dist;
+      a.p.addScaledVector(_n, -pen * wa); c.p.addScaledVector(_n, pen * wc);
+      const rel = _rel.subVectors(c.v, a.v).dot(_n);
+      if (rel < 0) {
+        const j2 = -1.85 * rel / (ia + ic); // impulso con un po' di rimbalzo
+        a.v.addScaledVector(_n, -j2 * ia); c.v.addScaledVector(_n, j2 * ic);
+      }
+    }
+  }
+}
+
+const _up = new THREE.Vector3(0, 1, 0), _q = new THREE.Quaternion(), _qy = new THREE.Quaternion(), _top = new THREE.Vector3();
+function syncBalls() {
+  const arr = stringGeo.attributes.position.array;
+  hangers.forEach((b, i) => {
+    _d.subVectors(b.anchorW, b.p).normalize();
+    _q.setFromUnitVectors(_up, _d);
+    // le decorazioni girano piano su sé stesse attorno al filo
+    _qy.setFromAxisAngle(_up, b.yaw + treeRot);
+    b.mesh.quaternion.copy(_q).multiply(_qy);
+    b.mesh.position.copy(b.p);
+    _top.copy(b.p).addScaledVector(_d, b.top);
+    arr.set([b.anchorW.x, b.anchorW.y, b.anchorW.z, _top.x, _top.y, _top.z], i * 6);
+  });
+  stringGeo.attributes.position.needsUpdate = true;
+}
+
+/* ---------------- post-processing ---------------- */
+const rt = new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 4 });
+const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.5, 0.6, 0.85);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ================================================================
+   VISTA 3D DEL PRODOTTO (secondo renderer dentro la scheda)
+================================================================ */
+const viewer = (() => {
+  const canvas = document.getElementById('vista3d');
+  const r2 = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  r2.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r2.toneMapping = THREE.ACESFilmicToneMapping;
+  r2.toneMappingExposure = 1.1;
+
+  const s2 = new THREE.Scene();
+  s2.environment = new THREE.PMREMGenerator(r2).fromScene(new RoomEnvironment(), 0.04).texture;
+  s2.environmentIntensity = 0.5;
+
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+  const controls = new OrbitControls(cam, canvas);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.minDistance = 2.2;
+  controls.maxDistance = 8;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 1.4;
+  controls.addEventListener('start', () => { controls.autoRotate = false; });
+
+  const key = new THREE.DirectionalLight(0xfff0dd, 2.4); key.position.set(3, 4, 5); s2.add(key);
+  const rim = new THREE.DirectionalLight(0xa9bcff, 1.6); rim.position.set(-4, 2, -4); s2.add(rim);
+  const warm = new THREE.PointLight(0xffb060, 10, 10, 2); warm.position.set(-2.5, -1.5, 2.5); s2.add(warm);
+  s2.add(new THREE.AmbientLight(0xffe8cc, 0.15));
+
+  const mat = withTrim(new THREE.MeshPhysicalMaterial({
+    map: texFor(CATALOGO[0]), roughness: 0.62, metalness: 0,
+    sheen: 0.6, sheenRoughness: 0.45, clearcoat: 0.25, clearcoatRoughness: 0.4,
+  }), new THREE.Vector3(1, 1, 1));
+  const group = new THREE.Group();
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), mat);
+  const thread = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 4, 6), new THREE.MeshStandardMaterial({ color: 0xc9a65c, metalness: 0.6, roughness: 0.4 }));
+  thread.position.y = 3.2;
+  const aggancio = new THREE.Mesh(asolaGeo); aggancio.position.y = 1.1;
+  group.add(ball, aggancio, thread);
+  s2.add(group);
+
+  /* ---- confezione: base bianca goffrata, scatola in acetato trasparente, cordino oro e cartellino ---- */
+  const pack = new THREE.Group();
+  pack.visible = false;
+  s2.add(pack);
+  const BW = 2.44, BH = 2.5, BASE_H = 0.16;
+  const yBase = -1 - BASE_H / 2;               // la pallina (raggio 1) appoggia sulla base
+  const yBoxTop = -1 + BH;
+
+  // cartoncino goffrato: rilievo irregolare disegnato su canvas, usato come bump
+  const goff = document.createElement('canvas'); goff.width = goff.height = 256;
+  {
+    const g = goff.getContext('2d');
+    g.fillStyle = '#808080'; g.fillRect(0, 0, 256, 256);
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 900; i++) {
+      const x = rnd() * 256, y = rnd() * 256, r = 3 + rnd() * 7, l = 110 + rnd() * 50;
+      g.fillStyle = `rgb(${l},${l},${l})`;
+      g.beginPath(); g.ellipse(x, y, r, r * (0.6 + rnd() * 0.4), rnd() * 3, 0, Math.PI * 2); g.fill();
+    }
+  }
+  const goffTex = new THREE.CanvasTexture(goff);
+  goffTex.wrapS = goffTex.wrapT = THREE.RepeatWrapping; goffTex.repeat.set(2, 2);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(BW + 0.02, BASE_H, BW + 0.02),
+    new THREE.MeshStandardMaterial({ color: 0xf2eee8, roughness: 0.85, bumpMap: goffTex, bumpScale: 2 }));
+  base.position.y = yBase;
+  pack.add(base);
+
+  const boxGeo = new THREE.BoxGeometry(BW, BH, BW);
+  const box = new THREE.Mesh(boxGeo, new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.1,
+    clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 2.2, side: THREE.DoubleSide, depthWrite: false,
+  }));
+  box.position.y = -1 + BH / 2;
+  box.renderOrder = 2;
+  const spigoli = new THREE.LineSegments(new THREE.EdgesGeometry(boxGeo),
+    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4, depthWrite: false }));
+  spigoli.position.copy(box.position);
+  spigoli.renderOrder = 3;
+  pack.add(box, spigoli);
+
+  // cordino ritorto: righe oblique come rilievo e piccole variazioni di colore
+  const corda = document.createElement('canvas'); corda.width = 64; corda.height = 16;
+  {
+    const g = corda.getContext('2d');
+    g.fillStyle = '#9a7a3a'; g.fillRect(0, 0, 64, 16);
+    for (let i = -2; i < 10; i++) {
+      const grd = g.createLinearGradient(i * 8, 0, i * 8 + 8, 16);
+      grd.addColorStop(0, '#6e5224'); grd.addColorStop(0.5, '#f3d78f'); grd.addColorStop(1, '#6e5224');
+      g.fillStyle = grd;
+      g.beginPath(); g.moveTo(i * 8, 0); g.lineTo(i * 8 + 6, 0); g.lineTo(i * 8 + 14, 16); g.lineTo(i * 8 + 8, 16); g.fill();
+    }
+  }
+  const cordaTex = new THREE.CanvasTexture(corda);
+  cordaTex.colorSpace = THREE.SRGBColorSpace;
+  cordaTex.wrapS = cordaTex.wrapT = THREE.RepeatWrapping;
+  function cordone(points, closed) {
+    const curve = new THREE.CatmullRomCurve3(points, closed, 'centripetal');
+    const tex = cordaTex.clone(); tex.needsUpdate = true;
+    tex.repeat.set(Math.round(curve.getLength() * 26), 1);
+    return new THREE.Mesh(new THREE.TubeGeometry(curve, Math.ceil(curve.getLength() * 60), 0.017, 8, closed),
+      new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 3, metalness: 0.75, roughness: 0.38 }));
+  }
+  // un giro attorno alla scatola: sopra, lungo i fianchi e sotto la base, con gli spigoli arrotondati
+  function giro(asse) {
+    const h = BW / 2 + 0.03, top = yBoxTop + 0.018, bot = yBase - BASE_H / 2 - 0.018, r = 0.03, pts = [];
+    const corner = (cx, cy, a0) => { for (let k = 0; k <= 4; k++) { const a = a0 + (k / 4) * Math.PI / 2; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } };
+    corner(h - r, top - r, 0); corner(-h + r, top - r, Math.PI / 2); corner(-h + r, bot + r, Math.PI); corner(h - r, bot + r, Math.PI * 1.5);
+    return pts.map(([u, v]) => (asse === 'x' ? new THREE.Vector3(u, v, 0) : new THREE.Vector3(0, v, u)));
+  }
+  pack.add(cordone(giro('x'), true), cordone(giro('z'), true));
+  // nodo al centro del coperchio e due capi che scendono sul davanti, uno passa nel cartellino
+  const nodo = new THREE.Mesh(new THREE.TorusKnotGeometry(0.045, 0.017, 48, 8, 2, 3), cordone([new THREE.Vector3(), new THREE.Vector3(0, 0.1, 0)], false).material);
+  nodo.position.set(0, yBoxTop + 0.05, 0);
+  pack.add(nodo);
+  const zf = BW / 2 + 0.03;
+  // fiocchetto: due asole sul nodo
+  for (const sx of [-1, 1]) {
+    const pts = [];
+    for (let k = 0; k <= 16; k++) {
+      const a = (k / 16) * Math.PI * 2;
+      pts.push(new THREE.Vector3(sx * (0.13 - Math.cos(a) * 0.13), yBoxTop + 0.05 + Math.sin(a) * 0.06, Math.sin(a) * 0.03));
+    }
+    pack.add(cordone(pts, false));
+  }
+  // il capo che porta il cartellino: dal nodo, sul bordo del coperchio, giù lungo il davanti
+  pack.add(cordone([
+    new THREE.Vector3(0.03, yBoxTop + 0.04, 0.02), new THREE.Vector3(0.12, yBoxTop + 0.03, zf * 0.55),
+    new THREE.Vector3(0.22, yBoxTop + 0.02, zf - 0.04), new THREE.Vector3(0.27, yBoxTop - 0.08, zf + 0.005),
+    new THREE.Vector3(0.32, yBoxTop - 0.2, zf + 0.02),
+  ], false));
+  pack.add(cordone([
+    new THREE.Vector3(-0.03, yBoxTop + 0.04, 0.02), new THREE.Vector3(-0.14, yBoxTop + 0.03, zf * 0.55),
+    new THREE.Vector3(-0.24, yBoxTop + 0.02, zf - 0.04), new THREE.Vector3(-0.3, yBoxTop - 0.12, zf + 0.005),
+    new THREE.Vector3(-0.36, yBoxTop - 0.5, zf + 0.005),
+  ], false));
+
+  // cartellino a coda di rondine con il nome dell'atelier (disegnato quando il font è pronto)
+  const tagCanvas = document.createElement('canvas'); tagCanvas.width = 256; tagCanvas.height = 768;
+  const tagTex = new THREE.CanvasTexture(tagCanvas); tagTex.colorSpace = THREE.SRGBColorSpace; tagTex.anisotropy = 8;
+  let tagPronto = false;
+  async function disegnaCartellino() {
+    if (tagPronto) return; tagPronto = true;
+    try { await document.fonts.load('64px "Instrument Serif"'); } catch {}
+    const g = tagCanvas.getContext('2d');
+    g.clearRect(0, 0, 256, 768);
+    g.fillStyle = '#fbf8f2';
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(256, 0); g.lineTo(256, 768); g.lineTo(128, 680); g.lineTo(0, 768); g.closePath(); g.fill();
+    g.strokeStyle = '#c9a65c'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(16, 16); g.lineTo(240, 16); g.lineTo(240, 732); g.lineTo(128, 656); g.lineTo(16, 732); g.closePath(); g.stroke();
+    g.fillStyle = '#e8e2d8'; g.beginPath(); g.arc(128, 62, 14, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#2a1a0e'; g.textAlign = 'center';
+    g.font = '64px "Instrument Serif", Georgia, serif';
+    g.fillText('Diana,', 128, 350); g.fillText('che palle!', 128, 420);
+    g.fillStyle = '#a8843e'; g.font = '500 17px Jost, sans-serif';
+    g.fillText('RICAMATA A MANO', 128, 530);
+    tagTex.needsUpdate = true;
+  }
+  const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 1.2),
+    new THREE.MeshStandardMaterial({ map: tagTex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.75 }));
+  tag.position.set(0.36, yBoxTop - 0.78, zf + 0.03);
+  tag.rotation.set(-0.04, 0, 0.12);
+  pack.add(tag);
+
+  let running = false;
+  let mode = 'pallina';
+  const clock = new THREE.Clock();
+  const suggerimento = document.getElementById('suggerimento');
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    r2.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.updateProjectionMatrix();
+    // distanza che inquadra tutto il soggetto (pallina con aggancio, o la scatola che gira) con margine
+    const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+    fitDist = mode === 'confezione'
+      ? Math.max(1.75 / t, 1.95 / (t * cam.aspect)) + 1.2
+      : Math.max(1.55 / t, 1.45 / (t * cam.aspect));
+    controls.minDistance = fitDist * 0.55;
+    controls.maxDistance = fitDist * 1.6;
+  }
+  let fitDist = 5.5;
+  function frame() {
+    if (!running) return;
+    const t = clock.getElapsedTime();
+    if (mode === 'pallina') {
+      group.rotation.z = Math.sin(t * 1.2) * 0.04;
+      group.position.y = Math.sin(t * 1.2 + 1) * 0.02;
+    }
+    controls.update();
+    r2.render(s2, cam);
+    requestAnimationFrame(frame);
+  }
+  function inquadra() {
+    resize();
+    if (mode === 'confezione') {
+      cam.position.set(0.55, 0.45, 1).normalize().multiplyScalar(fitDist);
+      controls.target.set(0, 0.22, 0);
+    } else {
+      cam.position.set(0, 0.12, 1).normalize().multiplyScalar(fitDist);
+      controls.target.set(0, 0.08, 0);
+    }
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = mode === 'confezione' ? 0.8 : 1.4;
+    controls.update();
+  }
+  function start() { if (!running) { running = true; clock.start(); frame(); } }
+  return {
+    show(p) {
+      mat.map = texFor(p); mat.needsUpdate = true;
+      mat.userData.trimTint.value.copy(trimTintFor(p));
+      aggancio.material = hookMat(p);
+      mat.color.set(p.tinta);
+      mat.sheenColor.set(0xfff0d0).multiply(new THREE.Color(p.tinta));
+      this.setMode('pallina');
+    },
+    setMode(m) {
+      mode = m;
+      if (m === 'foto') { running = false; return; }
+      const conf = m === 'confezione';
+      pack.visible = conf;
+      thread.visible = !conf;
+      group.rotation.set(0, 0, 0);
+      group.position.y = 0;
+      if (conf) disegnaCartellino();
+      suggerimento.textContent = conf ? 'Trascina per girare la confezione' : 'Trascina per ruotare · Rotella per avvicinarti';
+      inquadra();
+      start();
+    },
+    hide() { running = false; },
+    resize,
+  };
+})();
+
+/* ---------------- scheda prodotto e carrello ---------------- */
+const modale = document.getElementById('modale');
+const el = (id) => document.getElementById(id);
+let current = null;
+const cart = { n: 0, tot: 0 };
+
+function openProduct(b) {
+  current = b.prod;
+  const p = b.prod;
+  el('p-collezione').textContent = p.collezione;
+  el('p-nome').textContent = p.nome;
+  el('p-prezzo').innerHTML = `${euro.format(p.prezzo)}<small>IVA inclusa</small>`;
+  el('p-descrizione').textContent = p.descrizione;
+  el('p-specs').innerHTML = [
+    ['Diametro', `${p.diametro} cm`],
+    ['Tessuto', p.tessuto],
+    ['Rifinitura', p.ricamo],
+    ['Aggancio', aggancioLabel(p)],
+    ['Lavorazione', 'Cucita a mano, pezzo unico'],
+  ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const foto = el('p-foto');
+  foto.hidden = !p.foto;
+  if (p.foto) { foto.src = p.foto; foto.alt = `Foto della pallina ${p.nome}`; } else foto.removeAttribute('src');
+  el('foto-vuota').hidden = !!p.foto;
+  segnaVista('pallina');
+  modale.classList.add('aperta');
+  hideLabel();
+  requestAnimationFrame(() => viewer.show(p));
+}
+function closeProduct() {
+  modale.classList.remove('aperta');
+  viewer.hide();
+  current = null;
+}
+el('chiudi').addEventListener('click', closeProduct);
+
+// tre viste nella scheda: la pallina in 3D, la pallina nella sua confezione, la foto reale
+const tabViste = [...document.querySelectorAll('.viste [role="tab"]')];
+function segnaVista(v) {
+  tabViste.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.vista === v)));
+  el('foto-prodotto').hidden = v !== 'foto';
+  el('vista3d').style.visibility = v === 'foto' ? 'hidden' : '';
+  el('suggerimento').hidden = v === 'foto';
+}
+tabViste.forEach((t) => t.addEventListener('click', () => {
+  segnaVista(t.dataset.vista);
+  viewer.setMode(t.dataset.vista);
+}));
+modale.addEventListener('click', (e) => { if (e.target === modale) closeProduct(); });
+
+let avvisoTimer;
+el('compra').addEventListener('click', () => {
+  if (!current) return;
+  cart.n++; cart.tot += current.prezzo;
+  el('carrello-n').textContent = cart.n;
+  el('carrello-tot').textContent = euro.format(cart.tot);
+  const n = el('carrello-n'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
+  const a = el('avviso');
+  a.textContent = `${current.nome} aggiunta al carrello`;
+  a.classList.add('visibile');
+  clearTimeout(avvisoTimer);
+  avvisoTimer = setTimeout(() => a.classList.remove('visibile'), 2200);
+});
+
+/* ---------------- interazione con l'albero ---------------- */
+const canvas = renderer.domElement;
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+const etichetta = el('etichetta');
+let treeRot = 0, angVel = 0;
+let dragging = false, moved = false, downX = 0, downY = 0, lastX = 0, lastY = 0, lastMoveT = 0;
+let hovered = null, lastInteraction = performance.now();
+
+function pick(x, y) {
+  mouse.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
+  raycaster.setFromCamera(mouse, camera);
+  const hit = raycaster.intersectObjects(ballMeshes, false)[0];
+  return hit ? balls[hit.object.userData.ball] : null;
+}
+function showLabel(b, x, y) {
+  etichetta.querySelector('.n').textContent = b.prod.nome;
+  etichetta.querySelector('.p').textContent = `${euro.format(b.prod.prezzo)} · ${b.prod.diametro} cm`;
+  etichetta.style.left = x + 'px'; etichetta.style.top = y + 'px';
+  etichetta.classList.add('visibile');
+}
+function hideLabel() { etichetta.classList.remove('visibile'); }
+
+
+addEventListener('pointerdown', () => audio.unlock());
+addEventListener('keydown', () => audio.unlock());
+const audioBtn = el('audio');
+audioBtn.addEventListener('click', () => {
+  const on = audio.toggle();
+  audioBtn.setAttribute('aria-pressed', String(on));
+  el('audio-stato').textContent = on ? 'on' : 'off';
+});
+
+/* ---------------- slideshow: una pallina per volta ---------------- */
+let spot = -1, focusRot = 0;
+const camT = camTarget.clone(), desiredT = new THREE.Vector3();
+let camD = 13, desiredD = 13;
+const spotEl = el('spot'), hintEl = el('hint');
+const HINT_TREE = hintEl.textContent;
+const HINT_SPOT = () => innerWidth < 760 ? 'Frecce per scorrere · Trascina per tornare all\'albero' : '← → per scorrere · Clicca la pallina per i dettagli · Esc per la vista intera';
+const pad = (n) => String(n).padStart(2, '0');
+
+function goTo(i) {
+  const n = balls.length;
+  spot = ((i % n) + n) % n;
+  const b = balls[spot];
+  // rotazione più breve che porta la pallina verso la camera
+  const a = Math.atan2(b.anchorLocal.z, b.anchorLocal.x);
+  let target = a - Math.PI / 2;
+  target += Math.round((treeRot - target) / (Math.PI * 2)) * Math.PI * 2;
+  focusRot = target;
+  spotEl.classList.remove('visibile');
+  el('spot-num').textContent = `${pad(spot + 1)} / ${pad(n)}`;
+  el('spot-nome').textContent = b.prod.nome;
+  el('spot-coll').textContent = `${b.prod.collezione} · ${euro.format(b.prod.prezzo)}`;
+  document.body.classList.add('in-spot');
+  hintEl.textContent = HINT_SPOT();
+  hideLabel();
+  lastInteraction = performance.now();
+}
+function exitSpot() {
+  if (spot < 0) return;
+  spot = -1;
+  spotEl.classList.remove('visibile');
+  document.body.classList.remove('in-spot');
+  hintEl.textContent = HINT_TREE;
+}
+el('freccia-sx').addEventListener('click', () => goTo(spot < 0 ? balls.length - 1 : spot - 1));
+el('freccia-dx').addEventListener('click', () => goTo(spot < 0 ? 0 : spot + 1));
+el('spot-dettagli').addEventListener('click', () => { if (spot >= 0) openProduct(balls[spot]); });
+addEventListener('keydown', (e) => {
+  if (modale.classList.contains('aperta')) { if (e.key === 'Escape') closeProduct(); return; }
+  if (e.key === 'ArrowRight') el('freccia-dx').click();
+  else if (e.key === 'ArrowLeft') el('freccia-sx').click();
+  else if (e.key === 'Escape') exitSpot();
+  else if (e.key === 'Enter' && spot >= 0) openProduct(balls[spot]);
+});
+
+function updateCameraAndSpot(dt) {
+  if (spot >= 0) {
+    const b = balls[spot];
+    desiredT.set(0, b.anchorLocal.y - b.len, Math.hypot(b.anchorLocal.x, b.anchorLocal.z));
+    desiredD = (2.2 + b.r * 6) * Math.max(1, 0.85 / camera.aspect); // più lontano sugli schermi verticali
+    camPitch += (0.12 - camPitch) * (1 - Math.exp(-2 * dt));
+  } else {
+    desiredT.copy(camTarget);
+    desiredD = baseDist * zoom;
+  }
+  const k = 1 - Math.exp(-2.6 * dt);
+  camT.lerp(desiredT, k);
+  camD += (desiredD - camD) * k;
+  camera.position.set(camT.x, camT.y + Math.sin(camPitch) * camD, camT.z + Math.cos(camPitch) * camD);
+  camera.lookAt(camT);
+
+  if (spot < 0) return;
+  const b = balls[spot];
+  const settled = Math.abs(focusRot - treeRot) < 0.05 && camT.distanceTo(desiredT) < 0.1;
+  if (!settled && !spotEl.classList.contains('visibile')) return;
+  if (!spotEl.classList.contains('visibile')) audio.chime(); // la pallina è arrivata in posa
+  _top.copy(b.p).project(camera);
+  const x = (_top.x + 1) / 2 * innerWidth, y = (1 - _top.y) / 2 * innerHeight;
+  const rPx = b.r / (camD * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * innerHeight / 2;
+  const below = innerWidth < 760;
+  spotEl.classList.toggle('sotto', below);
+  spotEl.style.left = (below ? x : x + rPx + 32) + 'px';
+  spotEl.style.top = (below ? y + rPx + 24 : y) + 'px';
+  spotEl.classList.add('visibile');
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  dragging = true; moved = false;
+  downX = lastX = e.clientX; downY = lastY = e.clientY;
+  lastMoveT = performance.now();
+  canvas.setPointerCapture(e.pointerId);
+  lastInteraction = performance.now();
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (dragging) {
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (!moved && Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
+      moved = true; canvas.classList.add('dragging'); hideLabel(); exitSpot();
+    }
+    if (moved) {
+      const now = performance.now();
+      const dt = Math.max((now - lastMoveT) / 1000, 1 / 240);
+      const dRot = dx * 0.0075;
+      treeRot += dRot;
+      angVel = THREE.MathUtils.lerp(angVel, dRot / dt, 0.5);
+      camPitch = THREE.MathUtils.clamp(camPitch + dy * 0.003, -0.06, 0.45);
+      lastMoveT = now;
+    }
+    lastX = e.clientX; lastY = e.clientY;
+    lastInteraction = performance.now();
+  } else {
+    const b = pick(e.clientX, e.clientY);
+    if (b !== hovered) { hovered = b; canvas.classList.toggle('hover', !!b); }
+    b && b !== balls[spot] ? showLabel(b, e.clientX, e.clientY) : hideLabel();
+  }
+});
+canvas.addEventListener('pointerleave', () => { if (!dragging) { hovered = null; hideLabel(); } });
+canvas.addEventListener('pointerup', (e) => {
+  canvas.classList.remove('dragging');
+  if (!dragging) return;
+  dragging = false;
+  if (performance.now() - lastMoveT > 80) angVel = 0;
+  if (!moved) {
+    const b = pick(e.clientX, e.clientY);
+    if (b) {
+      // un colpetto: la pallina dondola mentre si apre la scheda
+      _d.copy(raycaster.ray.direction);
+      _n.subVectors(b.anchorW, b.p).normalize();
+      _d.addScaledVector(_n, -_d.dot(_n)).normalize();
+      b.v.addScaledVector(_d, 1.8);
+      goTo(balls.indexOf(b));
+      openProduct(b);
+    }
+  }
+});
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  exitSpot();
+  zoom = THREE.MathUtils.clamp(zoom * (1 + e.deltaY * 0.001), 0.45, 1.25);
+  lastInteraction = performance.now();
+}, { passive: false });
+
+/* ---------------- resize ---------------- */
+function fitCamera() {
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const dH = 6.55 / t;                       // altezza dell'albero
+  const dW = 3.9 / (t * camera.aspect);      // larghezza, per gli schermi verticali
+  baseDist = Math.max(dH, dW);
+}
+function resize() {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  fitCamera();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  bloom.resolution.set(innerWidth, innerHeight);
+  lightsMat.uniforms.uPR.value = renderer.getPixelRatio();
+  viewer.resize();
+}
+addEventListener('resize', resize);
+fitCamera();
+camD = desiredD = baseDist;
+
+/* ---------------- loop ---------------- */
+const clock = new THREE.Clock();
+let acc = 0;
+const STEP = 1 / 240;
+
+function updateAnchors() {
+  tree.updateMatrixWorld();
+  for (const b of hangers) b.anchorW.copy(b.anchorLocal).applyMatrix4(tree.matrixWorld);
+}
+
+tree.rotation.y = treeRot;
+updateAnchors();
+for (let i = 0; i < 900; i++) physicsStep(STEP);
+
+function animate() {
+  requestAnimationFrame(animate);
+  const rawDt = Math.min(clock.getDelta(), 0.5); // per le transizioni: indipendente dal frame rate
+  const dt = Math.min(rawDt, 1 / 30);             // per la fisica: passo limitato
+  const t = clock.elapsedTime;
+  if (modale.classList.contains('aperta') && viewerOnlyFrames++ > 30) return; // scena ferma dietro la scheda
+  if (!modale.classList.contains('aperta')) viewerOnlyFrames = 0;
+
+  if (!dragging && spot >= 0) {
+    treeRot += (focusRot - treeRot) * (1 - Math.exp(-2.4 * rawDt));
+    angVel = 0;
+  } else if (!dragging) {
+    // dopo 6 s senza tocchi l'albero gira piano da solo, ma solo per mezzo minuto: poi si ferma
+    const quiet = performance.now() - lastInteraction;
+    const idle = quiet > 6000 && quiet < 36000 && !hovered;
+    const targetVel = idle ? 0.1 : 0;
+    angVel += (targetVel - angVel) * (1 - Math.exp(-(idle ? 0.6 : 1.6) * dt));
+    treeRot += angVel * dt;
+  } else if (performance.now() - lastMoveT > 60) {
+    angVel *= 0.8;
+  }
+  tree.rotation.y = treeRot;
+  updateAnchors();
+
+  acc += dt;
+  while (acc >= STEP) { physicsStep(STEP); acc -= STEP; }
+  syncBalls();
+
+  let moving = dragging || Math.abs(angVel) > 1e-3 || (spot >= 0 && Math.abs(focusRot - treeRot) > 1e-3);
+  for (const b of hangers) if (b.v.lengthSq() > 4e-4) { moving = true; break; }
+  for (const b of balls) {
+    const target = b === hovered ? 0.14 : 0;
+    const m = b.mesh.material;
+    if (Math.abs(target - m.emissiveIntensity) > 1e-3) moving = true;
+    m.emissiveIntensity += (target - m.emissiveIntensity) * Math.min(1, dt * 10);
+  }
+  camPrev.copy(camera.position);
+  updateCameraAndSpot(rawDt);
+  if (camPrev.distanceToSquared(camera.position) > 1e-8) moving = true;
+
+  // scena ferma: niente ombre ricalcolate e solo pochi fotogrammi al secondo per far brillare le lucine
+  renderer.shadowMap.autoUpdate = moving;
+  if (!moving && t - lastStill < 1 / 8) return;
+  lastStill = t;
+
+  if (moving) starRot += rawDt * 0.6;
+  star.rotation.y = starRot;
+  lightsMat.uniforms.uTime.value = t;
+  glowA.intensity = 12 + Math.sin(t * 1.7) * 1.0;
+  composer.render();
+}
+const camPrev = new THREE.Vector3();
+let lastStill = 0, starRot = 0;
+let viewerOnlyFrames = 0;
+animate();
+window.__loader?.set(0.85);
+// si entra quando la musica è pronta (al massimo 8 s di attesa): il clic su "Entra" la fa partire subito
+await Promise.race([audio.ready, new Promise(r => setTimeout(r, 8000))]);
+window.__loader?.set(1);
+{
+  const entra = el('entra');
+  entra.classList.add('pronto');
+  const enter = () => {
+    if (el('caricamento').classList.contains('nascosto')) return;
+    audio.unlock();
+    el('caricamento').classList.add('nascosto');
+  };
+  entra.addEventListener('click', enter);
+  addEventListener('keydown', (e) => { if (e.key === 'Enter') enter(); });
+}
+</script>
+</body>
+</html>

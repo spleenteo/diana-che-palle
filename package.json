@@ -1,0 +1,9 @@
+{
+  "name": "diana-che-palle",
+  "private": true,
+  "description": "Diana, che palle! — albero di Natale 3D con palline ricamate a mano (three.js)",
+  "scripts": {
+    "dev": "python3 -m http.server 8765 --directory public",
+    "deploy": "cf deploy public"
+  }
+}
